@@ -1,0 +1,2 @@
+CONTAINER ID   IMAGE                                     COMMAND                  CREATED          STATUS          PORTS                      NAMES
+d727ed08cd7d   nginxinc/nginx-unprivileged:1.29-alpine   "/docker-entrypoint.…"   11 minutes ago   Up 11 minutes   127.0.0.1:8080->8080/tcp   td01-web
