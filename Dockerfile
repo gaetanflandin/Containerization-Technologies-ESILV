@@ -18,6 +18,10 @@ FROM ${PYTHON_IMAGE} AS runtime
 ARG APP_VERSION=0.0.0-dev
 ARG GIT_SHA=unknown
 ARG SOURCE_URL=""
+
+ENV APP_VERSION="${APP_VERSION}" \
+    GIT_SHA="${GIT_SHA}"
+    
 LABEL org.opencontainers.image.version="${APP_VERSION}" \
       org.opencontainers.image.source="${SOURCE_URL}" \
       org.opencontainers.image.revision="${GIT_SHA}"
