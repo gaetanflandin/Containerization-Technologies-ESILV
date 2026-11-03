@@ -15,6 +15,8 @@ COPY requirements.txt ./
 # that can be copied into a minimal runtime stage. Do not copy application
 # source before this dependency step.
 
+RUN python -m pip install --require-hashes --prefix=/install -r requirements.txt
+
 # STUDENT-TASK(TD02): add a separate runtime stage that:
 # - consumes the same locked PYTHON_IMAGE argument;
 # - accepts APP_VERSION, GIT_SHA and SOURCE_URL build arguments;
@@ -24,5 +26,14 @@ COPY requirements.txt ./
 # - exposes port 8000 and documents SIGTERM behavior;
 # - starts Gunicorn as the exec-form PID 1 command;
 # - implements a bounded liveness health check.
+
+FROM ${PYTHON_IMAGE} AS runtime
+
+ARG APP_VERSION=0.0.0-dev
+ARG GIT_SHA=unknown
+ARG SOURCE_URL=""
+LABEL org.opencontainers.image.version="${APP_VERSION}" \
+      org.opencontainers.image.source="${SOURCE_URL}" \
+      org.opencontainers.image.revision="${GIT_SHA}"
 
 # This builder-only scaffold is intentionally not a runnable submission.
