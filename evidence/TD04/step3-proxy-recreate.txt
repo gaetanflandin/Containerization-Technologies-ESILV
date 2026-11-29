@@ -1,0 +1,4 @@
+ Container docker-delivery-proxy-1 Recreate 
+ Container docker-delivery-proxy-1 Recreated 
+ Container docker-delivery-proxy-1 Starting 
+ Container docker-delivery-proxy-1 Started 

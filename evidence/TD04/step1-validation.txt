@@ -1,0 +1,13 @@
+docker compose -p docker-delivery config --quiet: PASS
+Traceback (most recent call last):
+  File "<string>", line 19, in <module>
+TypeError: '>' not supported between instances of 'str' and 'int'
+Compose syntax: PASS
+db postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551 ['data'] (268435456, 1, 128)
+api ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e ['data', 'edge'] (268435456, 1, 128)
+proxy nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705 ['edge'] (134217728, 0.5, 64)
+PASS: isolated model, exact ports, external TD03 volumes, read-only mounts, dependencies, and secret-file paths.
+/usr/bin/wget
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+No Compose service has been created.

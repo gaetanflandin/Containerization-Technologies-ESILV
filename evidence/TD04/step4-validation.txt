@@ -1,0 +1,4 @@
+Repair of the single upstream directive: api:8001 -> api:8000
+25:            set $api_upstream api:8000;
+The repaired NGINX and Compose files match f4c8ff6bf9c001fbe3b1d077edddd0145d837370.
+docker compose -p docker-delivery config --quiet: PASS

@@ -1,0 +1,18 @@
+## main...origin/main [ahead 1]
+f4c8ff6bf9c001fbe3b1d077edddd0145d837370
+25:            set $api_upstream api:8000;
+NAME                      IMAGE                                                                                                                                            COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+docker-delivery-api-1     ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e   "gunicorn --config g…"   api       4 minutes ago   Up 4 minutes (healthy)   8000/tcp
+docker-delivery-db-1      postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551                                                       "docker-entrypoint.s…"   db        4 minutes ago   Up 4 minutes (healthy)   5432/tcp
+docker-delivery-proxy-1   nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705                                  "/docker-entrypoint.…"   proxy     4 minutes ago   Up 4 minutes (healthy)   127.0.0.1:8080->8080/tcp
+Baseline /docker-delivery-db-1 1aa1d84e678eedb29d3da3d4f32ef5972ff69d8cfac701981700cc6e63763932 2026-11-29T15:18:20.394246403Z
+Baseline /docker-delivery-api-1 829623a4dd2d57c243bd726ef1fb25d9aec683375c10a639f7d4fb63f6e6bb14 2026-11-29T15:18:26.055438199Z
+Baseline /docker-delivery-proxy-1 5438739c098eb087565c6b1d6f75a7fe9c0a1c58f52d6e28be24b94bf2e85e87 2026-11-29T15:18:31.744366686Z
+            set $api_upstream api:8000;
+{"application":"delivery-api","status":"ok"}
+HTTP 200
+td03-pgdata 2026-11-29T13:54:50Z {"course.environment":"course-lab","course.lab":"TD03"}
+td03-pgsecret 2026-11-29T13:54:50Z {"course.environment":"course-lab","course.lab":"TD03"}
+TD03 rows match the baseline:
+{"id":1,"name":"td03-sql-d8c17ee4412b4e1d","created_at":"2026-11-29T14:03:02.800562+00:00"}
+{"id":2,"name":"td03-api-d8c17ee4412b4e1d","created_at":"2026-11-29T14:06:23.295788+00:00"}

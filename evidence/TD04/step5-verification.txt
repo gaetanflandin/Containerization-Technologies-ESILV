@@ -1,0 +1,16 @@
+proxy eb338f6a3c4d350369bb0e1902af44c77dbca21f31d84294c7d7688aab446375 2026-11-29T15:27:56.000079408Z nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705 healthy {"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]}
+api 829623a4dd2d57c243bd726ef1fb25d9aec683375c10a639f7d4fb63f6e6bb14 2026-11-29T15:18:26.055438199Z ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e healthy {}
+db 1aa1d84e678eedb29d3da3d4f32ef5972ff69d8cfac701981700cc6e63763932 2026-11-29T15:18:20.394246403Z postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551 healthy {}
+Volume td03-pgdata 2026-11-29T13:54:50Z {"course.environment":"course-lab","course.lab":"TD03"}
+Volume td03-pgsecret 2026-11-29T13:54:50Z {"course.environment":"course-lab","course.lab":"TD03"}
+Secret metadata: /run/secrets/postgres_password.txt mode=440 uid=70 gid=10001
+bash -n scripts/regression.sh: PASS
+PASS: liveness, readiness, and release-identity checks succeeded
+PASS: db host port bindings {}
+PASS: api host port bindings {}
+PASS: proxy host port bindings {"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]}
+PASS: API container uses the release image ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e
+PASS: SQL row matches TD03 {"created_at": "2026-11-29T14:03:02.800562+00:00", "id": 1, "name": "td03-sql-d8c17ee4412b4e1d"}
+PASS: SQL row matches TD03 {"created_at": "2026-11-29T14:06:23.295788+00:00", "id": 2, "name": "td03-api-d8c17ee4412b4e1d"}
+PASS: GET /api/items/2 matches TD03 {"created_at": "Sun, 29 Nov 2026 14:06:23 GMT", "id": 2, "name": "td03-api-d8c17ee4412b4e1d"}
+Final checks passed without recreating services.
