@@ -1,0 +1,9 @@
+Sending build context to Docker daemon    105kB
+Context captured. No build executed.
+Entries in the Docker CLI context archive: 51
+Required inputs present: .dockerignore, Dockerfile, app/__init__.py, gunicorn.conf.py, requirements.txt, wsgi.py
+Credentials: 0 archive entries
+Local environments: 0 archive entries
+Caches: 0 archive entries
+Tests: 0 archive entries
+Evidence: 0 archive entries
