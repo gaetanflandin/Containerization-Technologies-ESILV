@@ -1,0 +1,61 @@
+$ docker compose -p docker-delivery config --quiet
+exit 0
+$ test -s evidence/TD04/incident-proxy-logs.txt
+exit 0
+$ test -s evidence/TD04/OBSERVATIONS.md
+exit 0
+$ docker compose -p docker-delivery port proxy 8080
+127.0.0.1:8080
+proxy: networks=['edge'] ports=[{'mode': 'ingress', 'host_ip': '127.0.0.1', 'target': 8080, 'published': '8080', 'protocol': 'tcp'}]
+api: networks=['data', 'edge'] ports=[]
+db: networks=['data'] ports=[]
+NAME                      IMAGE                                                                                                                                            COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+docker-delivery-api-1     ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e   "gunicorn --config g…"   api       17 minutes ago   Up 17 minutes (healthy)   8000/tcp
+docker-delivery-db-1      postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551                                                       "docker-entrypoint.s…"   db        17 minutes ago   Up 17 minutes (healthy)   5432/tcp
+docker-delivery-proxy-1   nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705                                  "/docker-entrypoint.…"   proxy     7 minutes ago    Up 7 minutes (healthy)    127.0.0.1:8080->8080/tcp
+docker-delivery_edge driver=bridge internal=false
+docker-delivery_data driver=bridge internal=true
+Name=/docker-delivery-proxy-1 State=running Health=healthy Networks=docker-delivery_edge PortBindings={"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]}
+Name=/docker-delivery-api-1 State=running Health=healthy Networks=docker-delivery_data docker-delivery_edge PortBindings={}
+Name=/docker-delivery-db-1 State=running Health=healthy Networks=docker-delivery_data PortBindings={}
+PASS 1 — architecture and host isolation (resolved-compose.yaml, ps-final.txt).
+
+API immutable reference: ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e
+/docker-delivery-api-1 td03-pgsecret:/run/secrets:RW=false
+/docker-delivery-db-1 td03-pgsecret:/run/secrets:RW=false td03-pgdata:/var/lib/postgresql/data:RW=true
+Volume td03-pgdata 2026-11-29T13:54:50Z {"course.environment":"course-lab","course.lab":"TD03"}
+Volume td03-pgsecret 2026-11-29T13:54:50Z {"course.environment":"course-lab","course.lab":"TD03"}
+PASS: liveness, readiness, and release-identity checks succeeded
+PASS: db host port bindings {}
+PASS: api host port bindings {}
+PASS: proxy host port bindings {"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]}
+PASS: API container uses the release image ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e
+PASS: SQL row matches TD03 {"created_at": "2026-11-29T14:03:02.800562+00:00", "id": 1, "name": "td03-sql-d8c17ee4412b4e1d"}
+PASS: SQL row matches TD03 {"created_at": "2026-11-29T14:06:23.295788+00:00", "id": 2, "name": "td03-api-d8c17ee4412b4e1d"}
+PASS: GET /api/items/2 matches TD03 {"created_at": "Sun, 29 Nov 2026 14:06:23 GMT", "id": 2, "name": "td03-api-d8c17ee4412b4e1d"}
+PASS 2 — immutable API and preserved records (TD03/step4-original-records.jsonl, TD03/step3-after.txt).
+
+incident-start-initial.txt: 2026-11-29T15:23:08Z
+incident-start.txt: 2026-11-29T15:24:05Z
+Recorded curl status: 000, followed by HTTP 502.
+proxy-1  | 2026/11/29 15:24:05 [error] 29#29: *12 connect() failed (111: Connection refused) while connecting to upstream, client: 172.19.0.1, server: _, request: "GET /healthz HTTP/1.1", upstream: "http://172.19.0.2:8001/healthz", host: "127.0.0.1:8080"
+First attempt: curl exit 56, status 000, proxy health starting, no body file.
+Peer TCP api:8001: ECONNREFUSED
+127.0.0.1:5432 - accepting connections
+Direct GET http://api:8000/healthz: HTTP 200 {"application":"delivery-api","status":"ok"}
+Direct GET http://api:8000/readyz: HTTP 200 {"dependency":"postgres","status":"ready"}
+PASS 3 — incident (incident-*.txt, proxy-diff.txt, step3-diagnosis.txt).
+
+proxy before -> after: 0e3b6e089334732e957071a9b460b00cb598b0f1cf23501de7c9a26a42686e0d -> eb338f6a3c4d350369bb0e1902af44c77dbca21f31d84294c7d7688aab446375; StartedAt 2026-11-29T15:23:08.746529595Z -> 2026-11-29T15:27:56.000079408Z
+api before -> after: 829623a4dd2d57c243bd726ef1fb25d9aec683375c10a639f7d4fb63f6e6bb14 -> 829623a4dd2d57c243bd726ef1fb25d9aec683375c10a639f7d4fb63f6e6bb14; StartedAt 2026-11-29T15:18:26.055438199Z -> 2026-11-29T15:18:26.055438199Z
+db before -> after: 1aa1d84e678eedb29d3da3d4f32ef5972ff69d8cfac701981700cc6e63763932 -> 1aa1d84e678eedb29d3da3d4f32ef5972ff69d8cfac701981700cc6e63763932; StartedAt 2026-11-29T15:18:20.394246403Z -> 2026-11-29T15:18:20.394246403Z
+Historical replay: HTTP 502 -> 200 for GET /healthz; HTTP 200 for /readyz and /version.
+25:            set $api_upstream api:8000;
+            set $api_upstream api:8000;
+PASS: liveness, readiness, and release-identity checks succeeded
+PASS 4 — minimal repair and regression (step4-before.txt, step4-after.txt, step4-smoke.txt, step4-regression.txt).
+
+OBSERVATIONS.md: 33 evidence links checked; both recorded UTC timestamps match.
+PASS 5 — incident explanation and limitations (OBSERVATIONS.md).
+Scope: a local wrong-port incident. No proof of recovery from database failure, behavior under load, or production availability.
+## main...origin/main
