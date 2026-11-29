@@ -1,0 +1,13 @@
+api_id=2e62c03aacc76f5e8a0624d8478256b3277ce275b89446c1b0ba8c2cf21e157c
+proxy_id=90165a8523f274c1295650eb723da1c4fff32b723b3d604e4045ef6ec4c12ab7
+postgres_id=71e052d15518fca9a8ee275e19d20bc072696e8063f6daa850a026538d34334d
+/docker-delivery-api-1 User="10001:10001" RootRO=true CapDrop=["ALL"] SecurityOpt=["no-new-privileges:true"] Tmpfs={"/tmp":"rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=10001,gid=10001"} Memory=268435456 NanoCPUs=1000000000 PidsLimit=128 Ports={} Volume=td03-pgsecret:/run/secrets:RW=false
+/docker-delivery-proxy-1 User="101:101" RootRO=true CapDrop=["ALL"] SecurityOpt=["no-new-privileges:true"] Tmpfs={"/tmp":"rw,noexec,nosuid,nodev,size=1m,mode=0700,uid=101,gid=101","/var/cache/nginx":"rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=101,gid=101"} Memory=134217728 NanoCPUs=500000000 PidsLimit=64 Ports={"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]} Mount=bind:/etc/nginx/nginx.conf:RW=false
+/docker-delivery-db-1 User="" RootRO=false CapDrop=null SecurityOpt=null Tmpfs=null Memory=268435456 NanoCPUs=1000000000 PidsLimit=128 Ports={} Mount=bind:/docker-entrypoint-initdb.d/001-schema.sql:RW=false Volume=td03-pgsecret:/run/secrets:RW=false Volume=td03-pgdata:/var/lib/postgresql/data:RW=true
+root mount: / overlay
+root options: ro
+root mount: / overlay
+root options: ro
+Volume td03-pgdata 2026-11-29T13:54:50Z {"course.environment":"course-lab","course.lab":"TD03"}
+Volume td03-pgsecret 2026-11-29T13:54:50Z {"course.environment":"course-lab","course.lab":"TD03"}
+PGDATA metadata: 700 70:70 /var/lib/postgresql/data

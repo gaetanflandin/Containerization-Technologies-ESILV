@@ -1,0 +1,16 @@
+Preparing worktree (detached HEAD f4c8ff6)
+HEAD is now at f4c8ff6 td4: define Compose stack
+db 71e052d15518fca9a8ee275e19d20bc072696e8063f6daa850a026538d34334d 2026-11-29T19:16:55.821598566Z Image=postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551 State=running Health=healthy User="" RO=false Caps=null Security=null Tmpfs=null Ports={} Bind=/docker-entrypoint-initdb.d/001-schema.sql:RW=false Volume=td03-pgsecret:/run/secrets:RW=false Volume=td03-pgdata:/var/lib/postgresql/data:RW=true
+api 2e62c03aacc76f5e8a0624d8478256b3277ce275b89446c1b0ba8c2cf21e157c 2026-11-29T19:17:01.517899746Z Image=ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e State=running Health=healthy User="10001:10001" RO=true Caps=["ALL"] Security=["no-new-privileges:true"] Tmpfs={"/tmp":"rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=10001,gid=10001"} Ports={} Volume=td03-pgsecret:/run/secrets:RW=false
+proxy 90165a8523f274c1295650eb723da1c4fff32b723b3d604e4045ef6ec4c12ab7 2026-11-29T19:17:07.26716728Z Image=nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705 State=running Health=healthy User="101:101" RO=true Caps=["ALL"] Security=["no-new-privileges:true"] Tmpfs={"/tmp":"rw,noexec,nosuid,nodev,size=1m,mode=0700,uid=101,gid=101","/var/cache/nginx":"rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=101,gid=101"} Ports={"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]} Bind=/etc/nginx/nginx.conf:RW=false
+Volumes before replay:
+td03-pgdata 2026-11-29T13:54:50Z TD03 course-lab
+td03-pgsecret 2026-11-29T13:54:50Z TD03 course-lab
+            set $api_upstream api:8000;
+Resolved bind: db/init/001-schema.sql -> /docker-entrypoint-initdb.d/001-schema.sql, read-only, inside detached worktree.
+Resolved bind: nginx/nginx.conf -> /etc/nginx/nginx.conf, read-only, inside detached worktree.
+Verified three services, published port, exact pins and both external volumes.
+API secret mode=440 UID=70 GID=10001
+DB secret mode=440 UID=70 GID=10001
+5c436f2b4426615a368f93638ee84ee218e0c45bd1aa3c0b79fbd73e75fd40bc  /history/nginx.conf
+48a645741f08f2a73c05d5d9837ff88d3b1e065063de73e639ce2f4d2ed26fec  /history/001-schema.sql

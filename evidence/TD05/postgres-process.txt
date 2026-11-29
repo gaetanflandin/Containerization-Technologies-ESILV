@@ -1,0 +1,15 @@
+USER                PID                 PPID                COMMAND
+70                  55560               55535               postgres
+70                  55603               55560               postgres: checkpointer
+70                  55604               55560               postgres: background writer
+70                  55606               55560               postgres: walwriter
+70                  55607               55560               postgres: autovacuum launcher
+70                  55608               55560               postgres: logical replication launcher
+PID                 UID                 GID                 COMMAND
+55560               70                  70                  postgres
+55603               70                  70                  postgres
+55604               70                  70                  postgres
+55606               70                  70                  postgres
+55607               70                  70                  postgres
+55608               70                  70                  postgres
+Numeric PostgreSQL UID:GID verified from pid,uid,gid,comm output: 70:70.

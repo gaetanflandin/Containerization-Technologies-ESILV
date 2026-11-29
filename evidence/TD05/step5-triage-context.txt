@@ -1,0 +1,21 @@
+f90aed6cddccafbc485ccec4f6017c1e4d421e8d
+app/database.py:26:        with psycopg.connect(**_connection_parameters(settings)) as connection:
+app/database.py:36:    with psycopg.connect(**_connection_parameters(settings)) as connection:
+app/database.py:45:    with psycopg.connect(**_connection_parameters(settings)) as connection:
+app/database.py:55:    with psycopg.connect(**_connection_parameters(settings)) as connection:
+app/__init__.py:49:    @app.get("/healthz")
+app/__init__.py:53:    @app.get("/readyz")
+app/__init__.py:63:    @app.get("/version")
+app/__init__.py:72:    @app.get("/api/items")
+app/__init__.py:76:    @app.post("/api/items")
+app/__init__.py:87:    @app.get("/api/items/<int:item_id>")
+14:RUN python -m pip install --require-hashes --prefix=/install -r requirements.txt
+37:USER 10001:10001
+44:    CMD ["gunicorn", "--config", "gunicorn.conf.py", "wsgi:application"]
+16:        listen 8080;
+25:            set $api_upstream api:8000;
+26:            proxy_pass http://$api_upstream;
+Python OpenSSL: OpenSSL 3.5.7 9 Jun 2026
+Python zlib: 1.3.1
+psycopg implementation: binary libpq: 170005
+Those version probes do not establish reachability of vulnerable protocol modes or native call paths.

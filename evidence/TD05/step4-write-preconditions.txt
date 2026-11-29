@@ -1,0 +1,3 @@
+Target parent exists: 755 0:0 /app
+/app has no separate mount.
+ReadonlyRootfs=true

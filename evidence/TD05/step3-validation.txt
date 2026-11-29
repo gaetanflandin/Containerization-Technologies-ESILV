@@ -1,0 +1,7 @@
+docker compose -p docker-delivery config --quiet: PASS
+git diff --check: PASS
+evidence/TD05/sbom.cdx.json: OK
+evidence/TD05/vulnerabilities.json: OK
+api 10001:10001 True ['ALL'] ['no-new-privileges:true'] ['/tmp:rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=10001,gid=10001']
+proxy 101:101 True ['ALL'] ['no-new-privileges:true'] ['/tmp:rw,noexec,nosuid,nodev,size=1m,mode=0700,uid=101,gid=101', '/var/cache/nginx:rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=101,gid=101']
+Resolved images, resources, volumes and port isolation checked.

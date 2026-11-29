@@ -1,0 +1,43 @@
+NAME                      IMAGE                                                                                                                                            COMMAND                  SERVICE   CREATED       STATUS                 PORTS
+docker-delivery-api-1     ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e   "gunicorn --config g…"   api       4 hours ago   Up 4 hours (healthy)   8000/tcp
+docker-delivery-db-1      postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551                                                       "docker-entrypoint.s…"   db        4 hours ago   Up 4 hours (healthy)   5432/tcp
+docker-delivery-proxy-1   nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705                                  "/docker-entrypoint.…"   proxy     4 hours ago   Up 4 hours (healthy)   127.0.0.1:8080->8080/tcp
+/docker-delivery-proxy-1 ID=eb338f6a3c4d350369bb0e1902af44c77dbca21f31d84294c7d7688aab446375 Ref=nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705 User="101" RootRO=false Caps=null Security=null Tmpfs=null Memory=134217728 NanoCPU=500000000 PIDs=64 Ports={"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]} Healthcheck={"Interval":5000000000,"Retries":6,"StartPeriod":5000000000,"Test":["CMD","wget","-q","-O","/dev/null","http://127.0.0.1:8080/proxy-healthz"],"Timeout":3000000000} Mount=bind:/etc/nginx/nginx.conf:RW=false
+PID                 UID                 GID                 COMMAND
+13644               101                 101                 nginx
+13700               101                 101                 nginx
+/docker-delivery-api-1 ID=829623a4dd2d57c243bd726ef1fb25d9aec683375c10a639f7d4fb63f6e6bb14 Ref=ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e User="10001:10001" RootRO=false Caps=null Security=null Tmpfs=null Memory=268435456 NanoCPU=1000000000 PIDs=128 Ports={} Healthcheck={"Interval":5000000000,"Retries":10,"StartPeriod":10000000000,"Test":["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=4).close()"],"Timeout":5000000000} Volume=td03-pgsecret:/run/secrets:RW=false
+PID                 UID                 GID                 COMMAND
+7260                10001               10001               gunicorn
+23554               10001               10001               gunicorn
+31508               10001               10001               gunicorn
+/docker-delivery-db-1 ID=1aa1d84e678eedb29d3da3d4f32ef5972ff69d8cfac701981700cc6e63763932 Ref=postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551 User="" RootRO=false Caps=null Security=null Tmpfs=null Memory=268435456 NanoCPU=1000000000 PIDs=128 Ports={} Healthcheck={"Interval":5000000000,"Retries":10,"StartPeriod":10000000000,"Test":["CMD-SHELL","pg_isready -q -h 127.0.0.1 -p 5432 -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""],"Timeout":3000000000} Mount=bind:/docker-entrypoint-initdb.d/001-schema.sql:RW=false Volume=td03-pgsecret:/run/secrets:RW=false Volume=td03-pgdata:/var/lib/postgresql/data:RW=true
+PID                 UID                 GID                 COMMAND
+7159                70                  70                  postgres
+7203                70                  70                  postgres
+7204                70                  70                  postgres
+7206                70                  70                  postgres
+7207                70                  70                  postgres
+7208                70                  70                  postgres
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+drwxrwxrwt 1777 0:0 /tmp
+-rw-r--r-- 644 101:101 /tmp/nginx.pid
+drwxrwxr-x 775 101:0 /var/cache/nginx
+drwx------ 700 101:101 /var/cache/nginx/client_temp
+drwx------ 700 101:101 /var/cache/nginx/fastcgi_temp
+drwx------ 700 101:101 /var/cache/nginx/proxy_temp
+drwx------ 700 101:101 /var/cache/nginx/scgi_temp
+drwx------ 700 101:101 /var/cache/nginx/uwsgi_temp
+--http-client-body-temp-path=/var/cache/nginx/client_temp
+--http-proxy-temp-path=/var/cache/nginx/proxy_temp
+--http-fastcgi-temp-path=/var/cache/nginx/fastcgi_temp
+--http-uwsgi-temp-path=/var/cache/nginx/uwsgi_temp
+--http-scgi-temp-path=/var/cache/nginx/scgi_temp
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+drwxrwxrwt 1777 0:0 /tmp
+drwxr-xr-x 755 0:0 /app
+uid=70(postgres) gid=70(postgres) groups=70(postgres)
+drwx------ 700 70:70 /var/lib/postgresql/data
+drwxrwsr-t 3775 70:70 /var/run/postgresql
+Volume td03-pgdata 2026-11-29T13:54:50Z {"course.environment":"course-lab","course.lab":"TD03"}
+Volume td03-pgsecret 2026-11-29T13:54:50Z {"course.environment":"course-lab","course.lab":"TD03"}

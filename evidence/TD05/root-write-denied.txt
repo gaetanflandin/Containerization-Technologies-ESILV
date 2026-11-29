@@ -1,0 +1,3 @@
+touch: cannot touch '/app/td05-denied': Read-only file system
+exit_code=1
+Probe file absent; API configured user remains 10001:10001.

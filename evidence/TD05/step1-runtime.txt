@@ -1,0 +1,27 @@
+Local image ID=sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e RepoDigests=["delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e","ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e"]
+API ImageRef=ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e ImageID=sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e Revision=07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955 Version=2.0.0
+proxy: healthy user='101' networks=['docker-delivery_edge'] ports={'8080/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '8080'}]}
+proxy: privileged=False host namespace flags absent; explicit devices absent
+proxy: mounts=[('bind', '/home/fland/Containerization/project_starter/nginx/nginx.conf', '/etc/nginx/nginx.conf', False)]
+proxy: readonly_root=False cap_drop=None security_opt=None tmpfs=None
+api: healthy user='10001:10001' networks=['docker-delivery_data', 'docker-delivery_edge'] ports={}
+api: privileged=False host namespace flags absent; explicit devices absent
+api: mounts=[('volume', 'td03-pgsecret', '/run/secrets', False)]
+api: readonly_root=False cap_drop=None security_opt=None tmpfs=None
+db: healthy user='' networks=['docker-delivery_data'] ports={}
+db: privileged=False host namespace flags absent; explicit devices absent
+db: mounts=[('bind', '/run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu-24.04/504a1de506a07c9a4dbef4cb7e6e96a8252cc09b0e6908f5070711276dd2bd1a', '/docker-entrypoint-initdb.d/001-schema.sql', False), ('volume', 'td03-pgsecret', '/run/secrets', False), ('volume', 'td03-pgdata', '/var/lib/postgresql/data', True)]
+db: readonly_root=False cap_drop=None security_opt=None tmpfs=None
+Network=docker-delivery_edge Driver=bridge Internal=false
+Network=docker-delivery_data Driver=bridge Internal=true
+td03-pgdata {"course.environment":"course-lab","course.lab":"TD03"}
+td03-pgsecret {"course.environment":"course-lab","course.lab":"TD03"}
+db secret: mode=440 uid=70 gid=10001 path=/run/secrets/postgres_password.txt
+api secret: mode=440 uid=70 gid=10001 path=/run/secrets/postgres_password.txt
+Installed API dependency: psycopg 3.2.9
+--http-client-body-temp-path=/var/cache/nginx/client_temp
+--http-proxy-temp-path=/var/cache/nginx/proxy_temp
+--http-fastcgi-temp-path=/var/cache/nginx/fastcgi_temp
+--http-uwsgi-temp-path=/var/cache/nginx/uwsgi_temp
+--http-scgi-temp-path=/var/cache/nginx/scgi_temp
+No Trivy/Syft/Grype container in the Docker inventory.

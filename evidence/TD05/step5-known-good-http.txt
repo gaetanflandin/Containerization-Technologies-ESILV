@@ -1,0 +1,9 @@
+GET /healthz
+{"application":"delivery-api","status":"ok"}
+HTTP 200
+GET /readyz
+{"dependency":"postgres","status":"ready"}
+HTTP 200
+GET /version
+{"application":"delivery-api","environment":"course-lab","git_sha":"07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955","version":"2.0.0"}
+HTTP 200

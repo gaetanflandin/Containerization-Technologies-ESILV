@@ -1,0 +1,42 @@
+/docker-delivery-proxy-1 ID=90165a8523f274c1295650eb723da1c4fff32b723b3d604e4045ef6ec4c12ab7 Ref=nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705 User="101:101" State=running Health=healthy RootRO=true Caps=["ALL"] Security=["no-new-privileges:true"] Tmpfs={"/tmp":"rw,noexec,nosuid,nodev,size=1m,mode=0700,uid=101,gid=101","/var/cache/nginx":"rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=101,gid=101"} Memory=134217728 NanoCPU=500000000 PIDs=64 Ports={"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]} Networks=docker-delivery_edge  Mount=bind:/etc/nginx/nginx.conf:RW=false
+PID                 UID                 GID                 COMMAND
+55760               101                 101                 nginx
+55808               101                 101                 nginx
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
+root mount: / overlay ro,relatime,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/152/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/17/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/16/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/15/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/14/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/13/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/12/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/11/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/10/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/9/fs,upperdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/153/fs,workdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/153/work
+tmpfs permissions: 700 101:101 /tmp
+tmpfs mount: /tmp tmpfs rw,nosuid,nodev,noexec,relatime,size=1024k,mode=700,uid=101,gid=101
+tmpfs permissions: 700 101:101 /var/cache/nginx
+tmpfs mount: /var/cache/nginx tmpfs rw,nosuid,nodev,noexec,relatime,size=16384k,mode=700,uid=101,gid=101
+/docker-delivery-api-1 ID=2e62c03aacc76f5e8a0624d8478256b3277ce275b89446c1b0ba8c2cf21e157c Ref=ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e User="10001:10001" State=running Health=healthy RootRO=true Caps=["ALL"] Security=["no-new-privileges:true"] Tmpfs={"/tmp":"rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=10001,gid=10001"} Memory=268435456 NanoCPU=1000000000 PIDs=128 Ports={} Networks=docker-delivery_data docker-delivery_edge  Volume=td03-pgsecret:/run/secrets:RW=false
+PID                 UID                 GID                 COMMAND
+55661               10001               10001               gunicorn
+55686               10001               10001               gunicorn
+55687               10001               10001               gunicorn
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
+root mount: / overlay ro,relatime,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/150/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/62/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/54/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/53/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/52/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/51/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/50/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/49/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/48/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/47/fs,upperdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/151/fs,workdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/151/work
+tmpfs permissions: 700 10001:10001 /tmp
+tmpfs mount: /tmp tmpfs rw,nosuid,nodev,noexec,relatime,size=16384k,mode=700,uid=10001,gid=10001
+/docker-delivery-db-1 ID=71e052d15518fca9a8ee275e19d20bc072696e8063f6daa850a026538d34334d Ref=postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551 User="" State=running Health=healthy RootRO=false Caps=null Security=null Tmpfs=null Memory=268435456 NanoCPU=1000000000 PIDs=128 Ports={} Networks=docker-delivery_data  Mount=bind:/docker-entrypoint-initdb.d/001-schema.sql:RW=false Volume=td03-pgsecret:/run/secrets:RW=false Volume=td03-pgdata:/var/lib/postgresql/data:RW=true
+PID                 UID                 GID                 COMMAND
+55560               70                  70                  postgres
+55603               70                  70                  postgres
+55604               70                  70                  postgres
+55606               70                  70                  postgres
+55607               70                  70                  postgres
+55608               70                  70                  postgres
+Metadata: 700 70:70 /var/lib/postgresql/data
+Metadata: 440 70:10001 /run/secrets/postgres_password.txt
+Volume td03-pgdata 2026-11-29T13:54:50Z {"course.environment":"course-lab","course.lab":"TD03"}
+Volume td03-pgsecret 2026-11-29T13:54:50Z {"course.environment":"course-lab","course.lab":"TD03"}
+docker-delivery_edge Driver=bridge Internal=false
+docker-delivery_data Driver=bridge Internal=true
+127.0.0.1:8080
+evidence/TD05/sbom.cdx.json: OK
+evidence/TD05/vulnerabilities.json: OK

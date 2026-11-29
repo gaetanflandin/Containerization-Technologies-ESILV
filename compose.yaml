@@ -26,6 +26,7 @@ services:
       - db-data:/var/lib/postgresql/data
       - *password-volume
       - ./db/init/001-schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    # PostgreSQL also needs a writable socket directory at /var/run/postgresql.
     networks:
       - data
     expose:
@@ -46,11 +47,19 @@ services:
     image: "${DELIVERY_API_IMAGE:?Load the immutable image reference from release.env}"
     labels: *course-labels
     user: "10001:10001"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    tmpfs:
+      - "/tmp:rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=10001,gid=10001"
     environment:
       <<: *database-environment
       APP_ENVIRONMENT: course-lab
       DATABASE_HOST: db
       DATABASE_PORT: "5432"
+      PYTHONDONTWRITEBYTECODE: "1"
     volumes:
       - *password-volume
     networks:
@@ -72,11 +81,19 @@ services:
     mem_limit: 256m
     cpus: 1.0
     pids_limit: 128
-    # STUDENT-TASK(TD05): prove the non-root, read-only, capability, privilege and temporary-filesystem controls.
 
   proxy:
     image: nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
     labels: *course-labels
+    user: "101:101"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    tmpfs:
+      - "/tmp:rw,noexec,nosuid,nodev,size=1m,mode=0700,uid=101,gid=101"
+      - "/var/cache/nginx:rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=101,gid=101"
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
@@ -97,7 +114,6 @@ services:
     mem_limit: 128m
     cpus: 0.5
     pids_limit: 64
-    # STUDENT-TASK(TD05): apply and test the proxy least-privilege controls.
 
 networks:
   edge:

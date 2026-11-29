@@ -1,0 +1,35 @@
+recorded_at_utc=2026-11-29T19:11:41Z
+api_image=ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e
+trivy_image=aquasec/trivy:0.73.0@sha256:4bbf3824d974b70f27631005e2e6194d4d8fbd6e72c4a9e04cf521e25c5cb07f
+platform=linux/amd64
+Step 1 reference and running image verified.
+image_save_exit=0
+Nonempty temporary archive: bytes=50631680
+Scanner receives a single read-only bind of the temporary directory at /scan. No daemon socket, host root, devices or host namespaces configured.
+trivy_version_command_exit=0
+sbom_started_utc=2026-11-29T19:11:52Z
+sbom_exit=0
+sbom_finished_utc=2026-11-29T19:11:54Z
+vulnerability_scan_started_utc=2026-11-29T19:11:54Z
+vulnerability_scan_exit=0
+vulnerability_scan_finished_utc=2026-11-29T19:12:38Z
+CycloneDX components: 101
+Vulnerability targets: 2
+Vulnerability findings (occurrences): 312
+  CRITICAL: 0
+  HIGH: 61
+  MEDIUM: 142
+  LOW: 91
+  UNKNOWN: 18
+Target: /scan/api.tar (debian 13.7) (304 findings)
+Target: Python (8 findings)
+evidence/TD05/sbom.cdx.json: OK
+evidence/TD05/vulnerabilities.json: OK
+Temporary image archive removed after both runs.
+Verified scanner version: Version: 0.73.0
+Observed database update messages:
+2026-11-29T19:11:54Z	INFO	[vulndb] Need to update DB
+2026-11-29T19:11:54Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-11-29T19:11:54Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-11-29T19:12:36Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+Database available and refreshed for this run; no separate upstream publication timestamp recorded.
