@@ -1,0 +1,17 @@
+SQL: INSERT INTO items (name) VALUES (td03-sql-d8c17ee4412b4e1d) RETURNING id, name, created_at;
+SQL_INSERT={"id":1,"name":"td03-sql-d8c17ee4412b4e1d","created_at":"2026-11-29T14:03:02.800562+00:00"}
+POST payload name=td03-api-d8c17ee4412b4e1d
+Traceback (most recent call last):
+  File "<stdin>", line 32, in <module>
+  File "<stdin>", line 18, in request
+AttributeError: 'Request' object has no attribute 'method'
+
+--- Reprise après correction avec Request.get_method() ---
+/postgres ID=6a16c4af93c413e1eb8d5d7cc8fb01afa006468973c30707610da5380e6e8147 Status=running HostPortBindings={} Volume=td03-pgsecret:/run/secrets:RW=false Volume=td03-pgdata:/var/lib/postgresql/data:RW=true
+/delivery-api ID=12b8aecb6b3c7cb63959f0c59bd7d0de55ac343b17a8d27b4cc55f4cfbc3aeb3 Status=running HostPortBindings={} Volume=td03-pgsecret:/run/secrets:RW=false
+SQL_RECORD={"id":1,"name":"td03-sql-d8c17ee4412b4e1d","created_at":"2026-11-29T14:03:02.800562+00:00"}
+GET /readyz HTTP 200 {"dependency":"postgres","status":"ready"}
+GET /healthz HTTP 200 {"application":"delivery-api","status":"ok"}
+POST /api/items HTTP 201 {"created_at":"Sun, 29 Nov 2026 14:06:23 GMT","id":2,"name":"td03-api-d8c17ee4412b4e1d"}
+GET /api/items/2 HTTP 200 {"created_at":"Sun, 29 Nov 2026 14:06:23 GMT","id":2,"name":"td03-api-d8c17ee4412b4e1d"}
+API_RECORD={"created_at": "Sun, 29 Nov 2026 14:06:23 GMT", "id": 2, "name": "td03-api-d8c17ee4412b4e1d"}

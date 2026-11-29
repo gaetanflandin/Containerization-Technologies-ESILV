@@ -1,0 +1,7 @@
+/postgres ID=7ecef43f3bba9c2af74f90f988443df08035e52e0cf0735cb2277a1b9b728cbe Status=running Lab=TD03 Environment=course-lab PortBindings={}
+/delivery-api ID=e806730a059d6b22121aa26c025ae422249cf94d06fb1399579d45616658a467 Status=running Lab=TD03 Environment=course-lab PortBindings={}
+td03-private 71bf927607eda1fdcc651e9e5a8ab31a5437e6dfb96546a14cac72cf5df73b5c true TD03 course-lab
+td03-pgdata 2026-11-29T13:54:50Z TD03 course-lab
+td03-pgsecret 2026-11-29T13:54:50Z TD03 course-lab
+Password file metadata: mode=440 UID=70 GID=10001
+127.0.0.1:5432 - accepting connections

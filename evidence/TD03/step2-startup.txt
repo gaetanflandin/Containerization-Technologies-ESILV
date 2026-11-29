@@ -1,0 +1,11 @@
+["postgres@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551"]
+["delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e","ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e"]
+6a16c4af93c413e1eb8d5d7cc8fb01afa006468973c30707610da5380e6e8147
+127.0.0.1:5432 - accepting connections
+PostgreSQL SQL check: public.items exists in delivery
+12b8aecb6b3c7cb63959f0c59bd7d0de55ac343b17a8d27b4cc55f4cfbc3aeb3
+["postgres@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551"]
+["delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e","ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e"]
+127.0.0.1:5432 - accepting connections
+PostgreSQL SQL check: public.items exists in delivery
+Rerun: identical service container IDs and start times.

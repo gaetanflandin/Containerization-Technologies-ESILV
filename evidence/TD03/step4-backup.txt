@@ -1,0 +1,3 @@
+docker exec --user postgres postgres pg_dump -w -U delivery -d delivery -Fc > backup file
+test -s backups/td03.dump: PASS
+Archive=backups/td03.dump mode=600 bytes=2746

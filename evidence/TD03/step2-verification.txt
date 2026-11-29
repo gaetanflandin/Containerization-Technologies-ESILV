@@ -1,0 +1,22 @@
+Network=td03-private Driver=bridge Internal=true Labels={"course.environment":"course-lab","course.lab":"TD03"}
+Name=/postgres Image=postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551 Status=running Labels={"course.environment":"course-lab","course.lab":"TD03","course.td03.launch-sha256":"5598b0821bb16b98228c55da0aef5c6062d124f0c9bb94321efc963d590e3ee7","desktop.docker.io/wsl-distro":"Ubuntu-24.04"} Networks={"td03-private":{"Aliases":null,"DNSNames":["postgres","6a16c4af93c4"],"DriverOpts":null,"EndpointID":"e67db411cdf2bff6e55e6162e2af940dfe9b44838da59a285739f518c54cae28","Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"GwPriority":0,"IPAMConfig":null,"IPAddress":"172.18.0.2","IPPrefixLen":16,"IPv6Gateway":"","Links":null,"MacAddress":"82:bb:74:8f:6b:c0","NetworkID":"71bf927607eda1fdcc651e9e5a8ab31a5437e6dfb96546a14cac72cf5df73b5c"}} PortBindings={} Ports={"5432/tcp":null} Memory=268435456 NanoCPUs=1000000000 PidsLimit=128
+bind /run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu-24.04/504a1de506a07c9a4dbef4cb7e6e96a8252cc09b0e6908f5070711276dd2bd1a -> /docker-entrypoint-initdb.d/001-schema.sql RW=false
+volume td03-pgsecret -> /run/secrets RW=false
+volume td03-pgdata -> /var/lib/postgresql/data RW=true
+
+Name=/delivery-api Image=ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e Status=running Labels={"course.environment":"course-lab","course.lab":"TD03","course.td03.launch-sha256":"ba7c970f449ed8f4956a87291e0a009fa5a15e2421dddaf06157353f5f03edaa","desktop.docker.io/wsl-distro":"Ubuntu-24.04","org.opencontainers.image.revision":"07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955","org.opencontainers.image.source":"https://github.com/gaetanflandin/Containerization-Technologies-ESILV","org.opencontainers.image.version":"2.0.0"} Networks={"td03-private":{"Aliases":null,"DNSNames":["delivery-api","12b8aecb6b3c"],"DriverOpts":null,"EndpointID":"e94f46c69a3dfad6e777b355f2ac551a96967c07a8abc6b4af9d542d8c3c0ae4","Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"GwPriority":0,"IPAMConfig":null,"IPAddress":"172.18.0.3","IPPrefixLen":16,"IPv6Gateway":"","Links":null,"MacAddress":"c2:a4:3b:28:76:af","NetworkID":"71bf927607eda1fdcc651e9e5a8ab31a5437e6dfb96546a14cac72cf5df73b5c"}} PortBindings={} Ports={"8000/tcp":null} Memory=268435456 NanoCPUs=1000000000 PidsLimit=128
+volume td03-pgsecret -> /run/secrets RW=false
+
+volume td03-pgdata /var/lib/postgresql/data true
+bind  /docker-entrypoint-initdb.d/001-schema.sql false
+Mounted schema SHA-256 matches supplied file: 48a645741f08f2a73c05d5d9837ff88d3b1e065063de73e639ce2f4d2ed26fec
+Secret mode=440 UID=70 GID=10001
+Secret mode=440 UID=70 GID=10001
+API Docker DNS: postgres -> 172.18.0.2
+Peer Docker DNS: postgres -> 172.18.0.2
+Peer Docker DNS: delivery-api -> 172.18.0.3
+GET http://delivery-api:8000/readyz: HTTP 200 {"dependency": "postgres", "status": "ready"}
+GET http://delivery-api:8000/healthz: HTTP 200 {"application": "delivery-api", "status": "ok"}
+GET http://delivery-api:8000/version: HTTP 200 {"application": "delivery-api", "environment": "course-lab", "git_sha": "07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955", "version": "2.0.0"}
+delivery-api Up 54 seconds (healthy)
+postgres Up 57 seconds

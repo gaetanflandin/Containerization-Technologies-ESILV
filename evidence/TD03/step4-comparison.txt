@@ -1,0 +1,6 @@
+Restored records identical to both original rows (id, name, created_at).
+Both working rows unchanged.
+Working container IDs and startup times unchanged across restore.
+127.0.0.1:5432 - accepting connections
+Working API /healthz: HTTP 200 {"application": "delivery-api", "status": "ok"}
+Working API /readyz: HTTP 200 {"dependency": "postgres", "status": "ready"}

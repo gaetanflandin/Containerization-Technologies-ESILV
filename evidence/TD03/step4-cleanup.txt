@@ -1,0 +1,12 @@
+docker stop 4ac42c79c1cdc00deb6751044d788d13f53d3347fd42469a9e39e6f65aba24da
+docker rm 4ac42c79c1cdc00deb6751044d788d13f53d3347fd42469a9e39e6f65aba24da
+4ac42c79c1cdc00deb6751044d788d13f53d3347fd42469a9e39e6f65aba24da
+4ac42c79c1cdc00deb6751044d788d13f53d3347fd42469a9e39e6f65aba24da
+docker volume rm td03-restore-data
+td03-restore-data
+td03-private 71bf927607eda1fdcc651e9e5a8ab31a5437e6dfb96546a14cac72cf5df73b5c true TD03 course-lab
+td03-pgdata 2026-11-29T13:54:50Z TD03 course-lab
+td03-pgsecret 2026-11-29T13:54:50Z TD03 course-lab
+/postgres 7ecef43f3bba9c2af74f90f988443df08035e52e0cf0735cb2277a1b9b728cbe running PortBindings={}
+/delivery-api e806730a059d6b22121aa26c025ae422249cf94d06fb1399579d45616658a467 running PortBindings={}
+backups/td03.dump: OK

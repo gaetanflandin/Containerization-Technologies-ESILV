@@ -1,0 +1,14 @@
+71bf927607eda1fdcc651e9e5a8ab31a5437e6dfb96546a14cac72cf5df73b5c
+td03-pgdata
+td03-pgsecret
+Network=td03-private Driver=bridge Internal=true Labels={"course.environment":"course-lab","course.lab":"TD03"}
+Volume=td03-pgdata Driver=local Labels={"course.environment":"course-lab","course.lab":"TD03"}
+Volume=td03-pgsecret Driver=local Labels={"course.environment":"course-lab","course.lab":"TD03"}
+PostgreSQL RepoDigests=["postgres@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551"]
+API RepoDigests=["delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e","ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e"] User=10001:10001
+PostgreSQL process UID:GID=70:70
+Host file=/home/fland/Containerization/project_starter/secrets/postgres_password.txt mode=600 UID=1000 GID=1000
+Volume file=/run/secrets/postgres_password.txt mode=440 UID=70 GID=10001
+PostgreSQL read OK (read-only mount), UID=70 GID=70
+API read OK (read-only mount), UID=10001 GID=10001
+No temporary secret-volume helper remains.

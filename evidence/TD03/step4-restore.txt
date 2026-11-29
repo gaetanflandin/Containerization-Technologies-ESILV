@@ -1,0 +1,25 @@
+td03-restore-data
+template parsing error: template: :1:15: executing "" at <.Config.Labels>: map has no entry for key "Config"
+
+Retry of metadata inspection with the Docker volume .Labels field.
+td03-restore-data 2026-11-29T14:56:42Z {"course.environment":"course-lab","course.lab":"TD03"}
+127.0.0.1:5432 - accepting connections
+Working API /healthz: HTTP 200 {"application": "delivery-api", "status": "ok"}
+Working API /readyz: HTTP 200 {"dependency": "postgres", "status": "ready"}
+Name=/td03-restore ID=4ac42c79c1cdc00deb6751044d788d13f53d3347fd42469a9e39e6f65aba24da Image=postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551 Labels={"course.environment":"course-lab","course.lab":"TD03","desktop.docker.io/wsl-distro":"Ubuntu-24.04"} Network=none PortBindings={} Volume=td03-pgsecret:/run/secrets:RW=false Volume=td03-restore-data:/var/lib/postgresql/data:RW=true
+td03-restore-data /var/lib/postgresql/data true
+td03-pgsecret /run/secrets false
+127.0.0.1:5432 - no response
+127.0.0.1:5432 - accepting connections
+127.0.0.1:5432 - accepting connections
+Disposable database initialized without public.items.
+backups/td03.dump: OK
+docker exec -i --user postgres td03-restore pg_restore -w -U delivery -d delivery_restore --exit-on-error --single-transaction --verbose < backups/td03.dump
+pg_restore: connecting to database for restore
+pg_restore: creating TABLE "public.items"
+pg_restore: creating SEQUENCE "public.items_id_seq"
+pg_restore: creating SEQUENCE OWNED BY "public.items_id_seq"
+pg_restore: creating DEFAULT "public.items id"
+pg_restore: processing data for table "public.items"
+pg_restore: executing SEQUENCE SET items_id_seq
+pg_restore: creating CONSTRAINT "public.items items_pkey"
