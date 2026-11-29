@@ -1,0 +1,8 @@
+Container=/td02-api ID=35d4d53bb3e45c1b1677cc2ba70a6887d08731ede02d44865bb7067e7efdce6c course.lab=TD02
+docker stop 35d4d53bb3e45c1b1677cc2ba70a6887d08731ede02d44865bb7067e7efdce6c
+35d4d53bb3e45c1b1677cc2ba70a6887d08731ede02d44865bb7067e7efdce6c
+docker rm 35d4d53bb3e45c1b1677cc2ba70a6887d08731ede02d44865bb7067e7efdce6c
+35d4d53bb3e45c1b1677cc2ba70a6887d08731ede02d44865bb7067e7efdce6c
+ss -ltn 'sport = :8080'
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+Port TCP 8080 libre

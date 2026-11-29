@@ -1,0 +1,10 @@
+git rev-parse HEAD: 07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955
+docker image inspect delivery-api:07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955: {"org.opencontainers.image.revision":"07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955","org.opencontainers.image.source":"https://github.com/gaetanflandin/Containerization-Technologies-ESILV","org.opencontainers.image.version":"2.0.0"} 10001:10001
+evidence/TD02/step3-http.txt: 07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955 version 2.0.0 HTTP 200/200/503
+evidence/TD02/step4-http.txt: 07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955 version 2.0.0 HTTP 200/200/503
+registry-digest.txt: sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e
+pull-digest.txt: sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e
+release.env: DELIVERY_API_IMAGE=ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e
+build-first.txt: 0 lignes CACHED
+build-second.txt: 9 lignes CACHED
+build-corrected.txt: 8 lignes CACHED

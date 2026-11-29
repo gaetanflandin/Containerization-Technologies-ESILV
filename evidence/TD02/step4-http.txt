@@ -1,0 +1,33 @@
+GET /healthz
+HTTP 200 OK
+Server: gunicorn
+Date: Sun, 29 Nov 2026 13:34:17 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 45
+X-Request-ID: 384bedce-93f5-4474-8730-b14161c7efa2
+
+{"application":"delivery-api","status":"ok"}
+
+GET /version
+HTTP 200 OK
+Server: gunicorn
+Date: Sun, 29 Nov 2026 13:34:17 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 129
+X-Request-ID: 04a2e66d-7cff-40ac-9c6e-b229ef10e4eb
+
+{"application":"delivery-api","environment":"course-lab","git_sha":"07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955","version":"2.0.0"}
+
+GET /readyz
+HTTP 503 SERVICE UNAVAILABLE
+Server: gunicorn
+Date: Sun, 29 Nov 2026 13:34:20 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 47
+X-Request-ID: 4d47d0c4-42ef-483d-be7f-50d8509405db
+
+{"dependency":"postgres","status":"not_ready"}
+

@@ -1,0 +1,3 @@
+Container=/td02-api-digest ID=b5afedb800540eb279bf016778c8c724a58835852beaa092edb5cdc0b58867bb Reference=ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e Ports={"8000/tcp":[{"HostIp":"127.0.0.1","HostPort":"8081"}]}
+b5afedb800540eb279bf016778c8c724a58835852beaa092edb5cdc0b58867bb
+Original container=/td02-api State=running Health=healthy

@@ -1,0 +1,2 @@
+10001:10001 {"org.opencontainers.image.revision":"5c165cfab2186f287acc3d5a6c64f8f18caa2e70","org.opencontainers.image.source":"https://github.com/gaetanflandin/Containerization-Technologies-ESILV","org.opencontainers.image.version":"2.0.0"}
+healthcheck={"Test":["CMD-SHELL","python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).close()\""],"Interval":30000000000,"Timeout":5000000000,"StartPeriod":10000000000,"Retries":3} stop_signal=SIGTERM cmd=["gunicorn","--config","gunicorn.conf.py","wsgi:application"]

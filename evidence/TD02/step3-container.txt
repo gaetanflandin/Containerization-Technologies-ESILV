@@ -1,0 +1,2 @@
+CONTAINER ID   IMAGE                                                   COMMAND                  CREATED         STATUS                   PORTS                      NAMES
+35d4d53bb3e4   delivery-api:07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955   "gunicorn --config g…"   2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:8080->8000/tcp   td02-api

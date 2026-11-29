@@ -1,0 +1,15 @@
+Name:      ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api:07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e
+           
+Manifests: 
+  Name:        ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api:07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955@sha256:bacc68e0c506f3692749a6c26202c779ac72cd27a4e1353a2c2fcfa61e126487
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api:07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955@sha256:910263c76f6549835e983bef4f90830c796b19335bd4fe7affab08ce4862dc30
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:bacc68e0c506f3692749a6c26202c779ac72cd27a4e1353a2c2fcfa61e126487
+    vnd.docker.reference.type:   attestation-manifest

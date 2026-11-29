@@ -1,0 +1,141 @@
+The push refers to repository [ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api]
+3764a9a7d1e8: Waiting
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+2bd790591e0e: Waiting
+3764a9a7d1e8: Waiting
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+2bd790591e0e: Waiting
+3764a9a7d1e8: Waiting
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+3764a9a7d1e8: Waiting
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+44136fa355b3: Pushed
+b0dc7f87bef1: Waiting
+b0dc7f87bef1: Waiting
+b0dc7f87bef1: Waiting
+b0dc7f87bef1: Waiting
+3764a9a7d1e8: Pushed
+06ad939ed42b: Waiting
+06ad939ed42b: Waiting
+b0dc7f87bef1: Waiting
+06ad939ed42b: Waiting
+06ad939ed42b: Waiting
+576aa17e7b59: Waiting
+a66b8144c982: Waiting
+2bd790591e0e: Pushed
+a66b8144c982: Waiting
+576aa17e7b59: Waiting
+576aa17e7b59: Waiting
+a66b8144c982: Waiting
+a66b8144c982: Waiting
+576aa17e7b59: Waiting
+a66b8144c982: Waiting
+576aa17e7b59: Waiting
+1bd276f245cf: Waiting
+06ad939ed42b: Pushed
+1bd276f245cf: Waiting
+1bd276f245cf: Waiting
+1bd276f245cf: Waiting
+1bd276f245cf: Waiting
+1bd276f245cf: Waiting
+cfa5626472c4: Waiting
+b0dc7f87bef1: Pushed
+cfa5626472c4: Waiting
+cfa5626472c4: Waiting
+a66b8144c982: Pushed
+cfa5626472c4: Waiting
+9c1575974bb9: Waiting
+cfa5626472c4: Waiting
+9c1575974bb9: Waiting
+cfa5626472c4: Waiting
+9c1575974bb9: Waiting
+cfa5626472c4: Waiting
+9c1575974bb9: Waiting
+9c1575974bb9: Waiting
+9c1575974bb9: Waiting
+1bd276f245cf: Pushed
+576aa17e7b59: Pushed
+6b37362b3da7: Pushed
+cfa5626472c4: Pushed
+9c1575974bb9: Pushed
+error from registry: denied
+denied
+
+TD02 Step 4 — BLOCKED: GHCR push failed.
+
+--- GHCR push retry ---
+The push refers to repository [ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api]
+3764a9a7d1e8: Waiting
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+3764a9a7d1e8: Waiting
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+3764a9a7d1e8: Layer already exists
+2bd790591e0e: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Layer already exists
+b0dc7f87bef1: Waiting
+06ad939ed42b: Waiting
+a66b8144c982: Waiting
+06ad939ed42b: Waiting
+a66b8144c982: Waiting
+576aa17e7b59: Waiting
+2bd790591e0e: Already exists
+44136fa355b3: Already exists
+1bd276f245cf: Waiting
+b0dc7f87bef1: Waiting
+576aa17e7b59: Waiting
+cfa5626472c4: Waiting
+9c1575974bb9: Waiting
+1bd276f245cf: Waiting
+b0dc7f87bef1: Layer already exists
+06ad939ed42b: Layer already exists
+a66b8144c982: Layer already exists
+576aa17e7b59: Layer already exists
+cfa5626472c4: Waiting
+9c1575974bb9: Waiting
+1bd276f245cf: Layer already exists
+cfa5626472c4: Layer already exists
+9c1575974bb9: Layer already exists
+07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955: digest: sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e size: 856
