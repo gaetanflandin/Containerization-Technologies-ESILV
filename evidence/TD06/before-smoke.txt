@@ -1,0 +1,2 @@
+PASS: liveness, readiness, and release-identity checks succeeded
+exit_code=0

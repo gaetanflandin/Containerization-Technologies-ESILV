@@ -9,8 +9,18 @@ set +a
 
 export BASE_URL="http://${COURSE_PROXY_BIND}:${COURSE_PROXY_PORT}"
 export EXPECTED_GIT_SHA=07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955
+export EXPECTED_APP_VERSION=2.0.0
 
-python3 - "$APP_ROOT" <<'PY'
+case "$#" in
+  0) ;;
+  4)
+    [[ "$1" == --release && "$3" =~ ^[a-f0-9]{40}$ && -n "$4" ]] || exit 64
+    export DELIVERY_API_IMAGE="$2" EXPECTED_GIT_SHA="$3" EXPECTED_APP_VERSION="$4"
+    ;;
+  *) echo "Usage: $0 [--release IMAGE GIT_SHA VERSION]" >&2; exit 64 ;;
+esac
+
+python3 - "$APP_ROOT" "$#" <<'PY'
 import json
 import os
 import re
@@ -41,9 +51,11 @@ require(set(output(*compose, "config", "--services").splitlines()) == services, 
 require(set(output(*compose, "ps", "--all", "--services").splitlines()) == services, "unexpected deployed services")
 
 reference = os.environ["DELIVERY_API_IMAGE"]
-scanned = Path(sys.argv[1], "evidence/TD05/scanned-digest.txt").read_text().strip()
-require(re.fullmatch(r"ghcr\.io/[^@]+@sha256:[0-9a-f]{64}", reference) and reference == scanned,
-        "release reference is not the exact scanned GHCR digest")
+require(re.fullmatch(r"ghcr\.io/[a-z0-9]+(?:[._-][a-z0-9]+)*(?:/[a-z0-9]+(?:[._-][a-z0-9]+)*)+@sha256:[0-9a-f]{64}", reference),
+        "release reference is not a lowercase immutable GHCR digest")
+if sys.argv[2] == "0":
+    scanned = Path(sys.argv[1], "evidence/TD05/scanned-digest.txt").read_text().strip()
+    require(reference == scanned, "release reference differs from the TD05 scan")
 image = inspect("image", "inspect", reference)
 require(reference in image["RepoDigests"], "registry digest absent from local image metadata")
 require(inspect("network", "inspect", f"{project}_data")["Internal"], "database network is not internal")
@@ -78,7 +90,7 @@ for service, networks, limits in (
     if service == "api":
         labels = config["Labels"]
         require(config["Image"] == reference and container["Image"] == image["Id"], "running API image differs")
-        require(labels["org.opencontainers.image.version"] == "2.0.0" and
+        require(labels["org.opencontainers.image.version"] == os.environ["EXPECTED_APP_VERSION"] and
                 labels["org.opencontainers.image.revision"] == os.environ["EXPECTED_GIT_SHA"], "unexpected API OCI labels")
         print(f"API: {reference}; version={labels['org.opencontainers.image.version']} revision={labels['org.opencontainers.image.revision']}")
     if service == "db":
@@ -118,7 +130,7 @@ base = os.environ["BASE_URL"]
 for endpoint, fields in (
     ("/healthz", {"application": "delivery-api", "status": "ok"}),
     ("/readyz", {"status": "ready", "dependency": "postgres"}),
-    ("/version", {"version": "2.0.0", "git_sha": os.environ["EXPECTED_GIT_SHA"]}),
+    ("/version", {"version": os.environ["EXPECTED_APP_VERSION"], "git_sha": os.environ["EXPECTED_GIT_SHA"]}),
 ):
     with urlopen(base + endpoint, timeout=5) as response:
         body = json.load(response)

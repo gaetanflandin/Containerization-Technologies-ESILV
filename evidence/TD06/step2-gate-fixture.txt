@@ -1,0 +1,7 @@
+Fixture: existing TD05 reports for P; no CI run or new candidate.
+inventory exit_code=0
+sbom.cdx.json: OK
+vulnerabilities.json: OK
+BLOCKED: Official TD06 release criteria for HIGH/CRITICAL, fixability and reviewer approval were not established from the supplied public requirements.
+gate exit_code=1
+Fixture classification: {'fixed': 8, 'unfixed': 53} {'fixed': 0, 'unfixed': 0} ; policy: BLOCKED

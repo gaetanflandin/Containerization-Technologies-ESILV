@@ -1,0 +1,9 @@
+bash -n scripts/deploy.sh exit_code=0
+bash -n scripts/rollback.sh exit_code=0
+bash -n scripts/release-runbook.sh exit_code=0
+bash -n scripts/regression.sh exit_code=0
+bash -n scripts/verify_runtime_contract.sh exit_code=0
+docker compose --env-file .env.example -p docker-delivery config --quiet exit_code=0
+PASS: workflow and Dockerfile policy checks; resolved Compose policy checks
+workflow validator exit_code=0
+git diff --check exit_code=0

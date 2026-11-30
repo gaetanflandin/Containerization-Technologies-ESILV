@@ -1,0 +1,2 @@
+ERROR: supply exactly one lowercase immutable ghcr.io/...@sha256:<64 hex> reference.
+exit_code=64

@@ -1,0 +1,29 @@
+Deliberate violation: excessive-write.yml
+FAIL: scan must consume published candidate with read-only registry access
+exit_code=1
+Deliberate violation: missing-digest.yml
+FAIL: missing verified registry digest output
+exit_code=1
+Deliberate violation: missing-gate.yml
+FAIL: release policy gate missing or bypassed
+exit_code=1
+Deliberate violation: missing-scan.yml
+FAIL: scan input is not the published digest
+exit_code=1
+Deliberate violation: missing-source-test.yml
+FAIL: missing source verification: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+exit_code=1
+Deliberate violation: mutable-image.yml
+FAIL: candidate build is not bound to the full source SHA and base pin
+exit_code=1
+Deliberate violation: pr-publication.yml
+FAIL: publication requires successful validation and a coursework push in the authorized repository
+exit_code=1
+Deliberate violation: ssh-in-ci.yml
+FAIL: validate: deployment-host access in CI
+exit_code=1
+Deliberate violation: unpinned-action.yml
+FAIL: validate: unpinned or unapproved action actions/checkout@v7
+exit_code=1
+PASS: workflow and Dockerfile policy checks
+Original workflow still valid.

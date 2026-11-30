@@ -4,6 +4,7 @@ set -Eeuo pipefail
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 source "$script_dir/course-env.sh"
 source "$APP_ROOT/release.env"
+DELIVERY_API_IMAGE="${REGRESSION_IMAGE_REF:-$DELIVERY_API_IMAGE}"
 export DELIVERY_API_IMAGE
 
 export BASE_URL="${BASE_URL:-http://127.0.0.1:${COURSE_HTTP_PORT:-8080}}"

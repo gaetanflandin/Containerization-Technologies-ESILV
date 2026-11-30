@@ -1,0 +1,16 @@
+validate: Bash syntax OK: Verify source and locked tests
+validate: Bash syntax OK: Validate workflow and runtime definitions
+publish: Bash syntax OK: Confirm candidate source and build inputs
+publish: Bash syntax OK: Confirm registry digest and export candidate reference
+supply-chain: Bash syntax OK: Scan the exact published digest using a read-only image archive
+release-candidate: Bash syntax OK: Apply release gate
+## main...origin/main
+ M .github/workflows/container-delivery.yml
+ M scripts/deploy.sh
+ M scripts/regression.sh
+ M scripts/rollback.sh
+ M scripts/verify_runtime_contract.sh
+?? requirements-ci.txt
+?? scripts/ci-release-evidence.py
+?? scripts/release-runbook.sh
+?? scripts/validate-ci-policy.py

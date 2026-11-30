@@ -1,0 +1,14 @@
+* main                9c0910c [origin/main] docs: add TD05 live checkpoint evidence
+  remotes/origin/main 9c0910c docs: add TD05 live checkpoint evidence
+https://github.com/gaetanflandin/Containerization-Technologies-ESILV.git
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+git ls-remote exit_code=128
+Get "https://ghcr.io/v2/gaetanflandin/containerization-technologies-esilv/delivery-api/manifests/sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e": unauthorized
+GHCR manifest P exit_code=1
+Public action commit actions/checkout: HTTP 200
+Public action commit actions/setup-python: HTTP 200
+Public action commit docker/setup-buildx-action: HTTP 200
+Public action commit docker/login-action: HTTP 200
+Public action commit docker/build-push-action: HTTP 200
+Public action commit actions/upload-artifact: HTTP 200
+Runtime IDs, startup times, host bindings, volumes and image P unchanged.
