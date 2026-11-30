@@ -16,6 +16,7 @@ PUBLISH_GUARD = (
     "github.event_name == 'push' && github.ref == 'refs/heads/coursework' && "
     f"github.repository == '{REPOSITORY}'"
 )
+DOWNLOAD_ARTIFACT = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"
 
 
 class PolicyError(Exception):
@@ -38,7 +39,7 @@ def course_pins():
     env = dict(re.findall(r"^export (\w+)='([^']+)'$", (ROOT / "versions.env").read_text(), re.M))
     keys = ("CHECKOUT", "SETUP_PYTHON", "SETUP_BUILDX", "LOGIN", "BUILD_PUSH", "UPLOAD_ARTIFACT")
     actions = {f"{env[f'ACTION_{key}_REPOSITORY']}@{env[f'ACTION_{key}_SHA']}" for key in keys}
-    return env, actions
+    return env, actions | {DOWNLOAD_ARTIFACT}
 
 
 def body(job):
@@ -56,7 +57,7 @@ def validate_workflow(path, actions):
     require(workflow["env"]["IMAGE"] == IMAGE, "unexpected GHCR namespace")
     jobs = workflow["jobs"]
     require(set(jobs) == {"validate", "publish", "supply-chain", "release-candidate"}, "unexpected CI job graph")
-    validate, publish, scan, gate = (jobs[key] for key in ("validate", "publish", "supply-chain", "release-candidate"))
+    validate, publish, scan, release = (jobs[key] for key in ("validate", "publish", "supply-chain", "release-candidate"))
     require("needs" not in validate and "if" not in validate, "source validation must run on pull requests")
     require(publish.get("if") == PUBLISH_GUARD and publish.get("needs") == "validate",
             "publication requires successful validation and a coursework push in the authorized repository")
@@ -64,7 +65,7 @@ def validate_workflow(path, actions):
             "only the publishing job may write packages")
     require(scan.get("needs") == "publish" and scan.get("permissions") == {"contents": "read", "packages": "read"},
             "scan must consume published candidate with read-only registry access")
-    require(set(gate.get("needs", ())) == {"publish", "supply-chain"}, "missing release gate dependency")
+    require(set(release.get("needs", ())) == {"publish", "supply-chain"}, "missing release validation dependency")
     for name in ("validate", "release-candidate"):
         require("permissions" not in jobs[name], f"{name} must inherit read-only permissions")
     for name, job in jobs.items():
@@ -100,7 +101,15 @@ def validate_workflow(path, actions):
             if action.startswith("actions/upload-artifact@"):
                 require(1 <= settings.get("retention-days", 0) <= 14 and settings.get("if-no-files-found") == "error",
                         f"{name}: unbounded or optional evidence")
-                require(settings.get("path") in {"ci-evidence/", "ci-evidence/release-policy.json"}, f"{name}: unsafe artifact path")
+                expected = {"supply-chain": ("candidate-inspection", "ci-evidence/"),
+                            "release-candidate": ("release", "ci-release/")}
+                require((settings.get("name"), settings.get("path")) == expected.get(name),
+                        f"{name}: unexpected artifact name or path")
+            if action.startswith("actions/download-artifact@"):
+                require(name == "release-candidate" and settings == {
+                    "artifact-ids": "${{ needs.supply-chain.outputs.artifact_id }}", "path": "ci-evidence",
+                    "digest-mismatch": "error", "merge-multiple": True,
+                }, f"{name}: inspection must be downloaded by verified same-run artifact ID")
             run = step.get("run", "")
             require(not re.search(r"\b(?:ssh|sshpass|scp|sftp|rsync|ssh-keyscan|ssh-add)\b|\.ssh\b|SSH_(?:KEY|HOST|PRIVATE)|deploy/state|scripts/(?:deploy|rollback)\.sh", run, re.I),
                     f"{name}: deployment-host access in CI")
@@ -133,12 +142,22 @@ def validate_workflow(path, actions):
     for fragment in ('test "$CANDIDATE_IMAGE" = "$IMAGE@$CANDIDATE_DIGEST"', 'docker pull --platform "$COURSE_IMAGE_PLATFORM" "$CANDIDATE_IMAGE"',
                      'docker image save --output "$scan_dir/api.tar" "$CANDIDATE_IMAGE"', 'target=/scan,readonly',
                      '"$TRIVY_IMAGE" image --input /scan/api.tar --format cyclonedx',
-                     '"$TRIVY_IMAGE" image --input /scan/api.tar --scanners vuln --format json', "ci-release-evidence.py inventory"):
+                     '"$TRIVY_IMAGE" image --input /scan/api.tar --scanners vuln --format json > ci-evidence/vulnerabilities-unfiltered.json',
+                     "ci-release-evidence.py inventory"):
         require(fragment in body(scan), f"missing exact-digest scan step: {fragment}")
     require(not re.search(r"--severity\b|--ignore-unfixed\b", body(scan)), "scan must retain all vulnerabilities")
-    require(any(step.get("run") == "python3 scripts/ci-release-evidence.py gate" and "if" not in step
-                and step.get("env", {}).get("SCAN_EVIDENCE") == "${{ needs.supply-chain.outputs.evidence }}"
-                for step in gate["steps"]), "release policy gate missing or bypassed")
+    require(scan["outputs"].get("artifact_id") == "${{ steps.inspection.outputs.artifact-id }}"
+            and any(step.get("id") == "inspection" and step.get("uses", "").startswith("actions/upload-artifact@")
+                    for step in scan["steps"]), "missing inspection artifact output")
+    downloads = [index for index, step in enumerate(release["steps"]) if step.get("uses") == DOWNLOAD_ARTIFACT]
+    checks = [index for index, step in enumerate(release["steps"])
+              if "python3 scripts/ci-release-evidence.py package" in step.get("run", "")
+              and "sha256sum --check --strict artifact-checksums.sha256" in step.get("run", "")
+              and step.get("env", {}).get("SCAN_EVIDENCE") == "${{ needs.supply-chain.outputs.evidence }}"]
+    uploads = [index for index, step in enumerate(release["steps"])
+               if step.get("uses", "").startswith("actions/upload-artifact@") and "if" not in step]
+    require(len(downloads) == len(checks) == len(uploads) == 1 and downloads[0] < checks[0] < uploads[0],
+            "release must download, validate and checksum the inspection evidence before upload")
 
 
 def validate_dockerfile(env):

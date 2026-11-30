@@ -127,6 +127,7 @@ jobs:
       packages: read
     outputs:
       evidence: ${{ steps.scan.outputs.evidence }}
+      artifact_id: ${{ steps.inspection.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -161,9 +162,10 @@ jobs:
           docker run --rm --platform "$COURSE_IMAGE_PLATFORM" --mount "type=bind,source=$scan_dir,target=/scan,readonly" \
             "$TRIVY_IMAGE" image --input /scan/api.tar --format cyclonedx > ci-evidence/sbom.cdx.json 2> ci-evidence/sbom.stderr.txt
           docker run --rm --platform "$COURSE_IMAGE_PLATFORM" --mount "type=bind,source=$scan_dir,target=/scan,readonly" \
-            "$TRIVY_IMAGE" image --input /scan/api.tar --scanners vuln --format json > ci-evidence/vulnerabilities.json 2> ci-evidence/vulnerabilities.stderr.txt
+            "$TRIVY_IMAGE" image --input /scan/api.tar --scanners vuln --format json > ci-evidence/vulnerabilities-unfiltered.json 2> ci-evidence/vulnerabilities.stderr.txt
           python3 scripts/ci-release-evidence.py inventory
       - name: Upload candidate inspection evidence
+        id: inspection
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -171,6 +173,7 @@ jobs:
           path: ci-evidence/
           retention-days: 14
           if-no-files-found: error
+          overwrite: true
 
   release-candidate:
     needs: [publish, supply-chain]
@@ -180,18 +183,30 @@ jobs:
         with:
           ref: ${{ needs.publish.outputs.source_sha }}
           persist-credentials: false
-      - name: Apply release gate
+      - name: Download the inspection artifact from this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.supply-chain.outputs.artifact_id }}
+          path: ci-evidence
+          digest-mismatch: error
+          merge-multiple: true
+      - name: Verify evidence and assemble the release for independent review
         env:
           CANDIDATE_IMAGE: ${{ needs.publish.outputs.image }}
           CANDIDATE_DIGEST: ${{ needs.publish.outputs.digest }}
           SOURCE_SHA: ${{ needs.publish.outputs.source_sha }}
           SCAN_EVIDENCE: ${{ needs.supply-chain.outputs.evidence }}
-        run: python3 scripts/ci-release-evidence.py gate
-      - name: Upload the release policy result
-        if: ${{ !cancelled() }}
+        run: |
+          set -Eeuo pipefail
+          . scripts/course-env.sh
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          python3 scripts/ci-release-evidence.py package
+          (cd ci-release && sha256sum --check --strict artifact-checksums.sha256)
+      - name: Upload release evidence for review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: candidate-release-policy
-          path: ci-evidence/release-policy.json
+          name: release
+          path: ci-release/
           retention-days: 14
           if-no-files-found: error
+          overwrite: true
