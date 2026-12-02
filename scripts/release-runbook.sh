@@ -103,8 +103,8 @@ verify_release() {
   labels=$(release_oci "$ref") || return
   read -r revision version <<< "$labels"
   bash "$script_dir/verify_runtime_contract.sh" --release "$ref" "$revision" "$version" || return
-  REGRESSION_IMAGE_REF="$ref" EXPECTED_GIT_SHA="$revision" BASE_URL="$release_base_url" \
-    bash "$script_dir/regression.sh"
+  DELIVERY_API_IMAGE="$ref" EXPECTED_GIT_SHA="$revision" BASE_URL="$release_base_url" \
+    bash "$script_dir/regression.sh" --read-only
 }
 
 activate_release() {
@@ -121,9 +121,10 @@ release_run() {
     printf 'ERROR: supply exactly one lowercase immutable ghcr.io/...@sha256:<64 hex> reference.\n' >&2
     return 64
   fi
-  local target=$1 current previous active p owner state_dir state_file pending_file
-  local release_base_url result
-  local -a compose state
+  local target=$1 current previous active p owner state_dir pending_file path volume
+  local release_base_url result expected_sha="" approval run_id run_metadata
+  local current_file previous_file lock_fd
+  local -a compose
 
   source "$script_dir/course-env.sh"
   source "$APP_ROOT/release.env"
@@ -131,22 +132,37 @@ release_run() {
   cd -- "$APP_ROOT"
   release_base_url="http://$COURSE_PROXY_BIND:$COURSE_PROXY_PORT"
   compose=(docker compose -p "$COURSE_COMPOSE_PROJECT" -f "$APP_ROOT/compose.yaml")
+  p=$(sed -n 's/^image=//p' evidence/TD06/previous-release.txt) || return
+  valid_release_ref "$p" || { release_error 'Invalid recorded P.'; return 1; }
+
+  if [[ "$operation" == deploy ]]; then
+    approval=$(python3 "$script_dir/verify-release-approval.py" evidence/TD06 "$target" "$p" \
+      "${TD06_DEPLOYER:-}" "${TD06_AUTHORIZED_REVIEWER:-}") || return
+    read -r expected_sha run_id <<< "$approval"
+    run_metadata=$(GH_PROMPT_DISABLED=1 gh run view "$run_id" \
+      --repo gaetanflandin/Containerization-Technologies-ESILV --json headSha,headBranch,conclusion \
+      --jq '[.headSha,.headBranch,.conclusion] | join(" ")') || return
+    [[ "$run_metadata" == "$expected_sha coursework success" ]] ||
+      { release_error 'CI run does not confirm the approved source.'; return 1; }
+  fi
 
   state_dir="$APP_ROOT/deploy/state"
-  state_file="$state_dir/releases"
-  pending_file="$state_dir/pending"
+  current_file="$state_dir/current-image"
+  previous_file="$state_dir/previous-image"
+  pending_file="$state_dir/pending-operation"
   umask 077
   [[ ! -L "$APP_ROOT/deploy" && ! -L "$state_dir" ]] || { release_error 'Unsafe state path.'; return 1; }
-  mkdir -p -- "$state_dir"
-  [[ "$(stat -c '%a %u' "$state_dir")" == "700 $(id -u)" ]] ||
-    { release_error 'State directory must belong to the operator and have mode 0700.'; return 1; }
-  [[ ! -L "$state_dir/lock" && ! -L "$state_file" && ! -L "$pending_file" ]] ||
-    { release_error 'Unsafe state file.'; return 1; }
-  local lock_fd
+  if [[ "$operation" == initialize ]]; then mkdir -p -- "$state_dir"; fi
+  [[ "$(stat -c '%a %u' "$state_dir" 2>/dev/null)" == "700 $(id -u)" ]] ||
+    { release_error 'Initialize a private state directory first.'; return 1; }
+  for path in lock current-image previous-image pending-operation releases pending; do
+    [[ ! -L "$state_dir/$path" && ( ! -e "$state_dir/$path" || -f "$state_dir/$path" ) ]] ||
+      { release_error 'Unsafe state file.'; return 1; }
+  done
   exec {lock_fd}>"$state_dir/lock"
   flock -n "$lock_fd" || { release_error 'A release operation already holds the lock.'; return 1; }
-  [[ ! -e "$pending_file" ]] ||
-    { release_error 'A pending operation exists. Inspect it and the running digest before any further deployment.'; return 1; }
+  [[ ! -e "$pending_file" && ! -e "$state_dir/releases" && ! -e "$state_dir/pending" ]] ||
+    { release_error 'Pending or legacy state requires reconciliation.'; return 1; }
 
   active=$(current_api_ref) || return
   valid_release_ref "$active" || { release_error 'Running API has no valid immutable GHCR reference.'; return 1; }
@@ -155,44 +171,44 @@ release_run() {
     owner=$(docker volume inspect "$volume" --format '{{index .Labels "course.lab"}} {{index .Labels "course.environment"}}') || return
     [[ "$owner" == 'TD03 course-lab' ]] || { release_error "Unexpected owner for $volume."; return 1; }
   done
-
-  if [[ -f "$state_file" ]]; then
-    mapfile -t state < "$state_file"
-    [[ "${#state[@]}" == 2 && "${state[0]}" == current=* && "${state[1]}" == previous=* ]] ||
-      { release_error 'Malformed release state.'; return 1; }
-    current=${state[0]#current=}
-    previous=${state[1]#previous=}
-    valid_release_ref "$current" && [[ -z "$previous" || "$previous" != "$current" ]] &&
-      { [[ -z "$previous" ]] || valid_release_ref "$previous"; } ||
-      { release_error 'Invalid current or previous state.'; return 1; }
-    [[ "$active" == "$current" ]] || { release_error 'Running API differs from current release state.'; return 1; }
-  else
-    [[ ! -e "$state_file" && "$operation" == deploy ]] ||
-      { release_error 'No unambiguous previous release has been recorded.'; return 1; }
-    p=$(sed -n 's/^image=//p' evidence/TD06/previous-release.txt) || return
-    valid_release_ref "$p" && [[ "$p" == "$active" && "$p" == "$DELIVERY_API_IMAGE" ]] ||
-      { release_error 'Cannot initialize state from the unverified running release.'; return 1; }
-    bash "$script_dir/verify_runtime_contract.sh"
-    current=$p
-    previous=
-    write_release_file "$state_file" "current=$current" "previous=$previous"
+  current=
+  previous=
+  if [[ -f "$current_file" ]]; then current=$(cat "$current_file"); fi
+  if [[ -f "$previous_file" ]]; then
+    previous=$(cat "$previous_file")
+    valid_release_ref "$previous" && [[ "$previous" != "$current" ]] ||
+      { release_error 'Invalid previous image.'; return 1; }
   fi
 
+  if [[ "$operation" == initialize ]]; then
+    [[ "$target" == "$p" && "$target" == "$active" && "$target" == "$DELIVERY_API_IMAGE" &&
+       ( ! -e "$current_file" || "$current" == "$target" ) && ! -e "$previous_file" ]] ||
+      { release_error 'P is unverified or existing state is contradictory.'; return 1; }
+    sha256sum --check --strict evidence/TD05/scanner-artifacts.sha256
+    bash "$script_dir/verify_runtime_contract.sh"
+    verify_release "$p" || return
+    if [[ ! -e "$current_file" ]]; then write_release_file "$current_file" "$p"; fi
+    printf 'Verified initial current image: %s\n' "$p"
+    return 0
+  fi
+
+  valid_release_ref "$current" && [[ "$active" == "$current" ]] ||
+    { release_error 'State is missing or differs from the running image.'; return 1; }
   if [[ "$operation" == rollback ]]; then
-    [[ -n "$previous" && "$target" == "$previous" ]] ||
-      { release_error 'Rollback target must exactly match the recorded previous digest.'; return 1; }
+    [[ "$target" == "$previous" && "$target" == "$p" ]] ||
+      { release_error 'Rollback target must match recorded known-good P.'; return 1; }
   else
-    verify_release "$current" || return
-    if [[ "$target" == "$current" ]]; then
-      printf 'Requested digest is already running and verified.\n'
-      return 0
-    fi
+    [[ "$current" == "$p" ]] || { release_error 'Deploy requires P to still be active.'; return 1; }
+    verify_release "$p" || return
   fi
 
   mark_release pulling
-  if ! docker pull "$target" || ! release_oci "$target"; then
+  local labels
+  if ! docker pull "$target" || ! labels=$(release_oci "$target") ||
+     [[ -n "$expected_sha" && "${labels%% *}" != "$expected_sha" ]]; then
     mark_release pull_or_metadata_failed
     archive_failed_release
+    release_error 'Pull or OCI source verification failed.'
     return 1
   fi
 
@@ -200,7 +216,9 @@ release_run() {
   result=0
   activate_release "$target" || result=$?
   if ((result == 0)); then
-    write_release_file "$state_file" "current=$target" "previous=$current"
+    mark_release recording_verified_state
+    write_release_file "$previous_file" "$current"
+    write_release_file "$current_file" "$target"
     rm -- "$pending_file"
     printf 'Verified current release: %s\n' "$target"
     return 0

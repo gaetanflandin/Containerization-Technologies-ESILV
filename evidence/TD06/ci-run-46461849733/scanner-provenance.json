@@ -1,0 +1,44 @@
+{
+  "components": 101,
+  "database_log": "2026-11-30T16:27:38Z\tINFO\t[vulndb] Artifact successfully downloaded\trepo=\"mirror.gcr.io/aquasec/trivy-db:2\"",
+  "digest": "sha256:77b06ba2b711285cf994065be4995580263e4d13ff275fd950e021758e4c76db",
+  "findings": {
+    "CRITICAL": {
+      "fixed": 0,
+      "unfixed": 0
+    },
+    "HIGH": {
+      "fixed": 8,
+      "unfixed": 53
+    },
+    "LOW": {
+      "fixed": 10,
+      "unfixed": 81
+    },
+    "MEDIUM": {
+      "fixed": 63,
+      "unfixed": 79
+    },
+    "UNKNOWN": {
+      "fixed": 5,
+      "unfixed": 13
+    }
+  },
+  "image": "ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:77b06ba2b711285cf994065be4995580263e4d13ff275fd950e021758e4c76db",
+  "platform": "linux/amd64",
+  "recorded_at_utc": "2026-11-30T16:27:52.338603+00:00",
+  "report_sha256": {
+    "sbom.cdx.json": "a36caad07719949e33cc878da0761375dc6125fe0578fb46dd2a3ec5e37b9f55",
+    "sbom.stderr.txt": "e8c8dabb1891fb5c1686fac121c564ee6949b1fed45065463cacca742cf9f908",
+    "trivy-version.stderr.txt": "f844f11e4bbf14583099820bf223c92b1bafb3ca1ce5205e668cbac21f1862bd",
+    "trivy-version.txt": "6e536dafbaac7e271e4df4e5e1f831355be663096c6fb0990ce1b3444ea51a32",
+    "vulnerabilities-unfiltered.json": "62f748309a817a7850bf8028cf188efc1c05e7a226c9452af2812bfbed659e59",
+    "vulnerabilities.stderr.txt": "881fa13079a860800cd1779f3ae7f0b356f3806f7e9cd11d7384d7a4f5df4193"
+  },
+  "run_id": "46461849733",
+  "scan_attempt": "1",
+  "scanner_image": "aquasec/trivy:0.73.0@sha256:4bbf3824d974b70f27631005e2e6194d4d8fbd6e72c4a9e04cf521e25c5cb07f",
+  "scanner_version": "0.73.0",
+  "source_sha": "c4fcdddbb972c5350724fd280a6adb23db32fae3",
+  "source_url": "https://github.com/gaetanflandin/Containerization-Technologies-ESILV/commit/c4fcdddbb972c5350724fd280a6adb23db32fae3"
+}

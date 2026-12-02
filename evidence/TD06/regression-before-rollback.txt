@@ -1,0 +1,8 @@
+NOTICE: separation of duties waived for this digest and CI run under the reported instructor exception.
+Compose verified: pinned images, hardening, private networks and external volumes.
+PASS: db host port bindings {}
+PASS: api host port bindings {}
+PASS: proxy host port bindings {"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]}
+PASS: API container uses the release image ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:77b06ba2b711285cf994065be4995580263e4d13ff275fd950e021758e4c76db
+git_sha: expected '07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955', observed 'c4fcdddbb972c5350724fd280a6adb23db32fae3'
+exit_code=1

@@ -4,6 +4,16 @@ Application code, tests and version locks are supplied inputs. You implement the
 Docker delivery definitions across TD1–TD6. STUDENT-TASK markers and scripts that
 exit 64 mean work remains; the initial scaffold is deliberately not deployable.
 
+## Students
+
+This repository is shared. Each student has a separate submission directory.
+
+- **Gaëtan Flandin** · [submissions](rendus/Gaetan_FLANDIN/)
+- **Kristen GRU** · [submission space](rendus/Kristen_GRU/)
+
+The existing lab deliverables and [technical evidence](evidence/README.md) are
+Gaëtan Flandin's work. Kristen GRU's submissions will be kept in her own directory.
+
 ## Start
 
 Extract the starter into a folder you own and open Bash there. Source

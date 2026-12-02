@@ -1,0 +1,32 @@
+release-policy.json: OK
+release.env: OK
+sbom.cdx.json: OK
+scanner-provenance.json: OK
+vulnerabilities.json: OK
+{'conclusion': 'success', 'headSha': 'c4fcdddbb972c5350724fd280a6adb23db32fae3', 'url': 'https://github.com/gaetanflandin/Containerization-Technologies-ESILV/actions/runs/46461849733'}
+NAME                      IMAGE                                                                                                                                            COMMAND                  SERVICE   CREATED      STATUS                PORTS
+docker-delivery-api-1     ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e   "gunicorn --config g…"   api       2 days ago   Up 2 days (healthy)   8000/tcp
+docker-delivery-db-1      postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551                                                       "docker-entrypoint.s…"   db        2 days ago   Up 2 days (healthy)   5432/tcp
+docker-delivery-proxy-1   nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705                                  "/docker-entrypoint.…"   proxy     2 days ago   Up 2 days (healthy)   127.0.0.1:8080->8080/tcp
+07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955
+api: authorized secret read access; mode/ownership 440 70:10001
+API: ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e; version=2.0.0 revision=07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955
+api: 7e96831be6f384dd9cddeb31c2b3126eaf526463206f203100f84741edab00c3 healthy; PID 1 10001:10001; root ro; CapDrop=ALL CapEff=0 CapBnd=0 NoNewPrivs=1; ports={}; limits=(268435456, 1000000000, 128)
+api: /tmp tmpfs 16384k, rw/noexec/nosuid/nodev, mode 0700 owner 10001:10001
+proxy: 33e2383de9c5099b6f8f3e419e606a1271ef9555f3fd8a3eb25eab8838061bfe healthy; PID 1 101:101; root ro; CapDrop=ALL CapEff=0 CapBnd=0 NoNewPrivs=1; ports={'8080/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '8080'}]}; limits=(134217728, 500000000, 64)
+proxy: /tmp tmpfs 1024k, rw/noexec/nosuid/nodev, mode 0700 owner 101:101
+proxy: /var/cache/nginx tmpfs 16384k, rw/noexec/nosuid/nodev, mode 0700 owner 101:101
+db: authorized secret read access; mode/ownership 440 70:10001
+db: 9bd97d03608fe0d2fd270240ea831bee28a7925606e97d0922492def7aa5563f healthy; PostgreSQL 70:70; td03-pgdata RW; ports={}; limits=(268435456, 1000000000, 128)
+GET /healthz HTTP 200 {"application": "delivery-api", "status": "ok"}
+GET /readyz HTTP 200 {"dependency": "postgres", "status": "ready"}
+GET /version HTTP 200 {"application": "delivery-api", "environment": "course-lab", "git_sha": "07bbc1e7d9ea169bcb9bbb2ccb227d7ccb57f955", "version": "2.0.0"}
+PASS: liveness, readiness, and release-identity checks succeeded
+PASS: db host port bindings {}
+PASS: api host port bindings {}
+PASS: proxy host port bindings {"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]}
+PASS: API container uses the release image ghcr.io/gaetanflandin/containerization-technologies-esilv/delivery-api@sha256:c2c67d067dce4fc17e93a31265f6cb88eef3ebb2332c3f3fa14d17c6df389e9e
+PASS: SQL row matches TD03 {"created_at": "2026-11-29T14:03:02.800562+00:00", "id": 1, "name": "td03-sql-d8c17ee4412b4e1d"}
+PASS: SQL row matches TD03 {"created_at": "2026-11-29T14:06:23.295788+00:00", "id": 2, "name": "td03-api-d8c17ee4412b4e1d"}
+PASS: GET /api/items/2 matches TD03 {"created_at": "Sun, 29 Nov 2026 14:06:23 GMT", "id": 2, "name": "td03-api-d8c17ee4412b4e1d"}
+Get "https://ghcr.io/v2/gaetanflandin/containerization-technologies-esilv/delivery-api/manifests/sha256:77b06ba2b711285cf994065be4995580263e4d13ff275fd950e021758e4c76db": unauthorized
