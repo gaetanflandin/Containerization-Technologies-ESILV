@@ -1,0 +1,174 @@
+started_utc=2026-12-03T11:29:08Z
+Docker client=29.4.2 server=29.4.2
+Docker Compose version v5.1.3
+Host port 127.0.0.1:8080 is available.
+image_reference=raceops-ci:909871970f4b43a0f3afe7b9fc1a46416419966e
+image_id=sha256:ebbeb3bfc7ca5aba2d8a6e3c57a2eabe40fbba8a957b05906e0ea3907d8f1638
+oci_revision=909871970f4b43a0f3afe7b9fc1a46416419966e
+oci_version=0.1.0
+compose_project=raceops-ci-043056c66c488ff1
+ Image postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551 Pulling 
+ Image nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705 Pulling 
+ 6a0ac1617861 Pulling fs layer 0B
+ d27683448c0c Pulling fs layer 0B
+ 7d12c1855577 Pulling fs layer 0B
+ 80e1316c58de Pulling fs layer 0B
+ d9bbd50eb93d Pulling fs layer 0B
+ 21179318df10 Pulling fs layer 0B
+ a59fda7b685c Pulling fs layer 0B
+ 7afb425babf4 Pulling fs layer 0B
+ a6149ef9330e Pulling fs layer 0B
+ 509688edf37b Pulling fs layer 0B
+ a88782f92806 Pulling fs layer 0B
+ 3ae6141cfd99 Pulling fs layer 0B
+ 6117bd39f23f Pulling fs layer 0B
+ 25b77f59fd95 Pulling fs layer 0B
+ 81717818649a Pulling fs layer 0B
+ 210b280f9556 Pulling fs layer 0B
+ 6c25da34e03f Pulling fs layer 0B
+ 1b7f9cd581ee Pulling fs layer 0B
+ d8d21be4bf02 Pulling fs layer 0B
+ d8d21be4bf02 Download complete 0B
+ 7d12c1855577 Download complete 0B
+ 3ae6141cfd99 Download complete 0B
+ d9bbd50eb93d Download complete 0B
+ d27683448c0c Download complete 0B
+ 509688edf37b Download complete 0B
+ 21179318df10 Download complete 0B
+ 6a0ac1617861 Downloading 2.097MB
+ 6c25da34e03f Download complete 0B
+ a59fda7b685c Download complete 0B
+ 81717818649a Download complete 0B
+ 7afb425babf4 Download complete 0B
+ a88782f92806 Download complete 0B
+ a6149ef9330e Download complete 0B
+ 6117bd39f23f Download complete 0B
+ 1b7f9cd581ee Download complete 0B
+ 1b7f9cd581ee Pull complete 0B
+ 25b77f59fd95 Downloading 9.437MB
+ 6a0ac1617861 Download complete 0B
+ 80e1316c58de Downloading 15.73MB
+ 210b280f9556 Download complete 0B
+ 81717818649a Extracting 1B
+ 6a0ac1617861 Extracting 1B
+ 210b280f9556 Pull complete 0B
+ 80e1316c58de Downloading 17.33MB
+ 25b77f59fd95 Downloading 33.55MB
+ 81717818649a Pull complete 0B
+ 6a0ac1617861 Pull complete 0B
+ 25b77f59fd95 Downloading 56.62MB
+ 80e1316c58de Download complete 0B
+ 3ae6141cfd99 Pull complete 0B
+ a59fda7b685c Pull complete 0B
+ 25b77f59fd95 Downloading 80.74MB
+ 7d12c1855577 Pull complete 0B
+ d9bbd50eb93d Pull complete 0B
+ d27683448c0c Pull complete 0B
+ 21179318df10 Pull complete 0B
+ 7afb425babf4 Pull complete 0B
+ a6149ef9330e Pull complete 0B
+ 80e1316c58de Extracting 1B
+ 25b77f59fd95 Downloading 104.9MB
+ 80e1316c58de Extracting 1B
+ 25b77f59fd95 Downloading 111.3MB
+ 80e1316c58de Extracting 1B
+ 25b77f59fd95 Downloading 111.3MB
+ 80e1316c58de Extracting 1B
+ 25b77f59fd95 Downloading 111.3MB
+ 80e1316c58de Extracting 1B
+ 25b77f59fd95 Downloading 111.3MB
+ 80e1316c58de Extracting 1B
+ 25b77f59fd95 Downloading 111.3MB
+ 80e1316c58de Pull complete 0B
+ 25b77f59fd95 Downloading 111.3MB
+ Image nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705 Pulled 
+ 25b77f59fd95 Download complete 0B
+ 25b77f59fd95 Extracting 1B
+ 25b77f59fd95 Extracting 1B
+ 25b77f59fd95 Extracting 1B
+ 25b77f59fd95 Extracting 1B
+ 25b77f59fd95 Extracting 1B
+ 25b77f59fd95 Extracting 1B
+ 25b77f59fd95 Extracting 1B
+ 25b77f59fd95 Extracting 1B
+ 25b77f59fd95 Extracting 1B
+ 25b77f59fd95 Extracting 1B
+ 25b77f59fd95 Extracting 1B
+ 25b77f59fd95 Extracting 2B
+ 25b77f59fd95 Extracting 2B
+ 25b77f59fd95 Extracting 2B
+ 25b77f59fd95 Extracting 2B
+ 25b77f59fd95 Extracting 2B
+ d8d21be4bf02 Pull complete 0B
+ 6c25da34e03f Pull complete 0B
+ a88782f92806 Pull complete 0B
+ 6117bd39f23f Pull complete 0B
+ 25b77f59fd95 Pull complete 0B
+ 509688edf37b Pull complete 0B
+ Image postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551 Pulled 
+ Network raceops-ci-043056c66c488ff1_edge Creating 
+ Network raceops-ci-043056c66c488ff1_edge Created 
+ Network raceops-ci-043056c66c488ff1_data Creating 
+ Network raceops-ci-043056c66c488ff1_data Created 
+ Container raceops-ci-043056c66c488ff1-db-1 Creating 
+ Container raceops-ci-043056c66c488ff1-db-1 Created 
+ Container raceops-ci-043056c66c488ff1-api-1 Creating 
+ Container raceops-ci-043056c66c488ff1-api-1 Created 
+ Container raceops-ci-043056c66c488ff1-proxy-1 Creating 
+ Container raceops-ci-043056c66c488ff1-proxy-1 Created 
+ Container raceops-ci-043056c66c488ff1-db-1 Starting 
+ Container raceops-ci-043056c66c488ff1-db-1 Started 
+ Container raceops-ci-043056c66c488ff1-db-1 Waiting 
+ Container raceops-ci-043056c66c488ff1-db-1 Healthy 
+ Container raceops-ci-043056c66c488ff1-api-1 Starting 
+ Container raceops-ci-043056c66c488ff1-api-1 Started 
+ Container raceops-ci-043056c66c488ff1-api-1 Waiting 
+ Container raceops-ci-043056c66c488ff1-api-1 Healthy 
+ Container raceops-ci-043056c66c488ff1-proxy-1 Starting 
+ Container raceops-ci-043056c66c488ff1-proxy-1 Started 
+ Container raceops-ci-043056c66c488ff1-db-1 Waiting 
+ Container raceops-ci-043056c66c488ff1-proxy-1 Waiting 
+ Container raceops-ci-043056c66c488ff1-api-1 Waiting 
+ Container raceops-ci-043056c66c488ff1-db-1 Healthy 
+ Container raceops-ci-043056c66c488ff1-api-1 Healthy 
+ Container raceops-ci-043056c66c488ff1-proxy-1 Healthy 
+NAME                                  IMAGE                                                                                                             COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+raceops-ci-043056c66c488ff1-api-1     raceops-ci:909871970f4b43a0f3afe7b9fc1a46416419966e                                                               "gunicorn --bind 0.0…"   api       17 seconds ago   Up 11 seconds (healthy)   8000/tcp
+raceops-ci-043056c66c488ff1-db-1      postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551                        "docker-entrypoint.s…"   db        20 seconds ago   Up 17 seconds (healthy)   5432/tcp
+raceops-ci-043056c66c488ff1-proxy-1   nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705   "/docker-entrypoint.…"   proxy     17 seconds ago   Up 5 seconds (healthy)    127.0.0.1:8080->8080/tcp
+docker_runtime_ports_proxy={"8080/tcp": [{"HostIp": "127.0.0.1", "HostPort": "8080"}]}
+docker_runtime_ports_api={}
+docker_runtime_ports_db={}
+http_base_url=http://127.0.0.1:8080
+GET /healthz HTTP 200
+GET /readyz HTTP 200
+GET /version HTTP 200
+/version matches OCI labels: {"application": "raceops", "git_sha": "909871970f4b43a0f3afe7b9fc1a46416419966e", "version": "0.1.0"}
+GET /api/equipment HTTP 200
+POST /api/equipment HTTP 201
+GET /api/equipment/1 HTTP 200
+PATCH /api/equipment/1 HTTP 200
+PATCH /api/equipment/1 HTTP 400
+DELETE /api/equipment/1 HTTP 204
+GET /api/equipment/1 HTTP 404
+GET /api/equipment HTTP 200
+ Container raceops-ci-043056c66c488ff1-proxy-1 Stopping 
+ Container raceops-ci-043056c66c488ff1-proxy-1 Stopped 
+ Container raceops-ci-043056c66c488ff1-proxy-1 Removing 
+ Container raceops-ci-043056c66c488ff1-proxy-1 Removed 
+ Container raceops-ci-043056c66c488ff1-api-1 Stopping 
+ Container raceops-ci-043056c66c488ff1-api-1 Stopped 
+ Container raceops-ci-043056c66c488ff1-api-1 Removing 
+ Container raceops-ci-043056c66c488ff1-api-1 Removed 
+ Container raceops-ci-043056c66c488ff1-db-1 Stopping 
+ Container raceops-ci-043056c66c488ff1-db-1 Stopped 
+ Container raceops-ci-043056c66c488ff1-db-1 Removing 
+ Container raceops-ci-043056c66c488ff1-db-1 Removed 
+ Network raceops-ci-043056c66c488ff1_data Removing 
+ Network raceops-ci-043056c66c488ff1_edge Removing 
+ Network raceops-ci-043056c66c488ff1_edge Removed 
+ Network raceops-ci-043056c66c488ff1_data Removed 
+finished_utc=2026-12-03T11:29:33Z
+smoke_exit_code=0
+cleanup_exit_code=0
+workflow_smoke_exit_code=0

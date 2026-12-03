@@ -83,3 +83,75 @@ d’accès, archive d’image ou archive de données n’est jointe.
 - [port-convention.txt](../raceops/evidence/phase6b/port-convention.txt) · `38099df4827bf095ca8b3ed0ec161f8f5322395a0d63b756e0d2b250373d64f9`
 - [local-checks.txt](../raceops/evidence/phase6b/local-checks.txt) · `d3c3d8a4ee7641f6dc5928a857871c171b4dedd604c0de502915e8e67981212e`
 - [isolation-check.txt](../raceops/evidence/phase6b/isolation-check.txt) · `dc0fd3c4a38270ef146f17ebdba0c89ff2c977c15fac4722bc0b605be1048d9b`
+
+
+## Nouvelle release et retour manuel Phase 6D
+
+Le run `47091991935`, tentative 1, a réussi la validation et la
+publication sur `f4e5e040f1d7c2a6236b26c33bc606402ca7578e`.
+L’image D est
+`ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992`.
+L’artefact GitHub Actions `raceops-ci-f4e5e040f1d7c2a6236b26c33bc606402ca7578e-1`
+(ID 15712500940) expire le 17 décembre 2026 à 11:03:14Z. L’artefact de
+release (ID 15712965046) expire le 3 mars 2027 à 11:02:22Z. Archiver les
+rapports et métadonnées selon le format institutionnel.
+
+Les [preuves Phase 6D](../raceops/evidence/phase6d/README.md) attestent
+le retour manuel entre les deux références GHCR, le 3 décembre 2026
+à 11:15–11:16Z, avec Docker 29.9.2 et Compose 5.6.1. Les fichiers ci-dessous
+sont présents localement et non suivis à la date de la vérification.
+
+- [phase6c/registry-verification.txt](../raceops/evidence/phase6c/registry-verification.txt) · `31e7486b3059725718e669f0a2f96ed8081d0df15ed6b1fad67bac2ceaccb68e`
+- [phase6d/init.txt](../raceops/evidence/phase6d/init.txt) · `2026d2da7cf8a95e67148fe32d33d3775aca2ed8c31be006e6c55475e4f6884b`
+- [phase6d/deploy.txt](../raceops/evidence/phase6d/deploy.txt) · `51b296088d7c26eae048c0986d2186b2b3404676521a2a2cc238e2d2e3f13b4b`
+- [phase6d/rollback.txt](../raceops/evidence/phase6d/rollback.txt) · `411d2b1c9a0268f533cf74a8b910a4e22f6d4990ebde51b3ecfdfce2e6bcc001`
+- [phase6d/cleanup.txt](../raceops/evidence/phase6d/cleanup.txt) · `f9f273aa91ef29b40b4610ece550a5b8f63f2d8bea65fbd12267413bdbabcdfb`
+- [phase6d/isolation-check.txt](../raceops/evidence/phase6d/isolation-check.txt) · `3f514eaf3e25c90782c88df51b0695b4d16689cbeecaad293713e5263bd84b47`
+
+## Rapports D conservés en phase 6E
+
+Rapport Trivy horodaté le 3 décembre 2026 à 11:03:10Z, SBOM CycloneDX
+1.7 à 11:03:14Z. Le manifeste Linux amd64 référencé par l’index D est
+`sha256:953d0fa32a2ca059ca8215e5025febe6d4db649717a85fdea85353bfd0d22e27`.
+La configuration OCI dans ce manifeste est
+`sha256:42bb2fc340a91bcb289eedfcee9b4896e3eed1a7ab37c4ca013824325b39fe78`,
+exactement la valeur `Metadata.ImageID` du rapport d’analyse D.
+Cette égalité localise le scan sur le composant publié pour cette
+plateforme. Le digest d’index D reste la référence de déploiement.
+
+Les [rapports D](security.md) et la [preuve de 14 tests CI](evidence/release-d/unit-tests.txt)
+ont été téléchargés et conservés sans transformation. Le
+[relevé de release](evidence/release-d/registry-metadata.txt) reprend
+les champs publics de `release.env` et le numéro du run, en omettant
+l’URL du dépôt. Les révisions P et D ont déjà été recoupées avec les
+runs 47086211155 et 47091991935, respectivement.
+Les artefacts non copiés restent soumis aux dates d’expiration ci-dessus.
+Les rapports de P restent référencés avec leur date d’expiration dans
+la section historique. Le [relevé SHA-256](evidence/SHA256SUMS) associe
+les fichiers archivés, les preuves historiques et les origines
+réutilisées du dépôt à leurs empreintes respectives.
+
+## Port loopback 8080 — preuve CI Phase 6F
+
+Le [run 47096320746](https://github.com/gaetanflandin/Containerization-Technologies-ESILV/actions/runs/47096320746) est un push sur
+`feature/raceops` au SHA `909871970f4b43a0f3afe7b9fc1a46416419966e`.
+Le job `validate` et l’étape 8080 ont réussi. Le job `publish` a été ignoré.
+L’artefact (ID 15714135273) expire le 17 décembre 2026 à 11:29:54Z.
+Le journal, les fichiers d’identité, les tests et le résumé sélectionnés
+ont été comparés à l’artefact GitHub téléchargé. Les journaux sont conservés sans transformation.
+
+| Mesure | Résultat observé |
+| --- | --- |
+| Fenêtre UTC | 2026-12-03T11:29:08Z – 2026-12-03T11:29:33Z |
+| Outils | Docker client et serveur 29.4.2, Compose 5.1.3 |
+| Projet Compose | `raceops-ci-043056c66c488ff1` |
+| Image CI | `raceops-ci:909871970f4b43a0f3afe7b9fc1a46416419966e`, ID local `sha256:ebbeb3bfc7ca5aba2d8a6e3c57a2eabe40fbba8a957b05906e0ea3907d8f1638`, révision OCI `909871970f4b43a0f3afe7b9fc1a46416419966e`, version `0.1.0` |
+| Publication runtime | Proxy `8080/tcp` sur `127.0.0.1:8080`. Aucun binding hôte API ou PostgreSQL. |
+| HTTP | `/healthz`, `/readyz`, `/version` à 200. Version et révision conformes aux labels. Liste et lecture à 200, création à 201, modification à 200, statut invalide à 400, suppression à 204 puis lecture à 404. |
+| Sorties | `smoke_exit_code=0`, `cleanup_exit_code=0`, `workflow_smoke_exit_code=0`. Conteneurs et réseaux temporaires retirés. |
+| Preuve primaire | [port-8080.txt](../raceops/evidence/phase6f/raceops-ci-909871970f4b43a0f3afe7b9fc1a46416419966e-1/port-8080.txt) · SHA-256 `c2d32f56661a8edf9af6b2c1d83f156470b4c6b79b8e8805f9fbf1515c89d697` |
+
+Ce résultat concerne une image construite sur le runner, sans publication
+GHCR. D reste l’image du SHA
+`f4e5e040f1d7c2a6236b26c33bc606402ca7578e`, digest de registre
+`sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992`.

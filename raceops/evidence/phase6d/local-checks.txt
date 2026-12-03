@@ -1,0 +1,4 @@
+checked_utc=2026-12-03T11:15:46Z
+usage: digest-rollback.py [-h] {init,deploy,rollback,cleanup} workspace [ref]
+digest-rollback.py: error: Provide the original immutable GHCR reference for this operation
+Python, Bash, Compose and Git whitespace checks passed; mutable tag rejected before Docker access.

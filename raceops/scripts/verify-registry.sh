@@ -3,6 +3,11 @@ set -Eeuo pipefail
 
 ref=${1:?Usage: bash raceops/scripts/verify-registry.sh IMAGE_AT_DIGEST FULL_SOURCE_SHA}
 source_sha=${2:?Specify the independently confirmed full release source SHA}
+mode=${3:-}
+if [[ "$#" -gt 3 || ( -n "$mode" && "$mode" != --identity-only ) ]]; then
+  printf 'Usage: %s IMAGE_AT_DIGEST FULL_SOURCE_SHA [--identity-only]\n' "$0" >&2
+  exit 64
+fi
 repo='ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api'
 source_url='https://github.com/gaetanflandin/Containerization-Technologies-ESILV'
 digest=${ref#"$repo@"}
@@ -31,6 +36,8 @@ grep -Fxq -- "$ref" <<< "$repo_digests"
 image_id=$(docker image inspect --format '{{.Id}}' "$ref")
 printf 'verified_utc=%s\nregistry_reference=%s\nsource_sha=%s\nlocal_image_id=%s\n' \
   "$(date -u +%FT%TZ)" "$ref" "$source_sha" "$image_id"
+
+if [[ "$mode" == --identity-only ]]; then exit 0; fi
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 RACEOPS_VERIFY_API_RECREATE=1 bash "$root/ci/smoke.sh" "$ref"

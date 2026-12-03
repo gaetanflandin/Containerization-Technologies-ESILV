@@ -380,3 +380,36 @@ des trois services, sans afficher sa valeur. Ce contrôle ciblé est
 distinct d’un scan exhaustif de secrets.
 
 Voir les [preuves de la phase 6B](evidence/phase6b/README.md).
+
+## Phase 6D — Retour manuel indépendant par digest GHCR
+
+Sur un serveur Docker Linux amd64 autorisé à lire le package GHCR,
+depuis la racine du dépôt, exécutez les trois commandes séparément dans
+le même shell. La troisième commande est le retour manuel, sans
+déclenchement automatique par un échec.
+
+```bash
+workspace="$(mktemp -d /tmp/raceops-digest-rollback.XXXXXXXX)"
+package='ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:'
+previous="${package}fe7c09cffe0ea1ddad30062cfa52a498c1d546b9a1a539c28766ca556c2823d2"
+candidate="${package}dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992"
+python3 raceops/scripts/digest-rollback.py init "$workspace" "$previous"
+python3 raceops/scripts/digest-rollback.py deploy "$workspace" "$candidate"
+python3 raceops/scripts/digest-rollback.py rollback "$workspace" "$previous"
+python3 raceops/scripts/digest-rollback.py cleanup "$workspace"
+```
+
+Le script vérifie les digests et révisions OCI auprès du registre avant
+chaque activation. Il limite les opérations à un projet nommé
+`raceops-digest-rollback-*`, avec réseaux dédiés, port loopback dynamique,
+secret éphémère et PostgreSQL en tmpfs. Le passage entre releases recrée
+seulement l’API. D doit rapporter sa version et son SHA via `/version`.
+P est vérifiée avec son contrat historique et sa révision OCI.
+Le même JSON de fiche, les IDs et les heures de démarrage de PostgreSQL
+et NGINX doivent être conservés. Le nettoyage efface seulement les
+conteneurs, réseaux et fichiers de la répétition isolée.
+
+La procédure suppose un schéma commun aux deux releases. Elle est
+distincte du retour automatique sur image locale défectueuse de la
+[phase 5B](evidence/phase5b/README.md). Voir les
+[preuves de la phase 6D](evidence/phase6d/README.md).

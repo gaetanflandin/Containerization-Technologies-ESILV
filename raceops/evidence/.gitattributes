@@ -8,3 +8,15 @@ phase5b/release-demo.txt -text whitespace=-blank-at-eol,-blank-at-eof
 
 # Preserve the original registry verification transcript.
 phase5c/registry-verification.txt -text whitespace=-blank-at-eol,-blank-at-eof
+
+# Preserve captured terminal whitespace in the registry rehearsal.
+phase6d/init.txt -text whitespace=-blank-at-eol,-blank-at-eof
+phase6d/deploy.txt -text whitespace=-blank-at-eol,-blank-at-eof
+phase6d/rollback.txt -text whitespace=-blank-at-eol,-blank-at-eof
+phase6d/cleanup.txt -text whitespace=-blank-at-eol,-blank-at-eof
+
+# Preserve the original verification transcript of release D.
+phase6c/registry-verification.txt -text whitespace=-blank-at-eol,-blank-at-eof
+
+# Preserve the original runner transcript for the 8080 evidence.
+phase6f/raceops-ci-909871970f4b43a0f3afe7b9fc1a46416419966e-1/port-8080.txt -text whitespace=-blank-at-eol,-blank-at-eof
