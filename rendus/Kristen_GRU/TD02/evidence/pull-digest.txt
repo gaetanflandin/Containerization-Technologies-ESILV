@@ -1,0 +1,4 @@
+ghcr.io/kristengru04/containerization-technologies-esilv/delivery-api@sha256:32c723dbb505ca4fcd576733521430c7e25944a7083a1dfd2113cb30355a3f20: Pulling from kristengru04/containerization-technologies-esilv/delivery-api
+Digest: sha256:32c723dbb505ca4fcd576733521430c7e25944a7083a1dfd2113cb30355a3f20
+Status: Image is up to date for ghcr.io/kristengru04/containerization-technologies-esilv/delivery-api@sha256:32c723dbb505ca4fcd576733521430c7e25944a7083a1dfd2113cb30355a3f20
+ghcr.io/kristengru04/containerization-technologies-esilv/delivery-api@sha256:32c723dbb505ca4fcd576733521430c7e25944a7083a1dfd2113cb30355a3f20

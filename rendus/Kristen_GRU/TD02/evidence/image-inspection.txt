@@ -1,0 +1,2 @@
+captured_at_utc=2026-12-03T10:11:56Z
+user=10001:10001 labels={"org.opencontainers.image.revision":"03bc34bab877cee7552050931a63e470097974fc","org.opencontainers.image.source":"https://github.com/gaetanflandin/Containerization-Technologies-ESILV","org.opencontainers.image.version":"0.2.0"} healthcheck={"Test":["CMD-SHELL","python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).close()\""],"Interval":30000000000,"Timeout":5000000000,"StartPeriod":10000000000,"Retries":3}
