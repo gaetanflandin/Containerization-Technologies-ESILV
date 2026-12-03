@@ -1,0 +1,4 @@
+captured_at_utc=2026-12-03T10:45:30Z
+name=/docker-delivery-api-1 user=10001:10001 readonly=true capdrop=["ALL"] security=["no-new-privileges:true"] tmpfs={"/tmp":"rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=10001,gid=10001"} mem=268435456 pids=128
+name=/docker-delivery-proxy-1 user=101:101 readonly=true capdrop=["ALL"] security=["no-new-privileges:true"] tmpfs={"/tmp":"rw,noexec,nosuid,nodev,size=1m,mode=0700,uid=101,gid=101","/var/cache/nginx":"rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=101,gid=101"} mem=134217728 pids=64
+name=/docker-delivery-db-1 user= readonly=false capdrop=null security=null tmpfs=null mem=268435456 pids=128

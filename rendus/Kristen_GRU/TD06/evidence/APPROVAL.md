@@ -1,0 +1,12 @@
+candidate=ghcr.io/kristengru04/containerization-technologies-esilv/delivery-api@sha256:b4dcceaad4f11a8b42bf932f8e5614dd379279366b17ba530e330845b576cb55
+source_sha=184f213b146c1e7b08cddf76fe1703246d9cd7f0
+run_url=BLOCKED: pas de run CI pour mon espace GHCR (la CI de l'équipe publie dans l'espace de Gaëtan)
+approval_url=https://github.com/gaetanflandin/Containerization-Technologies-ESILV/issues/3#issuecomment-7376029524
+previous=ghcr.io/kristengru04/containerization-technologies-esilv/delivery-api@sha256:32c723dbb505ca4fcd576733521430c7e25944a7083a1dfd2113cb30355a3f20
+reviewer=gaetanflandin
+deployer=kristengru04
+decided_at_utc=2026-12-03T10:58:11Z
+decision=APPROVED
+scan_disposition=Même base Python que P ; HIGH corrigeables hérités de la base, acceptés pour le labo jusqu'au 2026-12-10 (TD05/TRIAGE.md)
+rollback_trigger=smoke ou /version (git_sha différent de la release attendue), ou perte des témoins TD03
+reason=Aucune raison écrite par le relecteur (commentaire « APPROVED » seul)

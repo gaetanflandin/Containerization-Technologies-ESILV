@@ -1,6 +1,7 @@
 name: RaceOps CI and controlled publication
 
 "on":
+
   push:
     branches: [feature/raceops]
     paths:

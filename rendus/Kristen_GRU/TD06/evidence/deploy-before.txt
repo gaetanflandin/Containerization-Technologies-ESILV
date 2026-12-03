@@ -1,0 +1,5 @@
+captured_at_utc=2026-12-03T11:00:20Z
+current=ghcr.io/kristengru04/containerization-technologies-esilv/delivery-api@sha256:32c723dbb505ca4fcd576733521430c7e25944a7083a1dfd2113cb30355a3f20
+db 6cfbdf2fb415
+api fdad115a1a13
+proxy 5805677dee02

@@ -1,0 +1,5 @@
+captured_at_utc=2026-12-03T10:27:14Z
+DNS postgres -> 172.18.0.2
+DNS delivery-api -> 172.18.0.3
+readyz 200 {"dependency":"postgres","status":"ready"}
+

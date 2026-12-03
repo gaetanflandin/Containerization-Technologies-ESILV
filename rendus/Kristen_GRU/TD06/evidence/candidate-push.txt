@@ -1,0 +1,66 @@
+The push refers to repository [ghcr.io/kristengru04/containerization-technologies-esilv/delivery-api]
+3764a9a7d1e8: Waiting
+3ceb25c98c11: Waiting
+6b37362b3da7: Waiting
+44136fa355b3: Waiting
+3764a9a7d1e8: Waiting
+3ceb25c98c11: Waiting
+6b37362b3da7: Waiting
+44136fa355b3: Waiting
+3764a9a7d1e8: Waiting
+3ceb25c98c11: Waiting
+6b37362b3da7: Waiting
+44136fa355b3: Waiting
+3764a9a7d1e8: Waiting
+3ceb25c98c11: Waiting
+6b37362b3da7: Waiting
+44136fa355b3: Waiting
+3764a9a7d1e8: Waiting
+3ceb25c98c11: Waiting
+6b37362b3da7: Waiting
+44136fa355b3: Waiting
+3764a9a7d1e8: Waiting
+3ceb25c98c11: Waiting
+6b37362b3da7: Waiting
+44136fa355b3: Waiting
+3764a9a7d1e8: Waiting
+3ceb25c98c11: Waiting
+6b37362b3da7: Waiting
+44136fa355b3: Waiting
+3764a9a7d1e8: Waiting
+3ceb25c98c11: Waiting
+6b37362b3da7: Waiting
+44136fa355b3: Already exists
+b0dc7f87bef1: Waiting
+06ad939ed42b: Waiting
+b0dc7f87bef1: Waiting
+2faa37e37952: Waiting
+3764a9a7d1e8: Layer already exists
+3ceb25c98c11: Waiting
+6b37362b3da7: Layer already exists
+06ad939ed42b: Waiting
+b0dc7f87bef1: Waiting
+2faa37e37952: Waiting
+3ceb25c98c11: Waiting
+06ad939ed42b: Waiting
+b0dc7f87bef1: Layer already exists
+2faa37e37952: Waiting
+0ef6a949cf3c: Waiting
+2faa37e37952: Layer already exists
+0ef6a949cf3c: Waiting
+54124e1ea63b: Waiting
+06ad939ed42b: Layer already exists
+61440f1aea5f: Waiting
+54124e1ea63b: Waiting
+81c58e80aedd: Waiting
+61440f1aea5f: Waiting
+0ef6a949cf3c: Layer already exists
+54124e1ea63b: Layer already exists
+81c58e80aedd: Waiting
+61440f1aea5f: Layer already exists
+81c58e80aedd: Waiting
+81c58e80aedd: Waiting
+81c58e80aedd: Waiting
+3ceb25c98c11: Pushed
+81c58e80aedd: Pushed
+184f213b146c1e7b08cddf76fe1703246d9cd7f0: digest: sha256:b4dcceaad4f11a8b42bf932f8e5614dd379279366b17ba530e330845b576cb55 size: 856

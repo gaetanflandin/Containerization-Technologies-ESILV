@@ -1,0 +1,18 @@
+Début (UTC)      : 2026-12-03T10:29:51Z
+Docker Engine    : 29.9.2
+Archive          : backups/td03.dump
+SHA-256 attendu  : 9ec48b54c9eda51a505eb50dd857a32587de868d93899870e1b5c465186a77df
+SHA-256 calculé  : 9ec48b54c9eda51a505eb50dd857a32587de868d93899870e1b5c465186a77df
+Checksum         : OK
+Cible jetable    : delivery-restore-20261203t102951z (réseau none, aucun port)
+Liaisons de port : {}
+Cible avant      : vide (public.items absente)
+Durée restauration : 1s
+Items restaurés  : 2
+Derniers items (id|name|created_at) :
+  2|td03-api-102715|2026-12-03 10:27:16.386457+00
+  1|td03-sql-102715|2026-12-03 10:27:15.502289+00
+Item attendu     : 2|td03-api-102715|2026-12-03 10:27:16.386457+00 -> présent
+Fin (UTC)        : 2026-12-03T10:29:56Z
+RESULT: PASS
+Nettoyage        : conteneur et volume jetables delivery-restore-20261203t102951z supprimés

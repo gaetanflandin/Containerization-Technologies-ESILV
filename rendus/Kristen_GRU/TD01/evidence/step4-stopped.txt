@@ -1,0 +1,4 @@
+captured_at_utc=2026-12-03T10:05:29Z
+f2c7726bc668 Exited (0) Less than a second ago
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+000

@@ -1,0 +1,7 @@
+captured_at_utc=2026-12-03T10:23:13Z
+["postgres@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551"]
+["delivery-api@sha256:32c723dbb505ca4fcd576733521430c7e25944a7083a1dfd2113cb30355a3f20","ghcr.io/kristengru04/containerization-technologies-esilv/delivery-api@sha256:32c723dbb505ca4fcd576733521430c7e25944a7083a1dfd2113cb30355a3f20"]
+fad741ea03681115b8cbc8e4f152416b8326b1e48c2ac9e51f399dda89cb426e
+127.0.0.1:5432 - accepting connections
+PostgreSQL SQL check: public.items exists in delivery
+e1b1c3b6d012b024eaf498b947934136078c064dfbcf150dc6ce369f3185a192

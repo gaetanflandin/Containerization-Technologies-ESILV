@@ -1,0 +1,181 @@
+name: docker-delivery
+services:
+  api:
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    cpus: 1
+    environment:
+      APP_ENVIRONMENT: course-lab
+      DATABASE_HOST: db
+      DATABASE_PORT: "5432"
+      POSTGRES_DB: delivery
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password.txt
+      POSTGRES_USER: delivery
+      PYTHONDONTWRITEBYTECODE: "1"
+    image: ghcr.io/kristengru04/containerization-technologies-esilv/delivery-api@sha256:32c723dbb505ca4fcd576733521430c7e25944a7083a1dfd2113cb30355a3f20
+    labels:
+      course.environment: course-lab
+      course.lab: TD04
+    mem_limit: "268435456"
+    networks:
+      data: null
+      edge: null
+    pids_limit: 128
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=10001,gid=10001
+    user: 10001:10001
+    volumes:
+      - type: volume
+        source: db-secret
+        target: /run/secrets
+        read_only: true
+        volume:
+          nocopy: true
+    depends_on:
+      db:
+        condition: service_healthy
+        required: true
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz',
+          timeout=4).close()
+      timeout: 5s
+      interval: 5s
+      retries: 10
+      start_period: 10s
+  db:
+    restart: unless-stopped
+    cpus: 1
+    environment:
+      POSTGRES_DB: delivery
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password.txt
+      POSTGRES_USER: delivery
+    image: postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551
+    labels:
+      course.environment: course-lab
+      course.lab: TD04
+    mem_limit: "268435456"
+    networks:
+      data: null
+    pids_limit: 128
+    stop_grace_period: 30s
+    volumes:
+      - type: volume
+        source: db-data
+        target: /var/lib/postgresql/data
+        volume: {}
+      - type: volume
+        source: db-secret
+        target: /run/secrets
+        read_only: true
+        volume:
+          nocopy: true
+      - type: bind
+        source: /home/krist/Containerization-Technologies-ESILV/db/init/001-schema.sql
+        target: /docker-entrypoint-initdb.d/001-schema.sql
+        read_only: true
+        bind: {}
+    expose:
+      - "5432"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -q -h 127.0.0.1 -p 5432 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      timeout: 3s
+      interval: 5s
+      retries: 10
+      start_period: 10s
+  proxy:
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    cpus: 0.5
+    image: nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
+    labels:
+      course.environment: course-lab
+      course.lab: TD04
+    mem_limit: "134217728"
+    networks:
+      edge: null
+    pids_limit: 64
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=1m,mode=0700,uid=101,gid=101
+      - /var/cache/nginx:rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=101,gid=101
+    user: 101:101
+    volumes:
+      - type: bind
+        source: /home/krist/Containerization-Technologies-ESILV/nginx/nginx.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+        bind: {}
+    depends_on:
+      api:
+        condition: service_healthy
+        required: true
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1:8080/proxy-healthz
+      timeout: 3s
+      interval: 5s
+      retries: 6
+      start_period: 5s
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "8080"
+        protocol: tcp
+networks:
+  data:
+    name: docker-delivery_data
+    driver: bridge
+    internal: true
+    labels:
+      course.environment: course-lab
+      course.lab: TD04
+  edge:
+    name: docker-delivery_edge
+    driver: bridge
+    labels:
+      course.environment: course-lab
+      course.lab: TD04
+volumes:
+  db-data:
+    name: td03-pgdata
+    external: true
+  db-secret:
+    name: td03-pgsecret
+    external: true
+x-course-labels:
+  course.environment: course-lab
+  course.lab: TD04
+x-database-environment:
+  POSTGRES_DB: delivery
+  POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password.txt
+  POSTGRES_USER: delivery
+x-password-volume:
+  read_only: true
+  source: db-secret
+  target: /run/secrets
+  type: volume
+  volume:
+    nocopy: true

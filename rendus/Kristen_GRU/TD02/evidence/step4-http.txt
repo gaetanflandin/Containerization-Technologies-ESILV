@@ -1,0 +1,35 @@
+captured_at_utc=2026-12-03T10:19:25Z
+image=ghcr.io/kristengru04/containerization-technologies-esilv/delivery-api@sha256:32c723dbb505ca4fcd576733521430c7e25944a7083a1dfd2113cb30355a3f20
+== /healthz
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Thu, 03 Dec 2026 10:19:25 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 45
+X-Request-ID: 34e8ca90-9240-4e1e-97c1-f76093b0b404
+
+{"application":"delivery-api","status":"ok"}
+
+== /version
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Thu, 03 Dec 2026 10:19:25 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 129
+X-Request-ID: 3384078e-38c0-4036-bda1-d3dc750b31bc
+
+{"application":"delivery-api","environment":"course-lab","git_sha":"03bc34bab877cee7552050931a63e470097974fc","version":"0.2.0"}
+
+== /readyz
+HTTP/1.1 503 SERVICE UNAVAILABLE
+Server: gunicorn
+Date: Thu, 03 Dec 2026 10:19:39 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 47
+X-Request-ID: d286b5a9-e977-4d3c-9399-0a09760999fe
+
+{"dependency":"postgres","status":"not_ready"}
+
