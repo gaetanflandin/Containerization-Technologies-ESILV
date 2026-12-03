@@ -1,0 +1,85 @@
+started_utc=2026-12-03T09:56:02Z
+recovery_project=raceops-recovery-f12b789cb2437b86
+db_storage=isolated_tmpfs
+ Network raceops-recovery-f12b789cb2437b86_data Creating 
+ Network raceops-recovery-f12b789cb2437b86_edge Creating 
+ Network raceops-recovery-f12b789cb2437b86_data Creating 
+ Network raceops-recovery-f12b789cb2437b86_edge Creating 
+ Network raceops-recovery-f12b789cb2437b86_data Created 
+ Network raceops-recovery-f12b789cb2437b86_data Created 
+ Container raceops-recovery-f12b789cb2437b86-db-1 Creating 
+ Network raceops-recovery-f12b789cb2437b86_edge Created 
+ Network raceops-recovery-f12b789cb2437b86_edge Created 
+ Container raceops-recovery-f12b789cb2437b86-db-1 Created 
+ Container raceops-recovery-f12b789cb2437b86-api-1 Creating 
+ Container raceops-recovery-f12b789cb2437b86-api-1 Created 
+ Container raceops-recovery-f12b789cb2437b86-proxy-1 Creating 
+ Container raceops-recovery-f12b789cb2437b86-proxy-1 Created 
+ Container raceops-recovery-f12b789cb2437b86-db-1 Starting 
+ Container raceops-recovery-f12b789cb2437b86-db-1 Started 
+ Container raceops-recovery-f12b789cb2437b86-db-1 Waiting 
+ Container raceops-recovery-f12b789cb2437b86-db-1 Healthy 
+ Container raceops-recovery-f12b789cb2437b86-api-1 Starting 
+ Container raceops-recovery-f12b789cb2437b86-api-1 Started 
+ Container raceops-recovery-f12b789cb2437b86-api-1 Waiting 
+ Container raceops-recovery-f12b789cb2437b86-api-1 Healthy 
+ Container raceops-recovery-f12b789cb2437b86-proxy-1 Starting 
+ Container raceops-recovery-f12b789cb2437b86-proxy-1 Started 
+ Container raceops-recovery-f12b789cb2437b86-db-1 Waiting 
+ Container raceops-recovery-f12b789cb2437b86-proxy-1 Waiting 
+ Container raceops-recovery-f12b789cb2437b86-api-1 Waiting 
+ Container raceops-recovery-f12b789cb2437b86-db-1 Healthy 
+ Container raceops-recovery-f12b789cb2437b86-api-1 Healthy 
+ Container raceops-recovery-f12b789cb2437b86-proxy-1 Healthy 
+NAME                                        IMAGE                                                                                                             COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+raceops-recovery-f12b789cb2437b86-api-1     raceops-api:latest                                                                                                "gunicorn --bind 0.0…"   api       19 seconds ago   Up 11 seconds (healthy)   8000/tcp
+raceops-recovery-f12b789cb2437b86-db-1      postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551                        "docker-entrypoint.s…"   db        19 seconds ago   Up 18 seconds (healthy)   5432/tcp
+raceops-recovery-f12b789cb2437b86-proxy-1   nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705   "/docker-entrypoint.…"   proxy     18 seconds ago   Up 6 seconds (healthy)    127.0.0.1:60792->8080/tcp
+isolated_api=http://127.0.0.1:60792
+GET /api/equipment HTTP 200 {"equipment":[]}
+POST /api/equipment HTTP 201 {"category":"Protection","created_at":"2026-12-03T09:56:22.095291+00:00","id":1,"name":"Casque phase 5A","status":"maintenance"}
+GET /api/equipment/1 HTTP 200 {"category":"Protection","created_at":"2026-12-03T09:56:22.095291+00:00","id":1,"name":"Casque phase 5A","status":"maintenance"}
+operation=backup
+utc=2026-12-03T09:56:23Z
+project=raceops-recovery-f12b789cb2437b86
+container_id=e5e2d6361d8fc97705123e49bd08df88ae4bfac721288b7c3d369c48ad606950
+database=raceops
+role=raceops
+postgresql=16.15
+backup=phase5a-f12b789cb2437b86/database.dump
+sha256=6d9412283e8c885141a1870fb14fea96ba09a73859b89d11f0703834733131d9
+database.dump: OK
+DELETE /api/equipment/1 HTTP 204 
+GET /api/equipment/1 HTTP 404 {"error": "Not Found", "message": "Equipment not found."}
+GET /api/equipment HTTP 200 {"equipment":[]}
+checksum_result=verified
+operation=restore
+utc=2026-12-03T09:56:24Z
+project=raceops-recovery-f12b789cb2437b86
+container_id=e5e2d6361d8fc97705123e49bd08df88ae4bfac721288b7c3d369c48ad606950
+database=raceops
+role=raceops
+postgresql=16.15
+backup=phase5a-f12b789cb2437b86/database.dump
+sha256=6d9412283e8c885141a1870fb14fea96ba09a73859b89d11f0703834733131d9
+GET /healthz HTTP 200 {"status":"ok"}
+GET /readyz HTTP 200 {"status":"ready"}
+GET /api/equipment/1 HTTP 200 {"category":"Protection","created_at":"2026-12-03T09:56:22.095291+00:00","id":1,"name":"Casque phase 5A","status":"maintenance"}
+GET /api/equipment HTTP 200 {"equipment":[{"category":"Protection","created_at":"2026-12-03T09:56:22.095291+00:00","id":1,"name":"Casque phase 5A","status":"maintenance"}]}
+result=restored_record_matches_original_all_fields
+ Container raceops-recovery-f12b789cb2437b86-proxy-1 Stopping 
+ Container raceops-recovery-f12b789cb2437b86-proxy-1 Stopped 
+ Container raceops-recovery-f12b789cb2437b86-proxy-1 Removing 
+ Container raceops-recovery-f12b789cb2437b86-proxy-1 Removed 
+ Container raceops-recovery-f12b789cb2437b86-api-1 Stopping 
+ Container raceops-recovery-f12b789cb2437b86-api-1 Stopped 
+ Container raceops-recovery-f12b789cb2437b86-api-1 Removing 
+ Container raceops-recovery-f12b789cb2437b86-api-1 Removed 
+ Container raceops-recovery-f12b789cb2437b86-db-1 Stopping 
+ Container raceops-recovery-f12b789cb2437b86-db-1 Stopped 
+ Container raceops-recovery-f12b789cb2437b86-db-1 Removing 
+ Container raceops-recovery-f12b789cb2437b86-db-1 Removed 
+ Network raceops-recovery-f12b789cb2437b86_data Removing 
+ Network raceops-recovery-f12b789cb2437b86_edge Removing 
+ Network raceops-recovery-f12b789cb2437b86_data Removed 
+ Network raceops-recovery-f12b789cb2437b86_edge Removed 

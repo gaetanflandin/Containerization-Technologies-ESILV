@@ -33,15 +33,32 @@ export RACEOPS_SECRET_GID="$(stat -c '%g' "$stage/secrets/db_password")"
 "${compose[@]}" up -d --no-build --wait --wait-timeout 120
 api_id=$("${compose[@]}" ps -q api)
 test "$(docker inspect --format '{{.Image}}' "$api_id")" = "$image_id"
+if [[ "${RACEOPS_VERIFY_API_RECREATE:-0}" == 1 ]]; then
+  db_id=$("${compose[@]}" ps -q db)
+  proxy_id=$("${compose[@]}" ps -q proxy)
+  test "$(docker inspect --format '{{len .HostConfig.PortBindings}}' "$api_id")" = 0
+  test "$(docker inspect --format '{{len .HostConfig.PortBindings}}' "$db_id")" = 0
+  test "$(docker inspect --format '{{len .HostConfig.PortBindings}}' "$proxy_id")" = 1
+  test "$(docker inspect --format '{{len (index .HostConfig.PortBindings "8080/tcp")}}' "$proxy_id")" = 1
+  docker exec "$db_id" awk '$2 == "/var/lib/postgresql/data" && $3 == "tmpfs" {found=1} END {exit !found}' /proc/mounts
+  printf 'Only proxy publishes a port; PostgreSQL uses isolated tmpfs.\n'
+fi
 "${compose[@]}" ps
-base_url="http://$("${compose[@]}" port proxy 8080)"
-python3 - "$base_url" <<'PY'
+binding=$("${compose[@]}" port proxy 8080)
+[[ "$binding" =~ ^127\.0\.0\.1:[0-9]+$ && "$binding" != 127.0.0.1:8081 ]]
+base_url="http://$binding"
+python3 - "$base_url" "$image_id" "${compose[@]}" <<'PYTHON'
 import json
+import os
+import subprocess
 import sys
-from urllib.error import HTTPError
+import time
+from urllib.error import HTTPError, URLError
 from urllib.request import build_opener, ProxyHandler, Request
 
 base = sys.argv[1]
+image_id = sys.argv[2]
+compose = sys.argv[3:]
 opener = build_opener(ProxyHandler({}))
 
 def request(method, path, status, payload=None):
@@ -69,7 +86,36 @@ assert request("GET", item, 200) == created
 changed = {"status": "maintenance"}
 assert request("PATCH", item, 200, changed) == {**created, **changed}
 request("PATCH", item, 400, {"status": "invalid"})
+if os.environ.get("RACEOPS_VERIFY_API_RECREATE") == "1":
+    def container_id(service):
+        return subprocess.check_output([*compose, "ps", "-q", service], text=True).strip()
+
+    before = {service: container_id(service) for service in ("api", "db", "proxy")}
+    subprocess.run(
+        [*compose, "up", "-d", "--no-build", "--no-deps", "--pull", "never",
+         "--force-recreate", "--wait", "--wait-timeout", "120", "api"],
+        check=True,
+    )
+    after = {service: container_id(service) for service in before}
+    assert before["api"] != after["api"]
+    assert before["db"] == after["db"] and before["proxy"] == after["proxy"]
+    running = subprocess.check_output(
+        ["docker", "inspect", "--format", "{{.Image}}", after["api"]], text=True
+    ).strip()
+    assert running == image_id
+    for attempt in range(6):
+        try:
+            assert request("GET", "/healthz", 200) == {"status": "ok"}
+            assert request("GET", "/readyz", 200) == {"status": "ready"}
+            assert request("GET", item, 200) == {**created, **changed}
+        except (RuntimeError, URLError):
+            if attempt == 5:
+                raise
+            time.sleep(2)
+        else:
+            break
+    print("API recreated with the same image ID; equipment, PostgreSQL and NGINX unchanged.")
 request("DELETE", item, 204)
 request("GET", item, 404)
 assert request("GET", collection, 200) == {"equipment": []}
-PY
+PYTHON

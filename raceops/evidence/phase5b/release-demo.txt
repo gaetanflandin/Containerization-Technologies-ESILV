@@ -1,0 +1,275 @@
+started_utc=2026-12-03T10:00:24Z
+project=raceops-release-a4601749402b4275
+Docker client=29.9.2 server=29.9.2
+Docker Compose version v5.6.1
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 594B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#2 DONE 0.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 240B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 93B 0.0s done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#5 resolve docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b 0.0s done
+#5 DONE 0.0s
+
+#6 [3/5] COPY requirements.txt ./
+#6 CACHED
+
+#7 [4/5] RUN python -m pip install --no-cache-dir -r requirements.txt     && groupadd --gid 10001 raceops     && useradd --uid 10001 --gid 10001 --no-create-home raceops
+#7 CACHED
+
+#8 [2/5] WORKDIR /app
+#8 CACHED
+
+#9 [5/5] COPY app.py schema.sql ./
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:5f4d76ecd66eb8e365e62de8a15fb90591d71059be46fb25ec61ffac45757149 0.0s done
+#10 exporting config sha256:6278f5b4bf691581a2b45859619acd81d6d856e0de53f479445e94c25d6ccc7e 0.0s done
+#10 exporting attestation manifest sha256:3f3c4dfaaba17b14709a946135bbacaccb9eda6a4eb2f9a845591562a682a923
+#10 exporting attestation manifest sha256:3f3c4dfaaba17b14709a946135bbacaccb9eda6a4eb2f9a845591562a682a923 0.0s done
+#10 exporting manifest list sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634 0.0s done
+#10 naming to docker.io/library/raceops-release-a:a4601749402b4275 done
+#10 unpacking to docker.io/library/raceops-release-a:a4601749402b4275 done
+#10 DONE 0.1s
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 594B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 240B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 93B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#5 resolve docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b 0.0s done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [4/5] RUN python -m pip install --no-cache-dir -r requirements.txt     && groupadd --gid 10001 raceops     && useradd --uid 10001 --gid 10001 --no-create-home raceops
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt ./
+#8 CACHED
+
+#9 [5/5] COPY app.py schema.sql ./
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:243700a67637de868240e839e19cd434bb90a94dae08dd74cb0547db5c2a8e31 0.0s done
+#10 exporting config sha256:54b71d9dddea4b020968f6ac9f07c59d1b2580c066136128a37bc30eac29e84e 0.0s done
+#10 exporting attestation manifest sha256:3ec3c2f8c9585821237d49c5f1f94fcf41065f6d9e7c98614e78865604b13443 0.0s done
+#10 exporting manifest list sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60 0.0s done
+#10 naming to docker.io/library/raceops-release-c:a4601749402b4275 done
+#10 unpacking to docker.io/library/raceops-release-c:a4601749402b4275 done
+#10 DONE 0.1s
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 296B done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${HEALTHY_BASE} results in empty or invalid base image name (line 2)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/raceops-release-a:a4601749402b4275
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 315B done
+#4 DONE 0.0s
+
+#5 [1/2] FROM docker.io/library/raceops-release-a:a4601749402b4275@sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634
+#5 resolve docker.io/library/raceops-release-a:a4601749402b4275@sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634 0.0s done
+#5 DONE 0.1s
+
+#6 [2/2] COPY fault.py /app/fault.py
+#6 DONE 0.0s
+
+#7 exporting to image
+#7 exporting layers 0.1s done
+#7 exporting manifest sha256:69548561551a739abcff9caa44a2fe3bf9356db08fd905feaa2f7697c33f4a83 0.0s done
+#7 exporting config sha256:38b6f82e65a64b9aa27eb5cacb5f8868705433cb0a17e740d94a1d7550143d42 0.0s done
+#7 exporting attestation manifest sha256:affe00b0d6e062d81fe6dec35b06630776893f9d05e6992f22deca59c60b9581 0.0s done
+#7 exporting manifest list sha256:ea93c92130c3057ead38e09638e7f64a066d8c84f71d0d6ce09614f3994b4c8e 0.0s done
+#7 naming to docker.io/library/raceops-release-defective-fixture:a4601749402b4275 done
+#7 unpacking to docker.io/library/raceops-release-defective-fixture:a4601749402b4275 0.0s done
+#7 DONE 0.3s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${HEALTHY_BASE} results in empty or invalid base image name (line 2)
+healthy_A_local_id=sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634
+defective_B_local_id=sha256:ea93c92130c3057ead38e09638e7f64a066d8c84f71d0d6ce09614f3994b4c8e
+healthy_C_local_id=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60
+ Network raceops-release-a4601749402b4275_data Creating 
+ Network raceops-release-a4601749402b4275_data Creating 
+ Network raceops-release-a4601749402b4275_edge Creating 
+ Network raceops-release-a4601749402b4275_edge Creating 
+ Network raceops-release-a4601749402b4275_data Created 
+ Network raceops-release-a4601749402b4275_data Created 
+ Container raceops-release-a4601749402b4275-db-1 Creating 
+ Network raceops-release-a4601749402b4275_edge Created 
+ Network raceops-release-a4601749402b4275_edge Created 
+ Container raceops-release-a4601749402b4275-db-1 Created 
+ Container raceops-release-a4601749402b4275-api-1 Creating 
+ Container raceops-release-a4601749402b4275-api-1 Created 
+ Container raceops-release-a4601749402b4275-proxy-1 Creating 
+ Container raceops-release-a4601749402b4275-proxy-1 Created 
+ Container raceops-release-a4601749402b4275-db-1 Starting 
+ Container raceops-release-a4601749402b4275-db-1 Started 
+ Container raceops-release-a4601749402b4275-db-1 Waiting 
+ Container raceops-release-a4601749402b4275-db-1 Healthy 
+ Container raceops-release-a4601749402b4275-api-1 Starting 
+ Container raceops-release-a4601749402b4275-api-1 Started 
+ Container raceops-release-a4601749402b4275-api-1 Waiting 
+ Container raceops-release-a4601749402b4275-api-1 Healthy 
+ Container raceops-release-a4601749402b4275-proxy-1 Starting 
+ Container raceops-release-a4601749402b4275-proxy-1 Started 
+ Container raceops-release-a4601749402b4275-api-1 Waiting 
+ Container raceops-release-a4601749402b4275-db-1 Waiting 
+ Container raceops-release-a4601749402b4275-proxy-1 Waiting 
+ Container raceops-release-a4601749402b4275-api-1 Healthy 
+ Container raceops-release-a4601749402b4275-db-1 Healthy 
+ Container raceops-release-a4601749402b4275-proxy-1 Healthy 
+NAME                                       IMAGE                                                                                                             COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+raceops-release-a4601749402b4275-api-1     sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634                                           "gunicorn --bind 0.0…"   api       15 seconds ago   Up 8 seconds (healthy)    8000/tcp
+raceops-release-a4601749402b4275-db-1      postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551                        "docker-entrypoint.s…"   db        15 seconds ago   Up 14 seconds (healthy)   5432/tcp
+raceops-release-a4601749402b4275-proxy-1   nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705   "/docker-entrypoint.…"   proxy     15 seconds ago   Up 6 seconds (healthy)    127.0.0.1:50997->8080/tcp
+baseline_api=ce70a1d9d2db6909b665e53f6858c93bc47d0f21be24b6e9d4e78a9bdc6e01ce db=12dd8e32efb8e0490b788c416c4186e09ec12f6f5d3e5b864f5dfe9cfed0980d proxy=8cad1e54c8e0723c6546f3be3d9e394e50db84f09f52a634770d8fbe37f3acf5
+{"status":"ok"}
+{"status":"ready"}
+equipment_before={"category":"Protection","created_at":"2026-12-03T10:00:46.153041+00:00","id":1,"name":"Casque Phase 5B","status":"available"}
+2026-12-03T10:00:48Z project=raceops-release-a4601749402b4275 previous_ref=sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634 previous_id=sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634 previous_api=ce70a1d9d2db6909b665e53f6858c93bc47d0f21be24b6e9d4e78a9bdc6e01ce candidate_ref=sha256:ea93c92130c3057ead38e09638e7f64a066d8c84f71d0d6ce09614f3994b4c8e candidate_id=sha256:ea93c92130c3057ead38e09638e7f64a066d8c84f71d0d6ce09614f3994b4c8e db=12dd8e32efb8e0490b788c416c4186e09ec12f6f5d3e5b864f5dfe9cfed0980d proxy=8cad1e54c8e0723c6546f3be3d9e394e50db84f09f52a634770d8fbe37f3acf5
+2026-12-03T10:00:49Z verified ref=sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634 image_id=sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634 api=ce70a1d9d2db6909b665e53f6858c93bc47d0f21be24b6e9d4e78a9bdc6e01ce db=12dd8e32efb8e0490b788c416c4186e09ec12f6f5d3e5b864f5dfe9cfed0980d proxy=8cad1e54c8e0723c6546f3be3d9e394e50db84f09f52a634770d8fbe37f3acf5 docker_health=healthy healthz=200 readyz=200
+2026-12-03T10:00:49Z phase=candidate_start
+ Container raceops-release-a4601749402b4275-api-1 Recreate 
+ Container raceops-release-a4601749402b4275-api-1 Recreated 
+ Container raceops-release-a4601749402b4275-api-1 Starting 
+ Container raceops-release-a4601749402b4275-api-1 Started 
+ Container raceops-release-a4601749402b4275-api-1 Waiting 
+container raceops-release-a4601749402b4275-api-1 is unhealthy
+2026-12-03T10:01:00Z candidate_exit=1
+api=e0d2efe1e18b8b3e14bc02e485e573dc49d87bd4c9c0be62302ab1fd7f4ab623 ref=sha256:ea93c92130c3057ead38e09638e7f64a066d8c84f71d0d6ce09614f3994b4c8e image=sha256:ea93c92130c3057ead38e09638e7f64a066d8c84f71d0d6ce09614f3994b4c8e state=running health=unhealthy
+probe_end=2026-12-03T10:00:55.101726663Z probe_exit=1
+probe_end=2026-12-03T10:00:57.488172057Z probe_exit=1
+probe_end=2026-12-03T10:00:59.77918579Z probe_exit=1
+direct healthz HTTP 200
+direct readyz HTTP 503
+2026-12-03T10:01:00Z phase=rollback_start
+ Container raceops-release-a4601749402b4275-api-1 Recreate 
+ Container raceops-release-a4601749402b4275-api-1 Recreated 
+ Container raceops-release-a4601749402b4275-api-1 Starting 
+ Container raceops-release-a4601749402b4275-api-1 Started 
+ Container raceops-release-a4601749402b4275-api-1 Waiting 
+ Container raceops-release-a4601749402b4275-api-1 Healthy 
+2026-12-03T10:01:05Z verified ref=sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634 image_id=sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634 api=21293ab89576ce4b1120f2ad4029ca0575c1d0085b272d0fa351417324f0e578 db=12dd8e32efb8e0490b788c416c4186e09ec12f6f5d3e5b864f5dfe9cfed0980d proxy=8cad1e54c8e0723c6546f3be3d9e394e50db84f09f52a634770d8fbe37f3acf5 docker_health=healthy healthz=200 readyz=200
+2026-12-03T10:01:05Z rollback_exit=0
+2026-12-03T10:01:05Z result=rollback_verified exit=20
+failure_and_recovery_exit=20
+equipment_after_rollback={"category":"Protection","created_at":"2026-12-03T10:00:46.153041+00:00","id":1,"name":"Casque Phase 5B","status":"available"}
+api_restored=21293ab89576ce4b1120f2ad4029ca0575c1d0085b272d0fa351417324f0e578 db_unchanged=12dd8e32efb8e0490b788c416c4186e09ec12f6f5d3e5b864f5dfe9cfed0980d proxy_unchanged=8cad1e54c8e0723c6546f3be3d9e394e50db84f09f52a634770d8fbe37f3acf5
+2026-12-03T10:01:07Z project=raceops-release-a4601749402b4275 previous_ref=sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634 previous_id=sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634 previous_api=21293ab89576ce4b1120f2ad4029ca0575c1d0085b272d0fa351417324f0e578 candidate_ref=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60 candidate_id=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60 db=12dd8e32efb8e0490b788c416c4186e09ec12f6f5d3e5b864f5dfe9cfed0980d proxy=8cad1e54c8e0723c6546f3be3d9e394e50db84f09f52a634770d8fbe37f3acf5
+2026-12-03T10:01:08Z verified ref=sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634 image_id=sha256:cf6cf0be40658f0d7331d127022557b63b4d19b01dc69807702bd5d2fc92e634 api=21293ab89576ce4b1120f2ad4029ca0575c1d0085b272d0fa351417324f0e578 db=12dd8e32efb8e0490b788c416c4186e09ec12f6f5d3e5b864f5dfe9cfed0980d proxy=8cad1e54c8e0723c6546f3be3d9e394e50db84f09f52a634770d8fbe37f3acf5 docker_health=healthy healthz=200 readyz=200
+2026-12-03T10:01:08Z phase=candidate_start
+ Container raceops-release-a4601749402b4275-api-1 Recreate 
+ Container raceops-release-a4601749402b4275-api-1 Recreated 
+ Container raceops-release-a4601749402b4275-api-1 Starting 
+ Container raceops-release-a4601749402b4275-api-1 Started 
+ Container raceops-release-a4601749402b4275-api-1 Waiting 
+ Container raceops-release-a4601749402b4275-api-1 Healthy 
+2026-12-03T10:01:13Z verified ref=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60 image_id=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60 api=3ca79a9de62aec862b48c530a268ee78aaffce381ae17c412241f49c33a1098f db=12dd8e32efb8e0490b788c416c4186e09ec12f6f5d3e5b864f5dfe9cfed0980d proxy=8cad1e54c8e0723c6546f3be3d9e394e50db84f09f52a634770d8fbe37f3acf5 docker_health=healthy healthz=200 readyz=200
+2026-12-03T10:01:13Z candidate_exit=0
+2026-12-03T10:01:13Z result=deployed exit=0
+normal_deployment_exit=0
+2026-12-03T10:01:15Z project=raceops-release-a4601749402b4275 previous_ref=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60 previous_id=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60 previous_api=3ca79a9de62aec862b48c530a268ee78aaffce381ae17c412241f49c33a1098f candidate_ref=sha256:ea93c92130c3057ead38e09638e7f64a066d8c84f71d0d6ce09614f3994b4c8e candidate_id=sha256:ea93c92130c3057ead38e09638e7f64a066d8c84f71d0d6ce09614f3994b4c8e db=12dd8e32efb8e0490b788c416c4186e09ec12f6f5d3e5b864f5dfe9cfed0980d proxy=8cad1e54c8e0723c6546f3be3d9e394e50db84f09f52a634770d8fbe37f3acf5
+2026-12-03T10:01:16Z verified ref=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60 image_id=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60 api=3ca79a9de62aec862b48c530a268ee78aaffce381ae17c412241f49c33a1098f db=12dd8e32efb8e0490b788c416c4186e09ec12f6f5d3e5b864f5dfe9cfed0980d proxy=8cad1e54c8e0723c6546f3be3d9e394e50db84f09f52a634770d8fbe37f3acf5 docker_health=healthy healthz=200 readyz=200
+2026-12-03T10:01:16Z phase=candidate_start
+ Container raceops-release-a4601749402b4275-api-1 Recreate 
+ Container raceops-release-a4601749402b4275-api-1 Recreated 
+ Container raceops-release-a4601749402b4275-api-1 Starting 
+ Container raceops-release-a4601749402b4275-api-1 Started 
+ Container raceops-release-a4601749402b4275-api-1 Waiting 
+2026-12-03T10:01:19Z Another deployment holds the project lock.
+concurrent_attempt_exit=75
+isolated_proxy_stopped=8cad1e54c8e0723c6546f3be3d9e394e50db84f09f52a634770d8fbe37f3acf5 utc=2026-12-03T10:01:20Z
+container raceops-release-a4601749402b4275-api-1 is unhealthy
+2026-12-03T10:01:27Z candidate_exit=1
+api=41da0759a0fa9ef4885b05a025a9e2b512704eaa5a3f1c6403cb4c62a6b371cd ref=sha256:ea93c92130c3057ead38e09638e7f64a066d8c84f71d0d6ce09614f3994b4c8e image=sha256:ea93c92130c3057ead38e09638e7f64a066d8c84f71d0d6ce09614f3994b4c8e state=running health=unhealthy
+probe_end=2026-12-03T10:01:22.14417697Z probe_exit=1
+probe_end=2026-12-03T10:01:24.436110579Z probe_exit=1
+probe_end=2026-12-03T10:01:26.785951515Z probe_exit=1
+direct healthz HTTP 200
+direct readyz HTTP 503
+2026-12-03T10:01:27Z phase=rollback_start
+ Container raceops-release-a4601749402b4275-api-1 Recreate 
+ Container raceops-release-a4601749402b4275-api-1 Recreated 
+ Container raceops-release-a4601749402b4275-api-1 Starting 
+ Container raceops-release-a4601749402b4275-api-1 Started 
+ Container raceops-release-a4601749402b4275-api-1 Waiting 
+ Container raceops-release-a4601749402b4275-api-1 Healthy 
+2026-12-03T10:01:41Z rollback_exit=1
+api=636b44c73796d38df191125b6cec4eb8f4e35ce091eaeb3c165d52e16827e636 ref=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60 image=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60 state=running health=healthy
+probe_end=2026-12-03T10:01:32.282786813Z probe_exit=0
+probe_end=2026-12-03T10:01:34.708930918Z probe_exit=0
+probe_end=2026-12-03T10:01:37.15742329Z probe_exit=0
+probe_end=2026-12-03T10:01:39.757871518Z probe_exit=0
+direct healthz HTTP 200
+direct readyz HTTP 200
+2026-12-03T10:01:42Z result=rollback_unverified exit=21 pending_record_retained=true
+unverified_rollback_exit=21
+started_utc=2026-12-03T10:01:16Z
+project=raceops-release-a4601749402b4275
+previous_ref=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60
+previous_id=sha256:2335170a300297d8b2c400bfb8eed24d1e0fb43d7962701c14a71ce8c52d3d60
+candidate_ref=sha256:ea93c92130c3057ead38e09638e7f64a066d8c84f71d0d6ce09614f3994b4c8e
+candidate_id=sha256:ea93c92130c3057ead38e09638e7f64a066d8c84f71d0d6ce09614f3994b4c8e
+recovery_failed_utc=2026-12-03T10:01:42Z
+candidate_exit=1
+rollback_exit=1
+2026-12-03T10:01:42Z Previous deployment requires reconciliation; pending record retained.
+pending_operation_refusal_exit=75
+result=all_release_scenarios_verified utc=2026-12-03T10:01:42Z
+ Container raceops-release-a4601749402b4275-proxy-1 Stopping 
+ Container raceops-release-a4601749402b4275-proxy-1 Stopped 
+ Container raceops-release-a4601749402b4275-proxy-1 Removing 
+ Container raceops-release-a4601749402b4275-proxy-1 Removed 
+ Container raceops-release-a4601749402b4275-api-1 Stopping 
+ Container raceops-release-a4601749402b4275-api-1 Stopped 
+ Container raceops-release-a4601749402b4275-api-1 Removing 
+ Container raceops-release-a4601749402b4275-api-1 Removed 
+ Container raceops-release-a4601749402b4275-db-1 Stopping 
+ Container raceops-release-a4601749402b4275-db-1 Stopped 
+ Container raceops-release-a4601749402b4275-db-1 Removing 
+ Container raceops-release-a4601749402b4275-db-1 Removed 
+ Network raceops-release-a4601749402b4275_data Removing 
+ Network raceops-release-a4601749402b4275_edge Removing 
+ Network raceops-release-a4601749402b4275_data Removed 
+ Network raceops-release-a4601749402b4275_edge Removed 
+demo_exit=0

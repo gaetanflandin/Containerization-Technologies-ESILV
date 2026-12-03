@@ -1,0 +1,7 @@
+# Preserve captured terminal whitespace in these raw logs.
+phase3/compose-up.txt -text whitespace=-blank-at-eol,-blank-at-eof
+phase3/runtime-and-crud.txt -text whitespace=-blank-at-eol,-blank-at-eof
+phase3/sbom.stderr.txt -text whitespace=-blank-at-eol,-blank-at-eof
+phase3/vulnerabilities.stderr.txt -text whitespace=-blank-at-eol,-blank-at-eof
+phase5a/recovery-demo.txt -text whitespace=-blank-at-eol,-blank-at-eof
+phase5b/release-demo.txt -text whitespace=-blank-at-eol,-blank-at-eof

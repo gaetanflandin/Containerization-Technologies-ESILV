@@ -1,0 +1,30 @@
+proxy 1b702642fc6e healthy; PID 1 101:101; root ro; CapDrop ALL; CapAdd []; CapEff 0; CapBnd 0000000000000000; NoNewPrivs 1; limits MiB/nanoCPU/PIDs=(128, 500000000, 64); ports={'8080/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '8081'}]}; tmpfs=['/tmp', '/var/cache/nginx']
+api image matches archived scan input: sha256:3f4de8f2939bd7346721e6c6ece7b37bd487742eeac8bc150ea9a3750ff7aa53
+api 6295f7390b9e healthy; PID 1 10001:10001; root ro; CapDrop ALL; CapAdd []; CapEff 0; CapBnd 0000000000000000; NoNewPrivs 1; limits MiB/nanoCPU/PIDs=(256, 1000000000, 128); ports={}; tmpfs=['/tmp']
+api: secret readable by service, readonly mount, mode/ownership 440 1000:1000
+db 0e8fb3d6fee4 healthy; PID 1 70:70; root ro; CapDrop ALL; CapAdd ['CAP_CHOWN', 'CAP_DAC_OVERRIDE', 'CAP_FOWNER', 'CAP_SETGID', 'CAP_SETUID']; CapEff 0; CapBnd 00000000000000cb; NoNewPrivs 1; limits MiB/nanoCPU/PIDs=(256, 1000000000, 128); ports={}; tmpfs=['/tmp', '/var/run/postgresql']
+db: raceops_db-data mounted writable
+GET /healthz HTTP 200
+GET /readyz HTTP 200
+GET /api/equipment/1 HTTP 200
+POST /api/equipment HTTP 201
+GET /api/equipment/2 HTTP 200
+PATCH /api/equipment/2 HTTP 200
+GET /api/equipment HTTP 200
+ Container raceops-api-1 Recreate 
+ Container raceops-api-1 Recreated 
+ Container raceops-api-1 Starting 
+ Container raceops-api-1 Started 
+ Container raceops-api-1 Waiting 
+ Container raceops-api-1 Healthy 
+API recreated 6295f7390b9e -> 569f034bf93d; same Postgres and NGINX
+GET /api/equipment/2 HTTP 200
+GET /api/equipment/1 HTTP 200
+DELETE /api/equipment/2 HTTP 204
+GET /api/equipment/2 HTTP 404
+Existing equipment and new equipment unchanged after API recreation; CRUD test item removed.
+NAME              IMAGE                                                                                                             COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+raceops-api-1     raceops-api                                                                                                       "gunicorn --bind 0.0…"   api       9 seconds ago        Up 6 seconds (healthy)        8000/tcp
+raceops-db-1      postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551                        "docker-entrypoint.s…"   db        2 minutes ago        Up 2 minutes (healthy)        5432/tcp
+raceops-proxy-1   nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705   "/docker-entrypoint.…"   proxy     About a minute ago   Up About a minute (healthy)   127.0.0.1:8081->8080/tcp
+docker-delivery: 3 identical container IDs, healthy; all pre-existing Docker volumes still present.

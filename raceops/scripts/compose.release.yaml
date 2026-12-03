@@ -1,0 +1,6 @@
+services:
+  api:
+    healthcheck:
+      interval: 2s
+      timeout: 3s
+      retries: 3

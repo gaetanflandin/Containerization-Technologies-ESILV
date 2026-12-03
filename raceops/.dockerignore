@@ -17,3 +17,5 @@ tests/
 *:Zone.Identifier
 evidence/
 ci/
+backups/
+scripts/

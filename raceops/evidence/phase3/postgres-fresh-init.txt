@@ -1,0 +1,2 @@
+raceops_equipment
+Fresh PostgreSQL init passed on tmpfs with the production Compose security controls. No Docker volume used.

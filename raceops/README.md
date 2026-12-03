@@ -204,3 +204,123 @@ docker image save --output "$raceops_scan_dir/image.tar" raceops-ci-local:check
 bash raceops/ci/scan.sh "$raceops_scan_dir/image.tar" "$raceops_scan_dir/reports"
 git diff --check
 ```
+
+## Phase 5A — Sauvegarde et restauration PostgreSQL
+
+Depuis la racine du dépôt, avec Docker Compose, OpenSSL, Python 3 et les
+utilitaires GNU, lancez la démonstration avec une image API disponible
+localement. Si nécessaire, construisez une image dédiée.
+
+```bash
+docker build --tag raceops-recovery-api:local raceops
+bash raceops/scripts/recovery-demo.sh raceops-recovery-api:local
+```
+
+La commande crée un projet `raceops-recovery-<16 caractères hexadécimaux>`
+avec un port NGINX loopback attribué par Docker, un secret éphémère et un
+répertoire de données PostgreSQL en tmpfs. Elle utilise la configuration
+isolée du smoke test CI. Elle crée et relit une fiche, la sauvegarde, vérifie
+le SHA-256, supprime la fiche puis confirme son absence. Après restauration,
+elle vérifie `/healthz`, `/readyz` et compare tous les champs de la fiche
+avec la réponse d’origine. La démonstration retire ses conteneurs et réseaux
+à la fin et conserve la sauvegarde locale.
+
+### Sauvegarde et restauration séparées
+
+Pour un projet de récupération compatible déjà démarré, renseignez son nom
+exact dans `recovery_project` et choisissez un nom de sauvegarde inédit
+dans `backup_name`. Exécutez les deux commandes depuis la racine du dépôt.
+
+```bash
+bash raceops/scripts/backup.sh "$recovery_project" "$backup_name"
+(cd "raceops/backups/$backup_name" && sha256sum --check --strict SHA256SUMS)
+bash raceops/scripts/restore.sh "$recovery_project" "$backup_name"
+```
+
+Les deux scripts vérifient le nom et les labels du conteneur PostgreSQL,
+l’absence de port PostgreSQL publié, le montage réel de PGDATA en tmpfs
+et l’identité de la base `raceops` sous PostgreSQL 16. Ils exécutent les
+outils PostgreSQL embarqués via le socket Unix du conteneur.
+
+`pg_dump` crée une archive au format personnalisé dans
+`raceops/backups/<nom>/database.dump`. Chaque sauvegarde a un fichier
+`SHA256SUMS` et un relevé `backup.txt` avec l’heure UTC, le projet, le
+conteneur, la base, le rôle et la version de PostgreSQL. Git et le contexte
+de build excluent le répertoire des sauvegardes. Conservez les fichiers
+ensemble dans un emplacement protégé.
+
+La restauration vérifie la somme d’une copie privée, puis appelle
+`pg_restore --clean --if-exists --single-transaction --exit-on-error`
+pour remplacer les objets de l’archive dans la base de récupération.
+Une erreur PostgreSQL annule la transaction. La commande consigne la
+vérification et les métadonnées de restauration.
+
+La procédure suppose une archive locale de confiance et PostgreSQL 16.
+SHA-256 vérifie l’intégrité des octets par rapport au relevé enregistré.
+La sauvegarde est logique et couvre une base. Les rôles du cluster,
+les objets supplémentaires absents de l’archive, l’archivage continu et
+la restauration à un instant donné sont hors périmètre.
+
+Les résultats de la démonstration sont dans
+[evidence/phase5a](evidence/phase5a/README.md).
+
+## Phase 5B — Déploiement et retour arrière automatique
+
+Depuis la racine du dépôt, sur Linux avec Docker Compose, Bash, OpenSSL,
+Python 3, curl et `flock` :
+
+```bash
+bash raceops/scripts/release-demo.sh
+```
+
+La commande construit trois images locales distinctes. A et C exécutent
+RaceOps et portent des étiquettes de démonstration différentes. B dérive de
+A et remplace uniquement le traitement de `/readyz` par une réponse HTTP
+503. Gunicorn et `/healthz` continuent de répondre. Le Dockerfile de B
+requiert l’argument `HEALTHY_BASE`. Le projet temporaire utilise deux
+réseaux, un port loopback dynamique et PostgreSQL en tmpfs. Les tags des
+trois images servent à la construction. Le déploiement utilise leurs
+identifiants Docker locaux complets.
+
+`deploy.sh PROJECT WORKSPACE IMMUTABLE_IMAGE` s’adresse uniquement à un
+projet `raceops-release-*` créé dans le cadre de la démonstration. Sous
+verrou exclusif, il vérifie les identités des conteneurs et la santé de la
+version active, puis enregistre cette version dans un fichier d’opération.
+Il recrée seulement l’API, attend la santé Docker avec un délai Compose de
+20 secondes, vérifie l’image exécutée, l’identité du proxy et de PostgreSQL,
+puis vérifie `/healthz` et `/readyz` via NGINX avec au plus cinq tentatives.
+Un échec déclenche le même contrôle après réactivation de l’image saine
+enregistrée, à partir de l’image déjà disponible localement.
+
+| Code | Résultat |
+| --- | --- |
+| `0` | Déploiement vérifié |
+| `20` | Candidat en échec, retour à la version précédente vérifié |
+| `21` | Retour arrière non vérifié. Le fichier `pending-release` préserve les identités et résultats pour réconciliation |
+| `64` | Cible, identité ou état initial refusé |
+| `75` | Verrou détenu ou état en attente de réconciliation |
+
+La démonstration exerce le retour B → A, la transition réussie A → C,
+puis un retour dont la disponibilité ne peut plus être confirmée parce
+que le proxy temporaire est arrêté. Les journaux consignent les résultats
+avant le nettoyage des conteneurs et réseaux de démonstration.
+Le verrou couvre les appels à `deploy.sh` pour ce projet, et le fichier
+d’opération bloque une nouvelle tentative après une interruption ou un
+retour non vérifié. Ce mécanisme porte sur l’image API et suppose que
+les versions partagent un schéma PostgreSQL compatible.
+
+La syntaxe `ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:…`
+est acceptée pour une image préchargée, mais seule la voie des identifiants
+Docker locaux a été exercée. Un identifiant renvoyé par `docker image inspect`
+sur l’hôte et le digest d’un manifeste dans GHCR identifient deux objets
+distincts. La démonstration de publication, de téléchargement par digest
+et de retour arrière avec un artefact approuvé dans GHCR reste à vérifier.
+
+Voir les [preuves de la phase 5B](evidence/phase5b/README.md).
+
+## Phase 5C — Release par digest GHCR
+
+Le [guide de release](RELEASE.md) décrit la sélection Git, le lancement
+contrôlé du workflow et la vérification d’un manifeste GHCR dans un projet
+Compose isolé. Le journal de publication et la vérification réelle restent
+à produire lors du run autorisé.
