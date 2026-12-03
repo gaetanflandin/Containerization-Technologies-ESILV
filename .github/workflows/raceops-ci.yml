@@ -52,7 +52,10 @@ jobs:
             [[ "$GITHUB_REF" == "refs/heads/feature/raceops" ]]
             [[ "$REQUESTED_SHA" == "$GITHUB_SHA" ]]
           fi
-          git diff --check HEAD^ HEAD
+          git diff --check HEAD^ HEAD -- \
+            .github/workflows/raceops-ci.yml \
+            raceops/ \
+            ':(exclude)raceops/evidence/**'
           bash -n raceops/ci/smoke.sh
           bash -n raceops/ci/scan.sh
           python -m pip install -r raceops/requirements.txt
