@@ -1,3 +1,4 @@
+import json
 import os
 from datetime import timezone
 from pathlib import Path
@@ -11,6 +12,7 @@ from werkzeug.exceptions import HTTPException
 FIELDS = ("name", "category", "status")
 STATUSES = ("available", "in_use", "maintenance")
 COLUMNS = "id, name, category, status, created_at"
+BUILD_INFO_PATH = Path(__file__).with_name("build-info.json")
 
 
 def equipment_payload(*, partial):
@@ -46,6 +48,11 @@ def create_app():
         MAX_CONTENT_LENGTH=16 * 1024,
     )
 
+    try:
+        build_info = json.loads(BUILD_INFO_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        build_info = {"version": "0.1.0-dev", "git_sha": None}
+
     password_file = os.environ.get("RACEOPS_DATABASE_PASSWORD_FILE")
     database_credentials = {}
     if password_file:
@@ -70,6 +77,14 @@ def create_app():
     @app.get("/healthz")
     def health():
         return jsonify(status="ok")
+
+    @app.get("/version")
+    def version():
+        return jsonify(
+            application="raceops",
+            version=build_info["version"],
+            git_sha=build_info["git_sha"],
+        )
 
     @app.get("/readyz")
     def ready():

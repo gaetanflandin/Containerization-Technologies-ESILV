@@ -1,0 +1,77 @@
+started_utc=2026-12-03T10:52:34Z
+ Network raceops-ci-0f91e71078dc3958_data Creating
+ Network raceops-ci-0f91e71078dc3958_edge Creating
+ Network raceops-ci-0f91e71078dc3958_data Creating
+ Network raceops-ci-0f91e71078dc3958_edge Creating
+ Network raceops-ci-0f91e71078dc3958_data Created
+ Network raceops-ci-0f91e71078dc3958_data Created
+ Container raceops-ci-0f91e71078dc3958-db-1 Creating
+ Network raceops-ci-0f91e71078dc3958_edge Created
+ Network raceops-ci-0f91e71078dc3958_edge Created
+ Container raceops-ci-0f91e71078dc3958-db-1 Created
+ Container raceops-ci-0f91e71078dc3958-api-1 Creating
+ Container raceops-ci-0f91e71078dc3958-api-1 Created
+ Container raceops-ci-0f91e71078dc3958-proxy-1 Creating
+ Container raceops-ci-0f91e71078dc3958-proxy-1 Created
+ Container raceops-ci-0f91e71078dc3958-db-1 Starting
+ Container raceops-ci-0f91e71078dc3958-db-1 Started
+ Container raceops-ci-0f91e71078dc3958-db-1 Waiting
+ Container raceops-ci-0f91e71078dc3958-db-1 Healthy
+ Container raceops-ci-0f91e71078dc3958-api-1 Starting
+ Container raceops-ci-0f91e71078dc3958-api-1 Started
+ Container raceops-ci-0f91e71078dc3958-api-1 Waiting
+ Container raceops-ci-0f91e71078dc3958-api-1 Healthy
+ Container raceops-ci-0f91e71078dc3958-proxy-1 Starting
+ Container raceops-ci-0f91e71078dc3958-proxy-1 Started
+ Container raceops-ci-0f91e71078dc3958-db-1 Waiting
+ Container raceops-ci-0f91e71078dc3958-proxy-1 Waiting
+ Container raceops-ci-0f91e71078dc3958-api-1 Waiting
+ Container raceops-ci-0f91e71078dc3958-api-1 Healthy
+ Container raceops-ci-0f91e71078dc3958-db-1 Healthy
+ Container raceops-ci-0f91e71078dc3958-proxy-1 Healthy
+Gunicorn PID 1 runs as UID/GID 10001.
+Only proxy publishes a port; PostgreSQL uses isolated tmpfs.
+NAME                                  IMAGE                                                                                                             COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+raceops-ci-0f91e71078dc3958-api-1     sha256:0a0a88efa9e619d2fa091d81d8c6a4bd2295e03834bc8cfb5429ddce74e89bdd                                           "gunicorn --bind 0.0…"   api       20 seconds ago   Up 13 seconds (healthy)   8000/tcp
+raceops-ci-0f91e71078dc3958-db-1      postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551                        "docker-entrypoint.s…"   db        20 seconds ago   Up 19 seconds (healthy)   5432/tcp
+raceops-ci-0f91e71078dc3958-proxy-1   nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705   "/docker-entrypoint.…"   proxy     20 seconds ago   Up 8 seconds (healthy)    127.0.0.1:56571->8080/tcp
+ Container raceops-ci-0f91e71078dc3958-api-1 Recreate
+ Container raceops-ci-0f91e71078dc3958-api-1 Recreated
+ Container raceops-ci-0f91e71078dc3958-api-1 Starting
+ Container raceops-ci-0f91e71078dc3958-api-1 Started
+ Container raceops-ci-0f91e71078dc3958-api-1 Waiting
+ Container raceops-ci-0f91e71078dc3958-api-1 Healthy
+GET /healthz HTTP 200
+GET /readyz HTTP 200
+GET /version HTTP 200
+/version matches OCI labels: {"application": "raceops", "git_sha": "a47e1dc46754086363960a97ed1abf786d2b3424", "version": "0.1.0+dirty"}
+GET /api/equipment HTTP 200
+POST /api/equipment HTTP 201
+GET /api/equipment/1 HTTP 200
+PATCH /api/equipment/1 HTTP 200
+PATCH /api/equipment/1 HTTP 400
+GET /healthz HTTP 200
+GET /readyz HTTP 200
+GET /version HTTP 200
+GET /api/equipment/1 HTTP 200
+API recreated with the same image ID; equipment, PostgreSQL and NGINX unchanged.
+DELETE /api/equipment/1 HTTP 204
+GET /api/equipment/1 HTTP 404
+GET /api/equipment HTTP 200
+ Container raceops-ci-0f91e71078dc3958-proxy-1 Stopping
+ Container raceops-ci-0f91e71078dc3958-proxy-1 Stopped
+ Container raceops-ci-0f91e71078dc3958-proxy-1 Removing
+ Container raceops-ci-0f91e71078dc3958-proxy-1 Removed
+ Container raceops-ci-0f91e71078dc3958-api-1 Stopping
+ Container raceops-ci-0f91e71078dc3958-api-1 Stopped
+ Container raceops-ci-0f91e71078dc3958-api-1 Removing
+ Container raceops-ci-0f91e71078dc3958-api-1 Removed
+ Container raceops-ci-0f91e71078dc3958-db-1 Stopping
+ Container raceops-ci-0f91e71078dc3958-db-1 Stopped
+ Container raceops-ci-0f91e71078dc3958-db-1 Removing
+ Container raceops-ci-0f91e71078dc3958-db-1 Removed
+ Network raceops-ci-0f91e71078dc3958_edge Removing
+ Network raceops-ci-0f91e71078dc3958_data Removing
+ Network raceops-ci-0f91e71078dc3958_edge Removed
+ Network raceops-ci-0f91e71078dc3958_data Removed
+finished_utc=2026-12-03T10:53:05Z

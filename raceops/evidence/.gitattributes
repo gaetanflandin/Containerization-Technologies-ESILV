@@ -5,3 +5,6 @@ phase3/sbom.stderr.txt -text whitespace=-blank-at-eol,-blank-at-eof
 phase3/vulnerabilities.stderr.txt -text whitespace=-blank-at-eol,-blank-at-eof
 phase5a/recovery-demo.txt -text whitespace=-blank-at-eol,-blank-at-eof
 phase5b/release-demo.txt -text whitespace=-blank-at-eol,-blank-at-eof
+
+# Preserve the original registry verification transcript.
+phase5c/registry-verification.txt -text whitespace=-blank-at-eol,-blank-at-eof

@@ -1,6 +1,9 @@
+import json
 import os
 import unittest
 from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import psycopg
@@ -29,6 +32,30 @@ class EquipmentAPITest(unittest.TestCase):
         response = self.client.get("/healthz")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json, {"status": "ok"})
+        self.connect.assert_not_called()
+
+    def test_version_without_build_metadata_returns_null_git_sha(self):
+        with TemporaryDirectory() as directory:
+            metadata = Path(directory) / "build-info.json"
+            with patch("raceops.app.BUILD_INFO_PATH", metadata):
+                response = create_app().test_client().get("/version")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, {"application": "raceops", "version": "0.1.0-dev", "git_sha": None})
+        self.connect.assert_not_called()
+
+    def test_version_exposes_only_public_build_fields(self):
+        revision = "a" * 40
+        with TemporaryDirectory() as directory:
+            metadata = Path(directory) / "build-info.json"
+            metadata.write_text(json.dumps({
+                "version": "0.1.0",
+                "git_sha": revision,
+                "password": "do-not-return",
+            }), encoding="utf-8")
+            with patch("raceops.app.BUILD_INFO_PATH", metadata):
+                response = create_app().test_client().get("/version")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, {"application": "raceops", "version": "0.1.0", "git_sha": revision})
         self.connect.assert_not_called()
 
     def test_readiness_checks_the_equipment_schema(self):

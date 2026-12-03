@@ -104,6 +104,7 @@ unset RACEOPS_DATABASE_URL
 | --- | --- |
 | `GET /healthz` | `200`, le processus Flask répond |
 | `GET /readyz` | `200`, PostgreSQL et la table RaceOps sont accessibles |
+| `GET /version` | `200`, identité `application`, `version` et SHA complet `git_sha` |
 | `GET /api/equipment` | `200`, liste dans la clé `equipment` |
 | `GET /api/equipment/<id>` | `200`, équipement demandé |
 | `POST /api/equipment` | `201`, équipement créé et en-tête `Location` |
@@ -324,3 +325,58 @@ Le [guide de release](RELEASE.md) décrit la sélection Git, le lancement
 contrôlé du workflow et la vérification d’un manifeste GHCR dans un projet
 Compose isolé. Le journal de publication et la vérification réelle restent
 à produire lors du run autorisé.
+
+## Phase 6A — Version HTTP et image multi-stage
+
+`GET /version` renvoie uniquement `application`, `version` et
+`git_sha`. En développement sans métadonnées de build, la réponse utilise
+`0.1.0-dev` et `git_sha: null`. Le Dockerfile écrit les métadonnées
+dans l’image à partir des mêmes arguments que les labels OCI.
+
+```bash
+revision="$(git rev-parse --verify HEAD)"
+docker build --build-arg "RACEOPS_GIT_SHA=$revision" \
+  --build-arg RACEOPS_VERSION=0.1.0+dirty --tag raceops-phase6a:local raceops
+RACEOPS_EXPECTED_GIT_SHA="$revision" RACEOPS_VERIFY_API_RECREATE=1 \
+  bash raceops/ci/smoke.sh raceops-phase6a:local
+```
+
+Dans l’exemple avec un arbre modifié, le SHA désigne le commit de base
+et le suffixe `+dirty` identifie le build local. La CI construit depuis
+le commit effectivement chargé, passe son SHA complet au Dockerfile
+et vérifie que la réponse HTTP correspond aux labels. Le build
+multi-stage installe les dépendances hors du runtime et copie le
+préfixe installé. Gunicorn reste sous l’utilisateur `10001:10001`.
+La base Python est épinglée et les dépendances directes restent
+versionnées. Les dépendances transitives restent résolues à la
+construction et le scan Trivy reste nécessaire.
+
+## Phase 6B — Panne PostgreSQL, SIGTERM et sécurité
+
+Le brief indique `127.0.0.1:8080` comme convention locale. RaceOps
+conserve `127.0.0.1:8081` par défaut pour cohabiter avec le proxy TD06.
+Configurez `RACEOPS_PROXY_PORT=8080` pour une démonstration isolée
+sur un hôte où ce port est libre. L’adresse de publication reste
+`127.0.0.1` et le port interne NGINX reste `8080`.
+
+Pour tester l’image locale Phase 6A, exécutez depuis la racine du dépôt :
+
+```bash
+python3 raceops/scripts/runtime-demonstration.py raceops-phase6a:local
+```
+
+Le script attribue un nom aléatoire au projet et utilise un port
+loopback dynamique. L’option `--port 8080` demande le port du cours
+après un contrôle de disponibilité. Le projet utilise un volume nommé
+dédié pour que l’arrêt réel de PostgreSQL préserve les données.
+Les conteneurs et réseaux sont retirés après le test. Le nouveau volume
+de démonstration est conservé et les volumes préexistants sont évités.
+
+Le scénario envoie SIGTERM au processus maître Gunicorn et attend sa
+sortie. Une sonde connectée uniquement au réseau frontal tente de joindre
+l’API puis PostgreSQL. Le mot de passe éphémère est recherché dans les
+métadonnées et couches de l’image, ainsi que dans les journaux
+des trois services, sans afficher sa valeur. Ce contrôle ciblé est
+distinct d’un scan exhaustif de secrets.
+
+Voir les [preuves de la phase 6B](evidence/phase6b/README.md).

@@ -55,8 +55,8 @@ mkdir -m 700 "$workspace/secrets"
 chmod 0440 "$workspace/secrets/db_password"
 export RACEOPS_SECRET_GID="$(stat -c '%g' "$workspace/secrets/db_password")"
 
-docker build --label "org.opencontainers.image.version=phase5b-demo-a-$key" --tag "$tag_a" "$root"
-docker build --label "org.opencontainers.image.version=phase5b-demo-c-$key" --tag "$tag_c" "$root"
+docker build --build-arg "RACEOPS_VERSION=0.1.0+demo.a.$key" --tag "$tag_a" "$root"
+docker build --build-arg "RACEOPS_VERSION=0.1.0+demo.c.$key" --tag "$tag_c" "$root"
 docker build --build-arg "HEALTHY_BASE=$tag_a" --tag "$tag_b" "$scripts/fixtures/defective-release"
 a=$(docker image inspect --format '{{.Id}}' "$tag_a")
 b=$(docker image inspect --format '{{.Id}}' "$tag_b")

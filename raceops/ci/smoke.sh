@@ -4,6 +4,11 @@ set -Eeuo pipefail
 raceops_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 export RACEOPS_CI_IMAGE="${1:?Usage: bash raceops/ci/smoke.sh LOCAL_IMAGE}"
 image_id=$(docker image inspect --format '{{.Id}}' "$RACEOPS_CI_IMAGE")
+image_revision=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$RACEOPS_CI_IMAGE")
+image_version=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.version"}}' "$RACEOPS_CI_IMAGE")
+if [[ -n "${RACEOPS_EXPECTED_GIT_SHA:-}" ]]; then
+  [[ "$image_revision" == "$RACEOPS_EXPECTED_GIT_SHA" && -n "$image_version" ]]
+fi
 stage=$(mktemp -d)
 project="raceops-ci-$(openssl rand -hex 8)"
 compose=(docker compose --project-name "$project" -f "$stage/compose.yaml" -f "$stage/compose.ci.yaml")
@@ -34,6 +39,15 @@ export RACEOPS_SECRET_GID="$(stat -c '%g' "$stage/secrets/db_password")"
 api_id=$("${compose[@]}" ps -q api)
 test "$(docker inspect --format '{{.Image}}' "$api_id")" = "$image_id"
 if [[ "${RACEOPS_VERIFY_API_RECREATE:-0}" == 1 ]]; then
+  test "$(docker inspect --format '{{.Config.User}}' "$api_id")" = 10001:10001
+  docker exec "$api_id" python -c '
+from pathlib import Path
+status = dict(line.split(":", 1) for line in Path("/proc/1/status").read_text().splitlines() if ":" in line)
+for field in ("Uid", "Gid"):
+    assert status[field].split() == ["10001"] * 4
+assert b"gunicorn" in Path("/proc/1/cmdline").read_bytes()
+print("Gunicorn PID 1 runs as UID/GID 10001.")
+'
   db_id=$("${compose[@]}" ps -q db)
   proxy_id=$("${compose[@]}" ps -q proxy)
   test "$(docker inspect --format '{{len .HostConfig.PortBindings}}' "$api_id")" = 0
@@ -47,7 +61,7 @@ fi
 binding=$("${compose[@]}" port proxy 8080)
 [[ "$binding" =~ ^127\.0\.0\.1:[0-9]+$ && "$binding" != 127.0.0.1:8081 ]]
 base_url="http://$binding"
-python3 - "$base_url" "$image_id" "${compose[@]}" <<'PYTHON'
+python3 - "$base_url" "$image_id" "$image_revision" "$image_version" "${compose[@]}" <<'PYTHON'
 import json
 import os
 import subprocess
@@ -58,7 +72,9 @@ from urllib.request import build_opener, ProxyHandler, Request
 
 base = sys.argv[1]
 image_id = sys.argv[2]
-compose = sys.argv[3:]
+revision = sys.argv[3] or None
+version = sys.argv[4]
+compose = sys.argv[5:]
 opener = build_opener(ProxyHandler({}))
 
 def request(method, path, status, payload=None):
@@ -76,6 +92,11 @@ def request(method, path, status, payload=None):
 
 assert request("GET", "/healthz", 200) == {"status": "ok"}
 assert request("GET", "/readyz", 200) == {"status": "ready"}
+if version:
+    expected_version = {"application": "raceops", "version": version, "git_sha": revision}
+    reported = request("GET", "/version", 200)
+    assert reported == expected_version
+    print(f"/version matches OCI labels: {json.dumps(reported, sort_keys=True)}")
 collection = "/api/equipment"
 assert request("GET", collection, 200) == {"equipment": []}
 payload = {"name": "Casque CI", "category": "Protection", "status": "available"}
@@ -107,6 +128,8 @@ if os.environ.get("RACEOPS_VERIFY_API_RECREATE") == "1":
         try:
             assert request("GET", "/healthz", 200) == {"status": "ok"}
             assert request("GET", "/readyz", 200) == {"status": "ready"}
+            if version:
+                assert request("GET", "/version", 200) == expected_version
             assert request("GET", item, 200) == {**created, **changed}
         except (RuntimeError, URLError):
             if attempt == 5:

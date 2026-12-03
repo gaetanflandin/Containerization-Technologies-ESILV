@@ -1,0 +1,2 @@
+isolated_test_exit=0
+existing_stacks_and_volume_inventory=unchanged

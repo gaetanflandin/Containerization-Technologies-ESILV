@@ -1,0 +1,95 @@
+2026-12-03T10:51:43.842064+00:00 local_image_id=sha256:0a0a88efa9e619d2fa091d81d8c6a4bd2295e03834bc8cfb5429ddce74e89bdd OCI labels=0.1.0+dirty base_revision=a47e1dc46754086363960a97ed1abf786d2b3424
+2026-12-03T10:51:43.879140+00:00 Docker client=29.9.2 server=29.9.2
+2026-12-03T10:51:43.916796+00:00 Docker Compose version v5.6.1
+2026-12-03T10:51:47.251022+00:00 Generated password absent from image archive and image metadata; secret path absent without mount
+2026-12-03T10:51:47.251245+00:00 starting project=raceops-phase6b-245d8464e216dcf7 dedicated_named_volume=raceops-phase6b-245d8464e216dcf7_db-data
+ Network raceops-phase6b-245d8464e216dcf7_data Creating
+ Volume raceops-phase6b-245d8464e216dcf7_db-data Creating
+ Network raceops-phase6b-245d8464e216dcf7_edge Creating
+ Network raceops-phase6b-245d8464e216dcf7_edge Creating
+ Volume raceops-phase6b-245d8464e216dcf7_db-data Creating
+ Network raceops-phase6b-245d8464e216dcf7_data Creating
+ Volume raceops-phase6b-245d8464e216dcf7_db-data Created
+ Volume raceops-phase6b-245d8464e216dcf7_db-data Created
+ Network raceops-phase6b-245d8464e216dcf7_edge Created
+ Network raceops-phase6b-245d8464e216dcf7_edge Created
+ Network raceops-phase6b-245d8464e216dcf7_data Created
+ Network raceops-phase6b-245d8464e216dcf7_data Created
+ Container raceops-phase6b-245d8464e216dcf7-db-1 Creating
+ Container raceops-phase6b-245d8464e216dcf7-db-1 Created
+ Container raceops-phase6b-245d8464e216dcf7-api-1 Creating
+ Container raceops-phase6b-245d8464e216dcf7-api-1 Created
+ Container raceops-phase6b-245d8464e216dcf7-proxy-1 Creating
+ Container raceops-phase6b-245d8464e216dcf7-proxy-1 Created
+ Container raceops-phase6b-245d8464e216dcf7-db-1 Starting
+ Container raceops-phase6b-245d8464e216dcf7-db-1 Started
+ Container raceops-phase6b-245d8464e216dcf7-db-1 Waiting
+ Container raceops-phase6b-245d8464e216dcf7-db-1 Healthy
+ Container raceops-phase6b-245d8464e216dcf7-api-1 Starting
+ Container raceops-phase6b-245d8464e216dcf7-api-1 Started
+ Container raceops-phase6b-245d8464e216dcf7-api-1 Waiting
+ Container raceops-phase6b-245d8464e216dcf7-api-1 Healthy
+ Container raceops-phase6b-245d8464e216dcf7-proxy-1 Starting
+ Container raceops-phase6b-245d8464e216dcf7-proxy-1 Started
+ Container raceops-phase6b-245d8464e216dcf7-proxy-1 Waiting
+ Container raceops-phase6b-245d8464e216dcf7-api-1 Waiting
+ Container raceops-phase6b-245d8464e216dcf7-db-1 Waiting
+ Container raceops-phase6b-245d8464e216dcf7-api-1 Healthy
+ Container raceops-phase6b-245d8464e216dcf7-db-1 Healthy
+ Container raceops-phase6b-245d8464e216dcf7-proxy-1 Healthy
+2026-12-03T10:52:07.032613+00:00 container=25d7ea39fae099bda13b6fab1dbd83ab428baf7ce4a58d065b95aff696e3125b health=healthy
+2026-12-03T10:52:07.104278+00:00 container=fbd6e1c09ca9063a81f2feacafd5bfec3dcb197108fb737098485f1ed7093fab health=healthy
+2026-12-03T10:52:07.179150+00:00 container=60f89f3888b3d3a4a5fbf52999988cdf44a2e8ebf08fc111d83a2ad22d9e83a0 health=healthy
+2026-12-03T10:52:07.383449+00:00 api id=25d7ea39fae099bda13b6fab1dbd83ab428baf7ce4a58d065b95aff696e3125b root_readonly=true cap_drop=ALL cap_add=None no_new_privileges=true MiB/nanoCPU/PIDs=(256, 1000000000, 128) ports={} networks=['raceops-phase6b-245d8464e216dcf7_data', 'raceops-phase6b-245d8464e216dcf7_edge']
+2026-12-03T10:52:07.383538+00:00 proxy id=fbd6e1c09ca9063a81f2feacafd5bfec3dcb197108fb737098485f1ed7093fab root_readonly=true cap_drop=ALL cap_add=None no_new_privileges=true MiB/nanoCPU/PIDs=(128, 500000000, 64) ports={'8080/tcp': [{'HostIp': '127.0.0.1', 'HostPort': ''}]} networks=['raceops-phase6b-245d8464e216dcf7_edge']
+2026-12-03T10:52:07.383557+00:00 db id=60f89f3888b3d3a4a5fbf52999988cdf44a2e8ebf08fc111d83a2ad22d9e83a0 root_readonly=true cap_drop=ALL cap_add=['CAP_CHOWN', 'CAP_DAC_OVERRIDE', 'CAP_FOWNER', 'CAP_SETGID', 'CAP_SETUID'] no_new_privileges=true MiB/nanoCPU/PIDs=(256, 1000000000, 128) ports={} networks=['raceops-phase6b-245d8464e216dcf7_data']
+2026-12-03T10:52:07.672005+00:00 Gunicorn PID1 UID/GID=10001 CapEff=CapBnd=CapPrm=0 NoNewPrivs=1
+2026-12-03T10:52:07.672128+00:00 /var/tmp/raceops-phase6b-probe: rejected errno=30 (EROFS)
+2026-12-03T10:52:07.672166+00:00 /app/raceops-phase6b-probe: rejected errno=30 (EROFS)
+2026-12-03T10:52:07.672172+00:00 /tmp: write and removal succeeded
+2026-12-03T10:52:07.943319+00:00 API → PostgreSQL private TCP 5432 succeeded
+2026-12-03T10:52:11.866682+00:00 edge-only probe → API TCP 8000 succeeded
+2026-12-03T10:52:11.866786+00:00 edge-only probe → PostgreSQL TCP 5432 denied: TimeoutError errno=None
+2026-12-03T10:52:11.955784+00:00 proxy_binding=127.0.0.1:50789
+2026-12-03T10:52:11.984796+00:00 GET /healthz HTTP 200 {"status":"ok"}
+2026-12-03T10:52:11.999220+00:00 GET /readyz HTTP 200 {"status":"ready"}
+2026-12-03T10:52:12.002195+00:00 GET /version HTTP 200 {"application":"raceops","git_sha":"a47e1dc46754086363960a97ed1abf786d2b3424","version":"0.1.0+dirty"}
+2026-12-03T10:52:12.016243+00:00 POST /api/equipment HTTP 201 {"category":"Protection","created_at":"2026-12-03T10:52:12.011648+00:00","id":1,"name":"Casque phase 6B","status":"available"}
+2026-12-03T10:52:12.028297+00:00 GET /api/equipment/1 HTTP 200 {"category":"Protection","created_at":"2026-12-03T10:52:12.011648+00:00","id":1,"name":"Casque phase 6B","status":"available"}
+2026-12-03T10:52:12.682741+00:00 PostgreSQL id=60f89f3888b3d3a4a5fbf52999988cdf44a2e8ebf08fc111d83a2ad22d9e83a0 state=exited exit=0 finished=2026-12-03T10:52:12.486463051Z
+2026-12-03T10:52:12.733637+00:00 GET /healthz HTTP 200 {"status":"ok"}
+2026-12-03T10:52:16.739148+00:00 GET /readyz HTTP 503 {"error":"Service Unavailable","message":"PostgreSQL is unavailable."}
+2026-12-03T10:52:23.633763+00:00 container=60f89f3888b3d3a4a5fbf52999988cdf44a2e8ebf08fc111d83a2ad22d9e83a0 health=healthy
+2026-12-03T10:52:23.676300+00:00 container=25d7ea39fae099bda13b6fab1dbd83ab428baf7ce4a58d065b95aff696e3125b health=healthy
+2026-12-03T10:52:23.689297+00:00 GET /readyz HTTP 200 {"status":"ready"}
+2026-12-03T10:52:23.701996+00:00 GET /api/equipment/1 HTTP 200 {"category":"Protection","created_at":"2026-12-03T10:52:12.011648+00:00","id":1,"name":"Casque phase 6B","status":"available"}
+2026-12-03T10:52:23.718492+00:00 PATCH /api/equipment/1 HTTP 200 {"category":"Protection","created_at":"2026-12-03T10:52:12.011648+00:00","id":1,"name":"Casque phase 6B","status":"maintenance"}
+2026-12-03T10:52:23.732562+00:00 GET /api/equipment HTTP 200 {"equipment":[{"category":"Protection","created_at":"2026-12-03T10:52:12.011648+00:00","id":1,"name":"Casque phase 6B","status":"maintenance"}]}
+2026-12-03T10:52:23.732658+00:00 Same PostgreSQL, API and proxy after database recovery; original equipment verified
+2026-12-03T10:52:24.099491+00:00 GET /healthz HTTP 200 {"status":"ok"}
+2026-12-03T10:52:24.110784+00:00 GET /readyz HTTP 200 {"status":"ready"}
+2026-12-03T10:52:24.110907+00:00 Sending only SIGTERM to Gunicorn PID 1: project=raceops-phase6b-245d8464e216dcf7 api=25d7ea39fae099bda13b6fab1dbd83ab428baf7ce4a58d065b95aff696e3125b deadline=15s
+2026-12-03T10:52:24.637085+00:00 SIGTERM duration_seconds=0.485 docker_wait_exit=0 container_exit=0 oom_killed=False finished=2026-12-03T10:52:24.377155412Z
+2026-12-03T10:52:24.679076+00:00 Gunicorn 2026-12-03T10:52:24.150031694Z [2026-12-03 10:52:24 +0000] [1] [INFO] Handling signal: term
+2026-12-03T10:52:24.679134+00:00 Gunicorn 2026-12-03T10:52:24.150495617Z [2026-12-03 10:52:24 +0000] [8] [INFO] Worker exiting (pid: 8)
+2026-12-03T10:52:24.679143+00:00 Gunicorn 2026-12-03T10:52:24.150510808Z [2026-12-03 10:52:24 +0000] [7] [INFO] Worker exiting (pid: 7)
+2026-12-03T10:52:24.679149+00:00 Gunicorn 2026-12-03T10:52:24.350833433Z [2026-12-03 10:52:24 +0000] [1] [INFO] Shutting down: Master
+2026-12-03T10:52:24.766071+00:00 No SIGKILL or Docker stop fallback used for API; generated password absent from all three container logs
+ Container raceops-phase6b-245d8464e216dcf7-proxy-1 Stopping
+ Container raceops-phase6b-245d8464e216dcf7-proxy-1 Stopped
+ Container raceops-phase6b-245d8464e216dcf7-proxy-1 Removing
+ Container raceops-phase6b-245d8464e216dcf7-proxy-1 Removed
+ Container raceops-phase6b-245d8464e216dcf7-api-1 Stopping
+ Container raceops-phase6b-245d8464e216dcf7-api-1 Stopped
+ Container raceops-phase6b-245d8464e216dcf7-api-1 Removing
+ Container raceops-phase6b-245d8464e216dcf7-api-1 Removed
+ Container raceops-phase6b-245d8464e216dcf7-db-1 Stopping
+ Container raceops-phase6b-245d8464e216dcf7-db-1 Stopped
+ Container raceops-phase6b-245d8464e216dcf7-db-1 Removing
+ Container raceops-phase6b-245d8464e216dcf7-db-1 Removed
+ Network raceops-phase6b-245d8464e216dcf7_data Removing
+ Network raceops-phase6b-245d8464e216dcf7_edge Removing
+ Network raceops-phase6b-245d8464e216dcf7_data Removed
+ Network raceops-phase6b-245d8464e216dcf7_edge Removed
+2026-12-03T10:52:25.955069+00:00 Removed isolated containers/networks; retained new test volume=raceops-phase6b-245d8464e216dcf7_db-data
+2026-12-03T10:52:25.956473+00:00 result=PASS
