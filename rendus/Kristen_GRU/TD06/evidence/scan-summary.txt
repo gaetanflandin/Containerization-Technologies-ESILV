@@ -1,0 +1,1 @@
+D severites: {'HIGH': 61, 'LOW': 99, 'MEDIUM': 143, 'UNKNOWN': 12} | HIGH/CRITICAL corrigeables (identifiants): 5

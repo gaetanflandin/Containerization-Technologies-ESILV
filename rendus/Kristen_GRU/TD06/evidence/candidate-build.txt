@@ -1,0 +1,65 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.41kB 0.0s done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 1.1s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#4 DONE 0.6s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 510B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#7 resolve docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b 0.0s done
+#7 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 267B done
+#6 DONE 0.0s
+
+#8 [runtime 2/6] WORKDIR /app
+#8 CACHED
+
+#9 [builder 2/4] WORKDIR /build
+#9 CACHED
+
+#10 [builder 3/4] COPY requirements.txt ./
+#10 CACHED
+
+#11 [builder 4/4] RUN python -m pip install --require-hashes --prefix=/install -r requirements.txt
+#11 CACHED
+
+#12 [runtime 3/6] COPY --from=builder /install/ /usr/local/
+#12 CACHED
+
+#13 [runtime 4/6] COPY app/ ./app/
+#13 CACHED
+
+#14 [runtime 5/6] COPY wsgi.py gunicorn.conf.py ./
+#14 CACHED
+
+#15 [runtime 6/6] RUN groupadd --gid 10001 appuser     && useradd --uid 10001 --gid 10001 --no-create-home appuser
+#15 DONE 0.5s
+
+#16 exporting to image
+#16 exporting layers 0.1s done
+#16 exporting manifest sha256:345bbec94243c5ad8118384dcda896ab138804e6c911e0bb9e9dd6d76088740d 0.0s done
+#16 exporting config sha256:06be94e8d6ccb84d30f88e45db1450ae4b85c5a10f0cb4ce7ebb4f7d1ccd997a 0.0s done
+#16 exporting attestation manifest sha256:4d9d5184d73a3f74a9d6a316d3a734c35c6798e53954dd5fe0456a8c4b0d1f33 0.0s done
+#16 exporting manifest list sha256:b4dcceaad4f11a8b42bf932f8e5614dd379279366b17ba530e330845b576cb55
+#16 exporting manifest list sha256:b4dcceaad4f11a8b42bf932f8e5614dd379279366b17ba530e330845b576cb55 0.0s done
+#16 naming to ghcr.io/kristengru04/containerization-technologies-esilv/delivery-api:184f213b146c1e7b08cddf76fe1703246d9cd7f0 done
+#16 unpacking to ghcr.io/kristengru04/containerization-technologies-esilv/delivery-api:184f213b146c1e7b08cddf76fe1703246d9cd7f0 0.0s done
+#16 DONE 0.4s

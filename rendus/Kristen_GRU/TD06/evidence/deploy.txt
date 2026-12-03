@@ -1,0 +1,4 @@
+ Container docker-delivery-api-1 Starting 
+ Container docker-delivery-api-1 Started 
+ Container docker-delivery-api-1 Waiting 
+ Container docker-delivery-api-1 Healthy 
