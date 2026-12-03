@@ -4,7 +4,7 @@ set -euo pipefail
 
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 source "$script_dir/course-env.sh"
-source "$APP_ROOT/release.env"
+source "${RELEASE_ENV_FILE:-$APP_ROOT/release.env}"
 
 network=td03-private
 data_volume=td03-pgdata
