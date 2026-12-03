@@ -1,0 +1,183 @@
+name: RaceOps CI and controlled publication
+
+"on":
+  push:
+    branches: [feature/raceops]
+    paths:
+      - 'raceops/**'
+      - '!raceops/evidence/**'
+      - .github/workflows/raceops-ci.yml
+  pull_request:
+    branches: [main, coursework, feature/raceops]
+    paths:
+      - 'raceops/**'
+      - '!raceops/evidence/**'
+      - .github/workflows/raceops-ci.yml
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full SHA of the selected feature/raceops revision to validate and publish
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LOCAL_IMAGE: raceops-ci:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+
+      - name: Confirm source, check syntax and run unit tests
+        env:
+          REQUESTED_SHA: ${{ inputs.source_sha }}
+        run: |
+          set -Eeuo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            [[ "$GITHUB_REPOSITORY" == "gaetanflandin/Containerization-Technologies-ESILV" ]]
+            [[ "$GITHUB_REF" == "refs/heads/feature/raceops" ]]
+            [[ "$REQUESTED_SHA" == "$GITHUB_SHA" ]]
+          fi
+          git diff --check HEAD^ HEAD
+          bash -n raceops/ci/smoke.sh
+          bash -n raceops/ci/scan.sh
+          python -m pip install -r raceops/requirements.txt
+          python -m compileall -q raceops/app.py raceops/tests
+          mkdir -p "$RUNNER_TEMP/raceops-reports"
+          python -m unittest discover -s raceops/tests -v 2>&1 | tee "$RUNNER_TEMP/raceops-reports/unit-tests.txt"
+
+      - name: Validate base Compose and build the candidate
+        run: |
+          set -Eeuo pipefail
+          RACEOPS_SECRET_GID="$(id -g)" docker compose -p raceops-ci-config -f raceops/compose.yaml config --quiet
+          docker build --platform linux/amd64 \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --tag "$LOCAL_IMAGE" raceops
+          docker image inspect --format '{{.Id}}' "$LOCAL_IMAGE" > "$RUNNER_TEMP/raceops-reports/image-id.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/raceops-reports/source-sha.txt"
+
+      - name: Verify the API through NGINX and PostgreSQL
+        run: |
+          set -Eeuo pipefail
+          bash raceops/ci/smoke.sh "$LOCAL_IMAGE" 2>&1 | tee "$RUNNER_TEMP/raceops-reports/smoke.txt"
+
+      - name: Scan the validated image and apply the vulnerability policy
+        run: |
+          set -Eeuo pipefail
+          mkdir -p "$RUNNER_TEMP/raceops-candidate"
+          docker image save --output "$RUNNER_TEMP/raceops-candidate/image.tar" "$LOCAL_IMAGE"
+          bash raceops/ci/scan.sh "$RUNNER_TEMP/raceops-candidate/image.tar" "$RUNNER_TEMP/raceops-reports"
+
+      - name: Summarize validation
+        if: always()
+        env:
+          VALIDATION_STATUS: ${{ job.status }}
+        run: |
+          printf '\n### RaceOps validation\n\n- Git SHA `%s`\n- Job status **%s**\n' \
+            "$GITHUB_SHA" "$VALIDATION_STATUS" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$VALIDATION_STATUS" == success ]]; then
+            printf '%s\n' '- Unit tests, Compose validation, image build and HTTP smoke test succeeded.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Retain CI reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raceops-ci-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/raceops-reports/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Retain the tested image for the manual publication job
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -Eeuo pipefail
+          cd "$RUNNER_TEMP/raceops-candidate"
+          cp "$RUNNER_TEMP/raceops-reports/image-id.txt" .
+          sha256sum image.tar image-id.txt > checksums.txt
+
+      - name: Upload the tested image
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raceops-candidate-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/raceops-candidate/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+
+  publish:
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feature/raceops' && github.repository == 'gaetanflandin/Containerization-Technologies-ESILV'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: raceops-release
+    permissions:
+      packages: write
+    env:
+      IMAGE: ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api
+      LOCAL_IMAGE: raceops-ci:${{ github.sha }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: raceops-candidate-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/raceops-candidate
+          digest-mismatch: error
+
+      - name: Verify and load the tested image
+        run: |
+          set -Eeuo pipefail
+          cd "$RUNNER_TEMP/raceops-candidate"
+          sha256sum --check --strict checksums.txt
+          docker image load --input image.tar
+          test "$(docker image inspect --format '{{.Id}}' "$LOCAL_IMAGE")" = "$(cat image-id.txt)"
+          test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$LOCAL_IMAGE")" = "$GITHUB_SHA"
+
+      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish and record the immutable registry digest
+        run: |
+          set -Eeuo pipefail
+          tag="sha-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker tag "$LOCAL_IMAGE" "$IMAGE:$tag"
+          push_log="$RUNNER_TEMP/raceops-push.txt"
+          docker push "$IMAGE:$tag" | tee "$push_log"
+          digest="$(awk '$2 == "digest:" {print $3}' "$push_log")"
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          resolved="$(docker buildx imagetools inspect "$IMAGE:$tag" | awk '/^Digest:/ {print $2}')"
+          test "$resolved" = "$digest"
+          docker buildx imagetools inspect "$IMAGE@$digest" >/dev/null
+          release_dir="$RUNNER_TEMP/raceops-release"
+          mkdir -p "$release_dir"
+          {
+            printf 'image=%s@%s\nimage_digest=%s\nimage_tag=%s\n' "$IMAGE" "$digest" "$digest" "$IMAGE:$tag"
+            printf 'git_sha=%s\nlocal_image_id=%s\n' "$GITHUB_SHA" "$(docker image inspect --format '{{.Id}}' "$LOCAL_IMAGE")"
+            printf 'workflow_run=%s/%s/actions/runs/%s\nworkflow_attempt=%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } > "$release_dir/release.env"
+          printf '### RaceOps GHCR publication\n\n- Image `%s@%s`\n- Git SHA `%s`\n' \
+            "$IMAGE" "$digest" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raceops-release-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/raceops-release/release.env
+          retention-days: 90
+          if-no-files-found: error

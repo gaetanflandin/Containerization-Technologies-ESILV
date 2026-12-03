@@ -1,0 +1,16 @@
+services:
+  proxy:
+    ports: !override
+      - "127.0.0.1::8080"
+  api:
+    build: !reset null
+    image: "${RACEOPS_CI_IMAGE:?Set the validated local image}"
+  db:
+    volumes: !override
+      - type: tmpfs
+        target: /var/lib/postgresql/data
+        tmpfs:
+          size: 100663296
+      - ./schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+
+volumes: !reset {}
