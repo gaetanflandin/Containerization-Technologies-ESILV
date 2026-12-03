@@ -1,0 +1,6 @@
+captured_at_utc=2026-12-03T10:23:12Z
+Network=td03-private Driver=bridge Internal=true Labels={"course.environment":"course-lab","course.lab":"TD03"}
+Volume=td03-pgdata Labels={"course.environment":"course-lab","course.lab":"TD03"}
+Volume=td03-pgsecret Labels={"course.environment":"course-lab","course.lab":"TD03"}
+total 4
+-r--r-----    1 70       10001           42 Dec  3 09:38 postgres_password.txt

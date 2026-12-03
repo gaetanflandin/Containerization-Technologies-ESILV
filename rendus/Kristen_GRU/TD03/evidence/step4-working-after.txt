@@ -1,0 +1,5 @@
+captured_at_utc=2026-12-03T10:29:57Z
+1|td03-sql-102715|2026-12-03 10:27:15.502289+00
+2|td03-api-102715|2026-12-03 10:27:16.386457+00
+delivery-api 5bbbd6903c64 Up 2 minutes (healthy)
+postgres de865472b910 Up 2 minutes
