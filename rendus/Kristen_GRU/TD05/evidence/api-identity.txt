@@ -1,0 +1,4 @@
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+CapEff:	0000000000000000
+NoNewPrivs:	1
+secret lisible par l API: oui

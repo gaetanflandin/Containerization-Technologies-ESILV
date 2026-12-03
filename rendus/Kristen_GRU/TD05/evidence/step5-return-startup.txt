@@ -1,0 +1,3 @@
+ Container docker-delivery-api-1 Healthy 
+ Container docker-delivery-db-1 Healthy 
+ Container docker-delivery-proxy-1 Healthy 
