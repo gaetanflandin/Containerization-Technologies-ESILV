@@ -1,0 +1,3 @@
+stop    : même ID, état Exited, HTTP échoue, image toujours là
+start   : même ID qu'à l'origine, état Up, HTTP 200
+rm+run  : NOUVEL ID, HTTP 200, image toujours là

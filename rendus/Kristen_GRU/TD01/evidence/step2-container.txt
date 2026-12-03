@@ -1,0 +1,4 @@
+2d6077dc1c0c820eeae7f5bf0393adbb1e9a23c99b83a0797b1bca7b7c10edb3
+docker: Error response from daemon: ports are not available: exposing port TCP 127.0.0.1:8080 -> 127.0.0.1:0: /forwards/expose returned unexpected status: 500
+
+Run 'docker run --help' for more information
