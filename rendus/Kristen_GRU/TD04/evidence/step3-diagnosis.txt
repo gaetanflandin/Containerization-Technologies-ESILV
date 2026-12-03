@@ -1,0 +1,10 @@
+captured_at_utc=2026-12-03T10:37:35Z
+== Test H2 : appeler l'API DIRECTEMENT depuis le réseau edge (sans passer par le proxy)
+healthz 200 {"application":"delivery-api","status":"ok"}
+
+readyz 200 {"dependency":"postgres","status":"ready"}
+
+== Test H3 : la base est-elle prête ?
+127.0.0.1:5432 - accepting connections
+== Le proxy lui-même répond-il ? (contrôle interne)
+  HTTP/1.1 204 No Content

@@ -1,0 +1,10 @@
+captured_at_utc=2026-12-03T10:33:42Z
+== /healthz
+{"application":"delivery-api","status":"ok"}
+
+== /readyz
+{"dependency":"postgres","status":"ready"}
+
+== /version
+{"application":"delivery-api","environment":"course-lab","git_sha":"03bc34bab877cee7552050931a63e470097974fc","version":"0.2.0"}
+

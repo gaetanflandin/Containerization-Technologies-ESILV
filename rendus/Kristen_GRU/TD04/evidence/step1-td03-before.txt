@@ -1,0 +1,7 @@
+captured_at_utc=2026-12-03T10:33:16Z
+/delivery-api {"course.environment":"course-lab","course.lab":"TD03","course.td03.launch-sha256":"43965a9269452f0c1fe157927bfbc83e2e611b2876b35d44d1d81b70af5d3e3a","desktop.docker.io/wsl-distro":"Ubuntu","org.opencontainers.image.revision":"03bc34bab877cee7552050931a63e470097974fc","org.opencontainers.image.source":"https://github.com/gaetanflandin/Containerization-Technologies-ESILV","org.opencontainers.image.version":"0.2.0"}
+/postgres {"course.environment":"course-lab","course.lab":"TD03","course.td03.launch-sha256":"a5f2c47ccf64abb49148822bc730f90dd15de3c45d3722439790a171e08e31e0","desktop.docker.io/wsl-distro":"Ubuntu"}
+{"course.environment":"course-lab","course.lab":"TD03"}
+DRIVER    VOLUME NAME
+local     td03-pgdata
+local     td03-pgsecret
