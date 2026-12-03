@@ -1,0 +1,22 @@
+started_utc=2026-12-03T10:46:20Z
+Python 3.12.3
+test_create_equipment_uses_bound_parameters (test_raceops_api.EquipmentAPITest.test_create_equipment_uses_bound_parameters) ... ok
+test_database_errors_return_json_without_connection_details (test_raceops_api.EquipmentAPITest.test_database_errors_return_json_without_connection_details) ... ok
+test_delete_equipment (test_raceops_api.EquipmentAPITest.test_delete_equipment) ... ok
+test_get_equipment (test_raceops_api.EquipmentAPITest.test_get_equipment) ... ok
+test_health_is_independent_of_postgres (test_raceops_api.EquipmentAPITest.test_health_is_independent_of_postgres) ... ok
+test_invalid_payloads_are_rejected_before_connecting (test_raceops_api.EquipmentAPITest.test_invalid_payloads_are_rejected_before_connecting) ... ok
+test_invalid_request_format_and_routing (test_raceops_api.EquipmentAPITest.test_invalid_request_format_and_routing) ... ok
+test_list_equipment (test_raceops_api.EquipmentAPITest.test_list_equipment) ... ok
+test_missing_database_configuration (test_raceops_api.EquipmentAPITest.test_missing_database_configuration) ... ok
+test_missing_equipment (test_raceops_api.EquipmentAPITest.test_missing_equipment) ... ok
+test_patch_equipment_preserves_omitted_fields (test_raceops_api.EquipmentAPITest.test_patch_equipment_preserves_omitted_fields) ... ok
+test_readiness_checks_the_equipment_schema (test_raceops_api.EquipmentAPITest.test_readiness_checks_the_equipment_schema) ... ok
+test_version_exposes_only_public_build_fields (test_raceops_api.EquipmentAPITest.test_version_exposes_only_public_build_fields) ... ok
+test_version_without_build_metadata_returns_null_git_sha (test_raceops_api.EquipmentAPITest.test_version_without_build_metadata_returns_null_git_sha) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.096s
+
+OK
+Python, Bash, actionlint, Compose and Git whitespace checks passed.

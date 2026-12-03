@@ -1,0 +1,10 @@
+bash -n PASS raceops/scripts/backup.sh
+bash -n PASS raceops/scripts/recovery-demo.sh
+bash -n PASS raceops/scripts/recovery-target.sh
+bash -n PASS raceops/scripts/restore.sh
+git diff --check PASS (including new script files)
+GitHub Actions workflows unchanged
+Expected a raceops-recovery-<16 hex digits> project and a simple backup name.
+Active raceops project name rejected before Docker access
+raceops/backups/dummy/database.dump
+raceops/secrets/db_password

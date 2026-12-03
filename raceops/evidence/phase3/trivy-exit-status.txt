@@ -1,0 +1,2 @@
+Vulnerability scan exit: 0
+CycloneDX SBOM exit: 0

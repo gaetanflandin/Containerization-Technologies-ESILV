@@ -1,0 +1,78 @@
+2026-12-03T11:15:42.649948+00:00 command=docker compose --project-name raceops-digest-rollback-5d936979d74a09c4 -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.yaml -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.ci.yaml ps -aq api
+2026-12-03T11:15:42.757169+00:00 command_exit=0
+2026-12-03T11:15:42.757327+00:00 command=docker inspect 513a98c2ca4783e7d989bda93f7d8afbb4c16c5a7f6178bc872e3e6983647349
+2026-12-03T11:15:42.793839+00:00 command_exit=0
+2026-12-03T11:15:42.793995+00:00 service=api id=513a98c2ca4783e7d989bda93f7d8afbb4c16c5a7f6178bc872e3e6983647349 started_at=2026-12-03T11:15:29.030761565Z health=healthy
+2026-12-03T11:15:42.794027+00:00 running_ref=ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:fe7c09cffe0ea1ddad30062cfa52a498c1d546b9a1a539c28766ca556c2823d2 docker_image_id=sha256:fe7c09cffe0ea1ddad30062cfa52a498c1d546b9a1a539c28766ca556c2823d2 oci_revision=a47e1dc46754086363960a97ed1abf786d2b3424
+2026-12-03T11:15:42.794167+00:00 command=docker compose --project-name raceops-digest-rollback-5d936979d74a09c4 -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.yaml -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.ci.yaml ps -aq db
+2026-12-03T11:15:42.904760+00:00 command_exit=0
+2026-12-03T11:15:42.904858+00:00 command=docker inspect 9cbe29a0671f122d4e94420827b560010d893380267c528165f6b9e149af2ab0
+2026-12-03T11:15:42.943674+00:00 command_exit=0
+2026-12-03T11:15:42.944833+00:00 service=db id=9cbe29a0671f122d4e94420827b560010d893380267c528165f6b9e149af2ab0 started_at=2026-12-03T11:15:23.315150429Z health=healthy
+2026-12-03T11:15:42.945042+00:00 command=docker compose --project-name raceops-digest-rollback-5d936979d74a09c4 -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.yaml -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.ci.yaml ps -aq proxy
+2026-12-03T11:15:43.064433+00:00 command_exit=0
+2026-12-03T11:15:43.064517+00:00 command=docker inspect 529a18b1084da1953050937166524cfffebf749f57a7a57e389fac6562d21935
+2026-12-03T11:15:43.104045+00:00 command_exit=0
+2026-12-03T11:15:43.104279+00:00 service=proxy id=529a18b1084da1953050937166524cfffebf749f57a7a57e389fac6562d21935 started_at=2026-12-03T11:15:36.399871416Z health=healthy
+2026-12-03T11:15:43.104407+00:00 command=bash /home/fland/Containerization/project_starter/raceops/scripts/verify-registry.sh ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992 f4e5e040f1d7c2a6236b26c33bc606402ca7578e --identity-only
+Name:      ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+           
+Manifests: 
+  Name:        ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:953d0fa32a2ca059ca8215e5025febe6d4db649717a85fdea85353bfd0d22e27
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:7a5ddb01ea762acdb6c39b5fae2f01ec825f54c4cc08b07b7f7553b12e5976f8
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:953d0fa32a2ca059ca8215e5025febe6d4db649717a85fdea85353bfd0d22e27
+    vnd.docker.reference.type:   attestation-manifest
+ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992: Pulling from gaetanflandin/containerization-technologies-esilv/raceops-api
+Digest: sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+Status: Image is up to date for ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+verified_utc=2026-12-03T11:15:45Z
+registry_reference=ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+source_sha=f4e5e040f1d7c2a6236b26c33bc606402ca7578e
+local_image_id=sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+2026-12-03T11:15:45.414808+00:00 command_exit=0
+2026-12-03T11:15:45.414900+00:00 command=docker image inspect --format '{{.Id}}' ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+2026-12-03T11:15:45.474844+00:00 command_exit=0
+2026-12-03T11:15:45.475279+00:00 command=docker compose --project-name raceops-digest-rollback-5d936979d74a09c4 -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.yaml -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.ci.yaml up -d --no-build --no-deps --pull never --wait --wait-timeout 60 api
+ Container raceops-digest-rollback-5d936979d74a09c4-api-1 Recreate 
+ Container raceops-digest-rollback-5d936979d74a09c4-api-1 Recreated 
+ Container raceops-digest-rollback-5d936979d74a09c4-api-1 Starting 
+ Container raceops-digest-rollback-5d936979d74a09c4-api-1 Started 
+ Container raceops-digest-rollback-5d936979d74a09c4-api-1 Waiting 
+ Container raceops-digest-rollback-5d936979d74a09c4-api-1 Healthy 
+2026-12-03T11:15:52.190540+00:00 command_exit=0
+2026-12-03T11:15:52.190760+00:00 command=docker compose --project-name raceops-digest-rollback-5d936979d74a09c4 -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.yaml -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.ci.yaml ps -aq api
+2026-12-03T11:15:52.307184+00:00 command_exit=0
+2026-12-03T11:15:52.307281+00:00 command=docker inspect e05229c2942e6e91877f4d15a6dff783f8022a41bde05d7839cb1b865e25fbe0
+2026-12-03T11:15:52.344080+00:00 command_exit=0
+2026-12-03T11:15:52.344240+00:00 service=api id=e05229c2942e6e91877f4d15a6dff783f8022a41bde05d7839cb1b865e25fbe0 started_at=2026-12-03T11:15:46.461190734Z health=healthy
+2026-12-03T11:15:52.344273+00:00 running_ref=ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992 docker_image_id=sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992 oci_revision=f4e5e040f1d7c2a6236b26c33bc606402ca7578e
+2026-12-03T11:15:52.344418+00:00 command=docker compose --project-name raceops-digest-rollback-5d936979d74a09c4 -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.yaml -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.ci.yaml ps -aq db
+2026-12-03T11:15:52.456567+00:00 command_exit=0
+2026-12-03T11:15:52.456666+00:00 command=docker inspect 9cbe29a0671f122d4e94420827b560010d893380267c528165f6b9e149af2ab0
+2026-12-03T11:15:52.495590+00:00 command_exit=0
+2026-12-03T11:15:52.495785+00:00 service=db id=9cbe29a0671f122d4e94420827b560010d893380267c528165f6b9e149af2ab0 started_at=2026-12-03T11:15:23.315150429Z health=healthy
+2026-12-03T11:15:52.495957+00:00 command=docker compose --project-name raceops-digest-rollback-5d936979d74a09c4 -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.yaml -f /tmp/raceops-digest-rollback.k9Ijnwyd/compose.ci.yaml ps -aq proxy
+2026-12-03T11:15:52.613453+00:00 command_exit=0
+2026-12-03T11:15:52.613556+00:00 command=docker inspect 529a18b1084da1953050937166524cfffebf749f57a7a57e389fac6562d21935
+2026-12-03T11:15:52.659950+00:00 command_exit=0
+2026-12-03T11:15:52.660143+00:00 service=proxy id=529a18b1084da1953050937166524cfffebf749f57a7a57e389fac6562d21935 started_at=2026-12-03T11:15:36.399871416Z health=healthy
+2026-12-03T11:15:52.660609+00:00 http_request=GET /healthz
+2026-12-03T11:15:52.675785+00:00 GET /healthz HTTP 200 {"status":"ok"}
+2026-12-03T11:15:52.675970+00:00 http_request=GET /readyz
+2026-12-03T11:15:52.695020+00:00 GET /readyz HTTP 200 {"status":"ready"}
+2026-12-03T11:15:52.695235+00:00 http_request=GET /version
+2026-12-03T11:15:52.698848+00:00 GET /version HTTP 200 {"application":"raceops","git_sha":"f4e5e040f1d7c2a6236b26c33bc606402ca7578e","version":"0.1.0"}
+2026-12-03T11:15:52.698975+00:00 http_request=GET /api/equipment/1
+2026-12-03T11:15:52.716083+00:00 GET /api/equipment/1 HTTP 200 {"category":"Protection","created_at":"2026-12-03T11:15:42.553724+00:00","id":1,"name":"Casque phase 6D","status":"available"}
+2026-12-03T11:15:52.716501+00:00 result=d-active original_equipment_json_unchanged=true db_and_proxy_ids_and_start_times_unchanged=true
+2026-12-03T11:15:52.716561+00:00 operation=deploy exit=0
+shell_exit_code=0

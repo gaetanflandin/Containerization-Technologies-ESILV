@@ -1,0 +1,12 @@
+bash -n PASS raceops/scripts/backup.sh
+bash -n PASS raceops/scripts/deploy.sh
+bash -n PASS raceops/scripts/recovery-demo.sh
+bash -n PASS raceops/scripts/recovery-target.sh
+bash -n PASS raceops/scripts/release-demo.sh
+bash -n PASS raceops/scripts/restore.sh
+Python fixture syntax PASS
+Base Compose validation PASS
+git diff --check PASS including new files
+Historical scripts and GitHub Actions workflows unchanged
+2026-12-03T10:00:53Z Refusing project outside the RaceOps release demo.
+Active project rejected before Docker access: 64

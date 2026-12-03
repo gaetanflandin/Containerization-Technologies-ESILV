@@ -1,0 +1,4 @@
+isolated_test_exit=0
+existing_stacks=unchanged
+existing_volumes=all_still_present
+retained_volumes=raceops-phase6b-245d8464e216dcf7_db-data

@@ -1,0 +1,1 @@
+Existing stacks have identical container IDs, start times, health and image IDs. Docker volume inventory matches.

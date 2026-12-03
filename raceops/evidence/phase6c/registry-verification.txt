@@ -1,0 +1,122 @@
+Name:      ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+           
+Manifests: 
+  Name:        ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:953d0fa32a2ca059ca8215e5025febe6d4db649717a85fdea85353bfd0d22e27
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:7a5ddb01ea762acdb6c39b5fae2f01ec825f54c4cc08b07b7f7553b12e5976f8
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:953d0fa32a2ca059ca8215e5025febe6d4db649717a85fdea85353bfd0d22e27
+    vnd.docker.reference.type:   attestation-manifest
+ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992: Pulling from gaetanflandin/containerization-technologies-esilv/raceops-api
+f258af57d694: Pulling fs layer
+7fb3fb4b4c2b: Pulling fs layer
+06ad939ed42b: Pulling fs layer
+42850dce135a: Pulling fs layer
+6b37362b3da7: Pulling fs layer
+3764a9a7d1e8: Pulling fs layer
+ad3553f405f7: Pulling fs layer
+b0dc7f87bef1: Pulling fs layer
+7ef0a808ec96: Pulling fs layer
+6b37362b3da7: Already exists
+3764a9a7d1e8: Already exists
+b0dc7f87bef1: Already exists
+06ad939ed42b: Already exists
+f258af57d694: Download complete
+ad3553f405f7: Download complete
+7fb3fb4b4c2b: Download complete
+7ef0a808ec96: Download complete
+7a183d27d3c7: Download complete
+42850dce135a: Download complete
+42850dce135a: Pull complete
+ad3553f405f7: Pull complete
+7fb3fb4b4c2b: Pull complete
+7ef0a808ec96: Pull complete
+f258af57d694: Pull complete
+Digest: sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+Status: Downloaded newer image for ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+verified_utc=2026-12-03T11:09:56Z
+registry_reference=ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+source_sha=f4e5e040f1d7c2a6236b26c33bc606402ca7578e
+local_image_id=sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992
+ Network raceops-ci-79786c3f9c6cfcec_data Creating 
+ Network raceops-ci-79786c3f9c6cfcec_edge Creating 
+ Network raceops-ci-79786c3f9c6cfcec_data Creating 
+ Network raceops-ci-79786c3f9c6cfcec_edge Creating 
+ Network raceops-ci-79786c3f9c6cfcec_data Created 
+ Network raceops-ci-79786c3f9c6cfcec_data Created 
+ Container raceops-ci-79786c3f9c6cfcec-db-1 Creating 
+ Network raceops-ci-79786c3f9c6cfcec_edge Created 
+ Network raceops-ci-79786c3f9c6cfcec_edge Created 
+ Container raceops-ci-79786c3f9c6cfcec-db-1 Created 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Creating 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Created 
+ Container raceops-ci-79786c3f9c6cfcec-proxy-1 Creating 
+ Container raceops-ci-79786c3f9c6cfcec-proxy-1 Created 
+ Container raceops-ci-79786c3f9c6cfcec-db-1 Starting 
+ Container raceops-ci-79786c3f9c6cfcec-db-1 Started 
+ Container raceops-ci-79786c3f9c6cfcec-db-1 Waiting 
+ Container raceops-ci-79786c3f9c6cfcec-db-1 Healthy 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Starting 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Started 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Waiting 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Healthy 
+ Container raceops-ci-79786c3f9c6cfcec-proxy-1 Starting 
+ Container raceops-ci-79786c3f9c6cfcec-proxy-1 Started 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Waiting 
+ Container raceops-ci-79786c3f9c6cfcec-db-1 Waiting 
+ Container raceops-ci-79786c3f9c6cfcec-proxy-1 Waiting 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Healthy 
+ Container raceops-ci-79786c3f9c6cfcec-db-1 Healthy 
+ Container raceops-ci-79786c3f9c6cfcec-proxy-1 Healthy 
+Gunicorn PID 1 runs as UID/GID 10001.
+Only proxy publishes a port; PostgreSQL uses isolated tmpfs.
+NAME                                  IMAGE                                                                                                                                           COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+raceops-ci-79786c3f9c6cfcec-api-1     ghcr.io/gaetanflandin/containerization-technologies-esilv/raceops-api@sha256:dcef538ed96e477d5dad7c15fce5f859347b3d298398370666d27b80911b5992   "gunicorn --bind 0.0…"   api       19 seconds ago   Up 13 seconds (healthy)   8000/tcp
+raceops-ci-79786c3f9c6cfcec-db-1      postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551                                                      "docker-entrypoint.s…"   db        20 seconds ago   Up 19 seconds (healthy)   5432/tcp
+raceops-ci-79786c3f9c6cfcec-proxy-1   nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705                                 "/docker-entrypoint.…"   proxy     19 seconds ago   Up 8 seconds (healthy)    127.0.0.1:58042->8080/tcp
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Recreate 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Recreated 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Starting 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Started 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Waiting 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Healthy 
+GET /healthz HTTP 200
+GET /readyz HTTP 200
+GET /version HTTP 200
+/version matches OCI labels: {"application": "raceops", "git_sha": "f4e5e040f1d7c2a6236b26c33bc606402ca7578e", "version": "0.1.0"}
+GET /api/equipment HTTP 200
+POST /api/equipment HTTP 201
+GET /api/equipment/1 HTTP 200
+PATCH /api/equipment/1 HTTP 200
+PATCH /api/equipment/1 HTTP 400
+GET /healthz HTTP 200
+GET /readyz HTTP 200
+GET /version HTTP 200
+GET /api/equipment/1 HTTP 200
+API recreated with the same image ID; equipment, PostgreSQL and NGINX unchanged.
+DELETE /api/equipment/1 HTTP 204
+GET /api/equipment/1 HTTP 404
+GET /api/equipment HTTP 200
+ Container raceops-ci-79786c3f9c6cfcec-proxy-1 Stopping 
+ Container raceops-ci-79786c3f9c6cfcec-proxy-1 Stopped 
+ Container raceops-ci-79786c3f9c6cfcec-proxy-1 Removing 
+ Container raceops-ci-79786c3f9c6cfcec-proxy-1 Removed 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Stopping 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Stopped 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Removing 
+ Container raceops-ci-79786c3f9c6cfcec-api-1 Removed 
+ Container raceops-ci-79786c3f9c6cfcec-db-1 Stopping 
+ Container raceops-ci-79786c3f9c6cfcec-db-1 Stopped 
+ Container raceops-ci-79786c3f9c6cfcec-db-1 Removing 
+ Container raceops-ci-79786c3f9c6cfcec-db-1 Removed 
+ Network raceops-ci-79786c3f9c6cfcec_edge Removing 
+ Network raceops-ci-79786c3f9c6cfcec_data Removing 
+ Network raceops-ci-79786c3f9c6cfcec_edge Removed 
+ Network raceops-ci-79786c3f9c6cfcec_data Removed 

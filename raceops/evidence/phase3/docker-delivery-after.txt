@@ -1,0 +1,3 @@
+docker-delivery-api-1 63cf0f457abc Up 16 hours (healthy)
+docker-delivery-proxy-1 33e2383de9c5 Up 3 days (healthy)
+docker-delivery-db-1 9bd97d03608f Up 3 days (healthy)
