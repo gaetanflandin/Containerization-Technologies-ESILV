@@ -71,10 +71,17 @@ jobs:
           docker image inspect --format '{{.Id}}' "$LOCAL_IMAGE" > "$RUNNER_TEMP/raceops-reports/image-id.txt"
           printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/raceops-reports/source-sha.txt"
 
-      - name: Verify the API through NGINX and PostgreSQL
+      - name: Verify the API through NGINX on loopback port 8080
+        env:
+          RACEOPS_CI_PROXY_PORT: "8080"
+          RACEOPS_EXPECTED_GIT_SHA: ${{ github.sha }}
         run: |
           set -Eeuo pipefail
-          RACEOPS_EXPECTED_GIT_SHA="$GITHUB_SHA" bash raceops/ci/smoke.sh "$LOCAL_IMAGE" 2>&1 | tee "$RUNNER_TEMP/raceops-reports/smoke.txt"
+          report="$RUNNER_TEMP/raceops-reports/port-8080.txt"
+          result=0
+          bash raceops/ci/smoke.sh "$LOCAL_IMAGE" 2>&1 | tee "$report" || result=$?
+          printf 'workflow_smoke_exit_code=%s\n' "$result" | tee -a "$report"
+          exit "$result"
 
       - name: Scan the validated image and apply the vulnerability policy
         run: |

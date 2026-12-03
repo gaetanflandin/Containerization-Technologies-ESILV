@@ -3,27 +3,64 @@ set -Eeuo pipefail
 
 raceops_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 export RACEOPS_CI_IMAGE="${1:?Usage: bash raceops/ci/smoke.sh LOCAL_IMAGE}"
+port=${RACEOPS_CI_PROXY_PORT:-}
+printf 'started_utc=%s\n' "$(date -u +%FT%TZ)"
+if [[ -n "$port" ]]; then
+  [[ "$port" == 8080 && "${RACEOPS_EXPECTED_GIT_SHA:-}" =~ ^[0-9a-f]{40}$ ]]
+  docker version --format 'Docker client={{.Client.Version}} server={{.Server.Version}}'
+  docker compose version
+  python3 - <<'PYTHON'
+import socket
+with socket.socket() as probe:
+    probe.bind(("127.0.0.1", 8080))
+print("Host port 127.0.0.1:8080 is available.")
+PYTHON
+fi
 image_id=$(docker image inspect --format '{{.Id}}' "$RACEOPS_CI_IMAGE")
 image_revision=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$RACEOPS_CI_IMAGE")
 image_version=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.version"}}' "$RACEOPS_CI_IMAGE")
 if [[ -n "${RACEOPS_EXPECTED_GIT_SHA:-}" ]]; then
   [[ "$image_revision" == "$RACEOPS_EXPECTED_GIT_SHA" && -n "$image_version" ]]
 fi
-stage=$(mktemp -d)
+printf 'image_reference=%s\nimage_id=%s\noci_revision=%s\noci_version=%s\n' \
+  "$RACEOPS_CI_IMAGE" "$image_id" "$image_revision" "$image_version"
 project="raceops-ci-$(openssl rand -hex 8)"
+printf 'compose_project=%s\n' "$project"
+test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project")"
+test -z "$(docker network ls -q --filter "label=com.docker.compose.project=$project")"
+test -z "$(docker volume ls -q --filter "label=com.docker.compose.project=$project")"
+stage=$(mktemp -d)
 compose=(docker compose --project-name "$project" -f "$stage/compose.yaml" -f "$stage/compose.ci.yaml")
 
+project_started=false
 cleanup() {
-  local result=$?
-  if (( result != 0 )); then
-    "${compose[@]}" ps -a >&2 || true
+  local result=$? cleanup_result=0 resource remaining
+  local -a filters
+  if [[ "$project_started" == true ]]; then
+    if (( result != 0 )); then
+      "${compose[@]}" ps -a >&2 || true
+    fi
+    "${compose[@]}" down || cleanup_result=$?
+    if (( cleanup_result == 0 )); then
+      for resource in container network volume; do
+        filters=(-q --filter "label=com.docker.compose.project=$project")
+        if [[ "$resource" == container ]]; then filters+=(-a); fi
+        remaining=$(docker "$resource" ls "${filters[@]}") || cleanup_result=$?
+        if [[ -n "$remaining" ]]; then
+          printf 'Unexpected remaining resource type=%s project=%s\n' "$resource" "$project" >&2
+          cleanup_result=1
+        fi
+      done
+    fi
   fi
-  if "${compose[@]}" down; then
-    rm -rf -- "$stage"
-  else
-    printf 'Failed to remove CI project %s\n' "$project" >&2
-    exit 1
+  if (( cleanup_result == 0 )); then
+    rm -f -- "$stage/compose.yaml" "$stage/compose.ci.yaml" "$stage/nginx.conf" \
+      "$stage/schema.sql" "$stage/secrets/db_password" || cleanup_result=$?
+    if [[ -d "$stage/secrets" ]]; then rmdir -- "$stage/secrets" || cleanup_result=$?; fi
+    rmdir -- "$stage" || cleanup_result=$?
   fi
+  printf 'finished_utc=%s\nsmoke_exit_code=%s\ncleanup_exit_code=%s\n' "$(date -u +%FT%TZ)" "$result" "$cleanup_result"
+  if (( cleanup_result != 0 )); then exit "$cleanup_result"; fi
 }
 trap cleanup EXIT
 
@@ -35,6 +72,7 @@ chmod 0440 "$stage/secrets/db_password"
 export RACEOPS_SECRET_GID="$(stat -c '%g' "$stage/secrets/db_password")"
 
 "${compose[@]}" config --quiet
+project_started=true
 "${compose[@]}" up -d --no-build --wait --wait-timeout 120
 api_id=$("${compose[@]}" ps -q api)
 test "$(docker inspect --format '{{.Image}}' "$api_id")" = "$image_id"
@@ -60,8 +98,25 @@ fi
 "${compose[@]}" ps
 binding=$("${compose[@]}" port proxy 8080)
 [[ "$binding" =~ ^127\.0\.0\.1:[0-9]+$ && "$binding" != 127.0.0.1:8081 ]]
+if [[ -n "$port" ]]; then
+  [[ "$binding" == "127.0.0.1:$port" ]]
+  proxy_id=$("${compose[@]}" ps -q proxy)
+  db_id=$("${compose[@]}" ps -q db)
+  docker inspect --format '{{json .NetworkSettings.Ports}}' "$proxy_id" "$api_id" "$db_id" |
+    python3 -c '
+import json
+import sys
+ports = [{k: v for k, v in (json.loads(line) or {}).items() if v} for line in sys.stdin]
+for service, bindings in zip(("proxy", "api", "db"), ports):
+    print(f"docker_runtime_ports_{service}={json.dumps(bindings, sort_keys=True)}")
+expected = {"8080/tcp": [{"HostIp": "127.0.0.1", "HostPort": "8080"}]}
+if ports != [expected, {}, {}]:
+    raise SystemExit("Unexpected live Docker port bindings")
+'
+fi
 base_url="http://$binding"
-python3 - "$base_url" "$image_id" "$image_revision" "$image_version" "${compose[@]}" <<'PYTHON'
+printf 'http_base_url=%s\n' "$base_url"
+python3 -u - "$base_url" "$image_id" "$image_revision" "$image_version" "${compose[@]}" <<'PYTHON'
 import json
 import os
 import subprocess
@@ -85,9 +140,9 @@ def request(method, path, status, payload=None):
     except HTTPError as error:
         response = error
     with response:
+        print(f"{method} {path} HTTP {response.status}")
         if response.status != status:
             raise RuntimeError(f"{method} {path}: expected HTTP {status}, got {response.status}")
-        print(f"{method} {path} HTTP {response.status}")
         return json.load(response) if status != 204 else None
 
 assert request("GET", "/healthz", 200) == {"status": "ok"}
